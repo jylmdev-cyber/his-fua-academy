@@ -7,7 +7,7 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 ### Publicación y CI
 
 - [T-001] (P0, QA) Revisar la primera ejecución de CI en https://github.com/jylmdev-cyber/his-fua-academy/actions (repositorio creado y `main` + `v0.1.0` subidos con autorización el 2026-12-11) — CI en verde; artefactos `dist`, `lighthouse` disponibles.
-- [T-030] (P1, requiere autorización) Activar GitHub Pages (Source: GitHub Actions) y ejecutar el workflow «Desplegar en GitHub Pages».
+- [T-031] (P1, requiere autorización) Activar GitHub Pages (Source: GitHub Actions) y ejecutar el workflow «Desplegar en GitHub Pages».
 - [T-002] (P1, QA) Revisar resultados de Lighthouse y corregir hasta ≥ 95 en las 4 categorías — informe adjunto en `docs/`.
 - [T-003] (P1, QA) Añadir Gitleaks y CodeQL al CI — jobs en verde.
 - [T-004] (P2, QA) Fijar imágenes Docker por digest — `Dockerfile` con `@sha256:`.
@@ -19,9 +19,7 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 - [T-012] (P0) Resolver INC-03 (rango de adolescente) — HIS-ATE-029 resuelta.
 - [T-013] (P1) Verificar el código 306 en el documento técnico de curso de vida — datos completos con fuente o se mantiene pendiente.
 - [T-014] (P1) Confirmar la RJ de aprobación de la DA 001-2025-SIS/GREP.
-- [T-015] (P1) Contrastar los 17 campos del FUA con el anexo de la DA 002-2024 V.02 (INC-12).
 - [T-017] (P0) Identificar la fuente oficial SIS con edad mínima/máxima y sexo por código prestacional y diagnósticos admitidos por prestación (la DA 002-2024-SIS/GREP V.02, contrastada con el PDF oficial, no contiene esa tabla). Incorporarla en `src/data/sis/` — CMB-PRE-002/003 y CMB-CMB-001 dejan de estar pendientes.
-- [T-029] (P1, FUA) Contrastar `src/data/fua/campos.json` con el Anexo N° 03 de la DA 002-2024 V.02 (PDF local en `fuentes/`, SHA-256 registrado) y subir a `verificada` los campos que coincidan.
 - [T-018] (P1) Buscar una tabla oficial MINSA/SIS de consistencia edad ↔ CIE-10 — CMB-EDA-002 resuelta o documentada como inexistente.
 - [T-016] (P2) Completar la tabla de pertenencia étnica con fuente oficial (INC-11).
 
@@ -44,4 +42,5 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 
 ## Hechas (sesión 2026-12-11)
 
-Auditoría fase 0 · proyecto base · datos y esquemas · motor de reglas y 43 reglas · simulador HIS · catálogos · curso de vida · normativa · búsqueda · E2E y axe · Docker · CI/CD · documentación.
+- [T-015/T-029] 17 campos FUA contrastados con los Anexos N° 01 y N° 03 de la DA 002-2024-SIS/GREP V.02: todos `verificado` con numeral y página; lo que solo procede del material, lo que la directiva no desarrolla y una inconsistencia interna quedan como notas tipadas (INC-12 resuelta).
+  Auditoría fase 0 · proyecto base · datos y esquemas · motor de reglas y 43 reglas · simulador HIS · catálogos · curso de vida · normativa · búsqueda · E2E y axe · Docker · CI/CD · documentación.

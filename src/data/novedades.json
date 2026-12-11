@@ -1,6 +1,17 @@
 [
   {
     "fecha": "2026-12-11",
+    "version": "fua-campos 2026.12",
+    "ambito": "normativa",
+    "titulo": "Campos del FUA verificados con la Directiva N° 002-2024-SIS/GREP-V.02",
+    "cambios": [
+      "Los 17 campos del FUA se contrastaron con el formato oficial (Anexo N° 01) y los criterios de registro (Anexo N° 03), citando numeral y página.",
+      "Cada campo separa lo verificado de las notas: datos que solo figuran en el material de estudio, bloques que la directiva no desarrolla y una inconsistencia en el propio texto oficial.",
+      "La directiva no desarrolla criterios para «Del destino del asegurado», «Se refiere / contrarrefiere a», «Sub componente prestacional», «Atención directa» ni el formato de la casilla «Hora»."
+    ]
+  },
+  {
+    "fecha": "2026-12-11",
     "version": "reglas-combinaciones 1.1.0",
     "ambito": "reglas",
     "titulo": "Validador de combinaciones CIE-10, edad, sexo y código prestacional",

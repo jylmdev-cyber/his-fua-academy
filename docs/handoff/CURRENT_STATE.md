@@ -6,13 +6,13 @@
 
 | Verificación                                          | Resultado                                                                                          |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm validate:data`                                  | Catálogos íntegros (SHA-256), referencias cruzadas OK, 175 pruebas de datos y reglas               |
-| `pnpm test` (Vitest)                                  | 191/191                                                                                            |
+| `pnpm validate:data`                                  | Catálogos íntegros (SHA-256), referencias cruzadas OK, 191 pruebas de datos y reglas               |
+| `pnpm test` (Vitest)                                  | 207/207                                                                                            |
 | `pnpm check` (astro check)                            | 0 errores, 0 avisos                                                                                |
 | `pnpm lint`                                           | Sin errores                                                                                        |
 | `pnpm build`                                          | 60 páginas; Pagefind indexa 57                                                                     |
-| Playwright E2E (Edge local, escritorio + Pixel 7)     | 22/22                                                                                              |
-| axe-core (14 rutas × claro/oscuro × escritorio/móvil) | 56/56 sin violaciones WCAG A/AA                                                                    |
+| Playwright E2E (Edge local, escritorio + Pixel 7)     | 24/24                                                                                              |
+| axe-core (15 rutas × claro/oscuro × escritorio/móvil) | 60/60 sin violaciones WCAG A/AA                                                                    |
 | Navegador (manual)                                    | Inicio, simulador con ejemplo, CIE-10, Ctrl+K, móvil 375 px sin desbordamiento, sin errores de CSP |
 | Docker                                                | Imagen construida (~99 MB); contenedor endurecido responde 200/404 con cabeceras de seguridad      |
 
@@ -36,7 +36,7 @@ No implementados: visores HIS/FUA, simuladores FUA e integrado, laboratorio de a
 - Rango de «adolescente» para Hb — INC-03 (regla HIS-ATE-029 pendiente).
 - Denominaciones P/D/R del tipo de diagnóstico.
 - Tabla de pertenencia étnica: muestra parcial (58, 60) — INC-11.
-- 17 campos del FUA según material, no contrastados con el anexo oficial — INC-12.
+- 17 campos del FUA: contrastados con los Anexos N° 01 y 03 de la DA 002-2024 V.02 (INC-12 resuelta). La directiva no desarrolla criterios para «Destino», «Se refiere/contrarrefiere», «Sub componente prestacional», «Atención directa» ni el formato de la «Hora»: se indica en cada campo.
 - Fórmula de producción extramural no publicada — INC-02.
 - RJ de aprobación de la DA 001-2025-SIS/GREP (000115-2025-SIS/J) por confirmar.
 

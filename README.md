@@ -62,19 +62,19 @@ Plataforma educativa interactiva para aprender a registrar la **Hoja HIS (MINSA)
 
 ## Funcionalidades
 
-| Módulo                                                                     | Ruta                                    | Estado                                                       |
-| -------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
-| Inicio con indicadores calculados desde los datos                          | `/`                                     | ✅ Disponible                                                |
-| Centro HIS: los 22 ítems de la hoja, una página permanente por ítem        | `/his/`, `/his/items/[slug]/`           | ✅ Disponible                                                |
-| Centro FUA: 17 campos con criterios de llenado                             | `/fua/`, `/fua/campos/[slug]/`          | ✅ Disponible                                                |
-| Biblioteca CIE-10 MINSA (15 057 códigos) y CPMS (10 815)                   | `/catalogos/cie10/`, `/catalogos/cpms/` | ✅ Búsqueda sin tildes, filtros, copia, CSV, favoritos       |
-| Curso de vida 301-306 con asistente por edad exacta                        | `/curso-de-vida/`                       | ✅ Disponible (306 pendiente de verificación)                |
-| Simulador HIS: varias atenciones y diagnósticos, validación en tiempo real | `/simuladores/his/`                     | ✅ 43 reglas declarativas                                    |
-| Validador de combinaciones CIE-10 · edad · sexo · código prestacional SIS  | `/simuladores/combinaciones/`           | ✅ 14 reglas (4 verificadas, 5 pendientes de fuente)         |
-| Biblioteca normativa con estado de verificación y SHA-256 de cada fuente   | `/normativa/`                           | ✅ Disponible                                                |
-| Búsqueda global (<kbd>Ctrl</kbd>+<kbd>K</kbd>), glosario y novedades       | `/glosario/`, `/novedades/`             | ✅ MiniSearch + Pagefind                                     |
-| Privacidad: borrado de todos los datos locales                             | `/privacidad/`                          | ✅ Disponible                                                |
-| Visores HIS/FUA, simuladores FUA e integrado, laboratorio, academia, PWA   | —                                       | 🗓️ Planificado ([plan](docs/handoff/IMPLEMENTATION_PLAN.md)) |
+| Módulo                                                                                   | Ruta                                    | Estado                                                       |
+| ---------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
+| Inicio con indicadores calculados desde los datos                                        | `/`                                     | ✅ Disponible                                                |
+| Centro HIS: los 22 ítems de la hoja, una página permanente por ítem                      | `/his/`, `/his/items/[slug]/`           | ✅ Disponible                                                |
+| Centro FUA: 17 campos verificados con los Anexos 01 y 03 de la DA 002-2024-SIS/GREP V.02 | `/fua/`, `/fua/campos/[slug]/`          | ✅ Disponible                                                |
+| Biblioteca CIE-10 MINSA (15 057 códigos) y CPMS (10 815)                                 | `/catalogos/cie10/`, `/catalogos/cpms/` | ✅ Búsqueda sin tildes, filtros, copia, CSV, favoritos       |
+| Curso de vida 301-306 con asistente por edad exacta                                      | `/curso-de-vida/`                       | ✅ Disponible (306 pendiente de verificación)                |
+| Simulador HIS: varias atenciones y diagnósticos, validación en tiempo real               | `/simuladores/his/`                     | ✅ 43 reglas declarativas                                    |
+| Validador de combinaciones CIE-10 · edad · sexo · código prestacional SIS                | `/simuladores/combinaciones/`           | ✅ 14 reglas (4 verificadas, 5 pendientes de fuente)         |
+| Biblioteca normativa con estado de verificación y SHA-256 de cada fuente                 | `/normativa/`                           | ✅ Disponible                                                |
+| Búsqueda global (<kbd>Ctrl</kbd>+<kbd>K</kbd>), glosario y novedades                     | `/glosario/`, `/novedades/`             | ✅ MiniSearch + Pagefind                                     |
+| Privacidad: borrado de todos los datos locales                                           | `/privacidad/`                          | ✅ Disponible                                                |
+| Visores HIS/FUA, simuladores FUA e integrado, laboratorio, academia, PWA                 | —                                       | 🗓️ Planificado ([plan](docs/handoff/IMPLEMENTATION_PLAN.md)) |
 
 Estado detallado y lo que aún no está verificado: [docs/handoff/CURRENT_STATE.md](docs/handoff/CURRENT_STATE.md).
 
@@ -104,7 +104,7 @@ Comprueba si diagnóstico CIE-10, edad, sexo y código prestacional son consiste
 | SEO                  | `@astrojs/sitemap`                                              | 3.7.8                    | Sitemap, canonical y Open Graph                                                                                      |
 | Pruebas unitarias    | [Vitest](https://vitest.dev)                                    | 5.1.2                    | Datos, esquemas, motor de reglas, curso de vida, validador de combinaciones                                          |
 | Pruebas E2E          | [Playwright](https://playwright.dev)                            | 1.66.0                   | Flujos de usuario en escritorio y móvil                                                                              |
-| Accesibilidad        | [@axe-core/playwright](https://github.com/dequelabs/axe-core)   | 4.14.1                   | 14 rutas × tema claro/oscuro × escritorio/móvil                                                                      |
+| Accesibilidad        | [@axe-core/playwright](https://github.com/dequelabs/axe-core)   | 4.14.1                   | 15 rutas × tema claro/oscuro × escritorio/móvil                                                                      |
 | Calidad de código    | ESLint + `typescript-eslint` + `eslint-plugin-astro` + jsx-a11y | 10.17 / 8.75 / 3.2.3     | Reglas de TypeScript, Astro y accesibilidad                                                                          |
 | Formato              | Prettier + `prettier-plugin-astro`                              | 3.10.2 / 1.1.2           | Formato único verificado en CI                                                                                       |
 | Rendimiento          | [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)  | 0.16.1                   | Auditoría automática en CI (sin puntuaciones publicadas hasta medirlas)                                              |
@@ -271,12 +271,12 @@ Resultado de la última verificación local (2026-12-11):
 
 | Verificación                                         | Resultado                      |
 | ---------------------------------------------------- | ------------------------------ |
-| `validate:data` (catálogos, referencias, reglas)     | ✔ 189 pruebas                  |
+| `validate:data` (catálogos, referencias, reglas)     | ✔ 191 pruebas                  |
 | `astro check`                                        | 0 errores, 0 advertencias      |
 | ESLint / Prettier                                    | Sin hallazgos                  |
-| Vitest                                               | 205/205                        |
+| Vitest                                               | 207/207                        |
 | Build                                                | 60 páginas; Pagefind indexa 57 |
-| Playwright E2E + axe (14 rutas, claro/oscuro, móvil) | 78/78                          |
+| Playwright E2E + axe (15 rutas, claro/oscuro, móvil) | 84/84                          |
 
 > [!NOTE]
 > Lighthouse aún no se ha medido: no se publican puntuaciones sin evidencia.

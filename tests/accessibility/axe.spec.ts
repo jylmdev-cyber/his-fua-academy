@@ -12,6 +12,7 @@ const rutas = [
   'his/items/09-financiador-de-salud/',
   'fua/',
   'fua/campos/',
+  'fua/campos/04-atencion/',
   'catalogos/cie10/?q=anemia',
   'catalogos/prestacionales/',
   'curso-de-vida/',

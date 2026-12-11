@@ -9,7 +9,7 @@ La base de la plataforma y el validador de combinaciones están construidos y pr
 ## Para continuar
 
 1. Lea [CURRENT_STATE.md](CURRENT_STATE.md) (qué funciona y qué no está verificado).
-2. Tome una tarea de [TASKS.md](TASKS.md); recomendado: T-001 (revisar el primer CI), T-030 (Pages, requiere autorización), T-020 (visores) o T-025 (herramientas y favoritos).
+2. Tome una tarea de [TASKS.md](TASKS.md); recomendado: T-001 (revisar el primer CI), T-031 (Pages, requiere autorización), T-020 (visores) o T-025 (herramientas y favoritos).
 3. Ejecute la verificación completa antes de cada commit (ver [AGENTS.md](../../AGENTS.md)).
 
 ## Advertencias

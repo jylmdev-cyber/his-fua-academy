@@ -3,12 +3,13 @@
     "num": 1,
     "slug": "01-numeracion-del-fua",
     "nombre": "De la numeración del FUA",
-    "detalle": "Es el número que identificará la atención brindada por la IPRESS y debe estar preimpreso en el FUA. El segundo campo corresponde al lote.",
-    "estado": "referencial",
+    "detalle": "Número que identifica la atención; en el FUA físico debe estar preimpreso antes de su distribución y figurar igual en el anverso y en el reverso; consta de tres campos: código RENIPRESS de la IPRESS (8 dígitos), lote del año (2 dígitos) y correlativo de la atención (8 dígitos, desde 00000001); no puede haber numeración duplicada, tampoco entre FUA digitales y físicos; en el FUA digital la numeración se genera automáticamente; en IPRESS privadas la asigna el SIS",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.1 De la numeración del FUA",
+        "pagina": "15-16"
       }
     ]
   },
@@ -16,12 +17,24 @@
     "num": 2,
     "slug": "02-institucion-prestadora-de-servicios-de-salud",
     "nombre": "De la Institución Prestadora de Servicios de Salud (IPRESS)",
-    "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS que realiza la atención, personal que atiende, lugar de atención (intramural / extramural), tipo de atención (ambulatoria, referencia, emergencia) y referencia realizada por.",
-    "estado": "referencial",
+    "detalle": "Código RENIPRESS y nombre de la IPRESS; personal que atiende: de la IPRESS, itinerante u oferta flexible (en atenciones de AISPED se registra su código); lugar de atención: intramural (en la IPRESS) o extramural (fuera de ella); atención: ambulatoria, referencia o emergencia; referencia realizada por: código RENIPRESS, nombre de la IPRESS o AISPED que refirió y N° de hoja de referencia",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.2 a) a e) De la IPRESS",
+        "pagina": "16-19"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "inconsistencia",
+        "texto": "En 1.2 e) la directiva indica marcar el ítem «REFERIDO» en el campo «Atención», pero las opciones de ese campo en 1.2 d) y en el formato son «Ambulatoria», «Referencia» y «Emergencia».",
+        "fuente": {
+          "normaId": "directiva-002-2024-sis-grep-v02",
+          "seccion": "Anexo N° 03, 1.2 d) y e)",
+          "pagina": "18-19"
+        }
       }
     ]
   },
@@ -29,12 +42,13 @@
     "num": 3,
     "slug": "03-asegurado-usuario",
     "nombre": "Del asegurado / usuario",
-    "detalle": "Identificación (TDI y N° de documento), código del asegurado SIS (DIRESA/otros y número), asegurado de otras IAFAS, apellidos y nombres, sexo, salud materna (gestante / puérpera), fechas (probable de parto, nacimiento, fallecimiento), N° de historia clínica y etnia.",
-    "estado": "referencial",
+    "detalle": "Identificación: tipo de documento (2 = DNI, 3 = carné de extranjería) y número; código del asegurado SIS: tres campos (código de la DIRESA/GERESA, dígito o letra del tipo de plan de seguro y, en el régimen subsidiado, número de DNI o carné de extranjería), cuatro en recién nacidos; asegurado de otra IAFAS: 1 = EsSalud, 2 = FF. AA., 3 = Saludpol, 4 = otros, 5 = sin seguro, y el código del seguro; apellido paterno, materno y nombres; sexo: masculino o femenino; fecha de parto o fecha probable de parto (la fecha real es obligatoria en los códigos 054, 055 y 010); fecha de nacimiento (día, mes y año de cuatro dígitos); fecha de fallecimiento (obligatoria cuando ocurre); N° de historia clínica; código de acreditación del SITEDS (solo FUA digital); etnia, cuando sea pertinente; salud materna: gestante o puérpera; DNI, CNV o afiliación de cada recién nacido, solo en la atención del parto (054 o 055)",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.3 a) a m) Del asegurado",
+        "pagina": "19-26"
       }
     ]
   },
@@ -42,12 +56,35 @@
     "num": 4,
     "slug": "04-atencion",
     "nombre": "De la atención",
-    "detalle": "Fecha de atención (día, mes, año), hora en formato de 24 horas, UPS y código de prestación (COD. PRESTA), donde se consigna el código por curso de vida cuando corresponda.",
-    "estado": "referencial",
+    "detalle": "Fecha de atención (en hospitalizados es la fecha de alta; con estancia mayor de 180 días, la fecha de corte administrativo); hora; UPS: código de la Unidad Productora de Servicios según la normativa del MINSA; código de prestación: obligatorio; códigos de prestaciones adicionales: solo prestaciones preventivas distintas brindadas el mismo día; fechas de ingreso, alta y corte administrativo: solo en hospitalizados",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.4 a) a e) De la atención",
+        "pagina": "26-29"
+      },
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 01, formato FUA (casilla «Hora»)",
+        "pagina": "11"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "sin-criterio",
+        "texto": "La casilla «Hora» figura en el formato, pero el Anexo N° 03 no fija su formato. El material de estudio indica registrarla en formato de 24 horas.",
+        "fuente": {
+          "normaId": "material-estudio-his-fua-2025",
+          "seccion": "Campo 4 — De la atención"
+        }
+      },
+      {
+        "tipo": "referencial",
+        "texto": "El material de estudio indica consignar en el código de prestación el código por curso de vida (301-306) cuando corresponda; ver la sección Curso de vida.",
+        "fuente": {
+          "normaId": "dt-codigos-curso-de-vida"
+        }
       }
     ]
   },
@@ -55,12 +92,29 @@
     "num": 5,
     "slug": "05-concepto-prestacional",
     "nombre": "Concepto prestacional",
-    "detalle": "Atención directa y demás conceptos de la prestación registrada.",
-    "estado": "referencial",
+    "detalle": "Atención directa; reporte vinculado: código de autorización y N° del FUA a vincular (en estancias mayores de 180 días, el FUA con el que se reportó el corte administrativo anterior); sepelio: FUA exclusivo para la prestación económica de sepelio, por natimuerto, óbito u otro",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 01, formato FUA (bloque «Concepto prestacional»)",
+        "pagina": "11"
+      },
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 03, 1.4 f) Reporte vinculado y g) Sepelio",
+        "pagina": "29-30"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "sin-criterio",
+        "texto": "El Anexo N° 03 no desarrolla criterios para la opción «Atención directa».",
+        "fuente": {
+          "normaId": "directiva-002-2024-sis-grep-v02",
+          "seccion": "Anexo N° 03, 1.4",
+          "pagina": "26-30"
+        }
       }
     ]
   },
@@ -68,12 +122,24 @@
     "num": 6,
     "slug": "06-destino-del-asegurado-usuario",
     "nombre": "Del destino del asegurado / usuario",
-    "detalle": "Alta, cita, hospitalización, emergencia, consulta externa, apoyo al diagnóstico, contra referido, fallecido o corte administrativo.",
-    "estado": "referencial",
+    "detalle": "El formato oficial incluye en este bloque los rótulos: alta, cita, hospitalización, emergencia, referido, consulta externa, apoyo al diagnóstico, contra referido, fallecido y corte administrativo",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 01, formato FUA (bloque «Del destino del asegurado/usuario»)",
+        "pagina": "11"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "sin-criterio",
+        "texto": "El Anexo N° 03 no desarrolla criterios de llenado para este bloque; solo figura en el formato oficial (Anexo N° 01).",
+        "fuente": {
+          "normaId": "directiva-002-2024-sis-grep-v02",
+          "seccion": "Anexo N° 03",
+          "pagina": "15-40"
+        }
       }
     ]
   },
@@ -81,12 +147,24 @@
     "num": 7,
     "slug": "07-se-refiere-contrarrefiere-a",
     "nombre": "Se refiere / contrarrefiere a",
-    "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS a la que se refiere / contrarrefiere y N° de hoja de refer / contrarr.",
-    "estado": "referencial",
+    "detalle": "Código RENIPRESS de la IPRESS; nombre de la IPRESS a la que se refiere o contrarrefiere; N° de hoja de referencia o contrarreferencia",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 01, formato FUA (bloque «Se refiere / contrarrefiere a»)",
+        "pagina": "11"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "sin-criterio",
+        "texto": "El Anexo N° 03 no desarrolla criterios de llenado para este bloque; solo figura en el formato oficial (Anexo N° 01).",
+        "fuente": {
+          "normaId": "directiva-002-2024-sis-grep-v02",
+          "seccion": "Anexo N° 03",
+          "pagina": "15-40"
+        }
       }
     ]
   },
@@ -94,12 +172,13 @@
     "num": 8,
     "slug": "08-actividades-preventivas-y-otros",
     "nombre": "Actividades preventivas y otros",
-    "detalle": "Peso (kg), talla (cm), presión arterial (mmHg), IMC (kg/m2), perímetro abdominal; de la gestante (CPN, edad gestacional, altura uterina, parto vertical, control puerperio); del recién nacido (edad gestacional, APGAR 1° y 5°, corte tardío de cordón); actividades de gestante/RN/niño/adolescente/joven y adulto (RN prematuro, bajo peso al nacer, enfermedad congénita, TAP/EEDP o TEPSI, consejería nutricional, consejería integral, evaluación integral); adulto mayor (VACAM, tamizaje de salud mental); tamizaje de patologías crónicas (Hb glicosilada, dosaje de albúmina en orina, depuración de creatinina).",
-    "estado": "referencial",
+    "detalle": "Peso (kg), talla (cm), presión arterial (mmHg) y perímetro abdominal (cm): obligatorios en las prestaciones preventivas y recuperativas; microalbuminuria y depuración de creatinina: en pacientes con diagnóstico definitivo de diabetes mellitus; gestante (obligatorio en el primer y segundo nivel): N° de control prenatal, edad gestacional (obligatoria), altura uterina de 0 a 45 cm (obligatoria desde la semana 14 en gestante y puérpera), parto vertical y control de puerperio 1 o 2 con peso, talla, presión arterial y fecha de parto; recién nacido: edad gestacional en semanas, peso, talla, APGAR al minuto y a los 5 minutos, y corte del cordón a partir de los 2 a 3 minutos; niño: en CRED 001 (0-04 años), 118 (05-09 años) y 119 (10-12 años) son obligatorios el N° de control, el peso y la talla; en 002 se marcan prematuridad, enfermedad congénita, secuela o bajo peso al nacer; TAP, EEDP o TEPSI según corresponda; adolescente (017): peso, talla, IMC, perímetro abdominal y consejería integral, vacunas VPH y DT adulto, y consejería en planificación familiar; joven y adulto (904): peso, talla y presión arterial obligatorios y evaluación integral; adulto mayor (903): peso, talla, presión arterial, consejería integral y VACAM; consejería nutricional o integral: marcar la casilla de forma obligatoria; tamizaje de salud mental (violencia intrafamiliar): normal o patológico, y si es patológico se registra el diagnóstico CIE-10; dosaje de hemoglobina: resultado en el reverso en g/dL con un decimal",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.5 a) a i) Actividades preventivas y otros",
+        "pagina": "30-34"
       }
     ]
   },
@@ -107,12 +186,18 @@
     "num": 9,
     "slug": "09-vacunas",
     "nombre": "Vacunas (N° de dosis)",
-    "detalle": "BCG, DPT, APO, ASA, SPR, SR, HVB, influenza, parotiditis, rubéola, rotavirus, DT adulto, IPV, pentavalente, antiamarílica, antineumocócica, antitetánica, VPH, otra vacuna, completas para la edad (410) y grupo de riesgo HVB.",
-    "estado": "referencial",
+    "detalle": "Se registra el número de dosis de cada vacuna aplicada, según el calendario de vacunación vigente; el formato incluye BCG, DPT, APO, ASA, SPR, SR, HVB, influenza, parotiditis, rubéola, rotavirus, DT adulto, IPV, pentavalente, antiamarílica, antineumocócica, antitetánica, VPH y otra vacuna; vacunas completas para la edad (410): sí o no; grupo de riesgo HVB: 1 trabajador de salud, 2 trabajadores sexuales, 3 HSH, 4 privados de libertad, 5 FF. AA., 6 Policía Nacional, 7 estudiantes de salud, 8 politransfundidos, 9 drogodependientes",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.6 Vacunación",
+        "pagina": "34"
+      },
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 01, formato FUA (bloque «Vacunas N° de dosis»)",
+        "pagina": "11"
       }
     ]
   },
@@ -120,12 +205,23 @@
     "num": 10,
     "slug": "10-diagnosticos",
     "nombre": "Diagnósticos",
-    "detalle": "Hasta cinco diagnósticos con descripción sin abreviaturas, tipo de diagnóstico (P/D/R) y código CIE-10, tanto de ingreso como de egreso.",
-    "estado": "referencial",
+    "detalle": "Descripción de las patologías atendidas; el primer diagnóstico es el más relevante según el profesional, el que más recursos demande o el motivo de consulta; el registro de los cinco diagnósticos es opcional y fundamentalmente para hospitalizados; diagnóstico de ingreso: tipo presuntivo (P), definitivo (D) o repetido (R) y código CIE-10 o lo que disponga el MINSA; diagnóstico de egreso: definitivo (D) o repetido (R) y código CIE-10; en hospitalizados es obligatorio registrar los diagnósticos definitivos",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.7 a) a c) Diagnóstico",
+        "pagina": "34-35"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "referencial",
+        "texto": "El material de estudio indica escribir la descripción sin abreviaturas; la directiva no lo menciona.",
+        "fuente": {
+          "normaId": "material-estudio-his-fua-2025",
+          "seccion": "Campo 10 — Diagnósticos"
+        }
       }
     ]
   },
@@ -133,12 +229,18 @@
     "num": 11,
     "slug": "11-nombre-del-responsable-de-la-atencion",
     "nombre": "Nombre del responsable de la atención",
-    "detalle": "N° de DNI, nombre del responsable de la atención y N° de colegiatura; código del responsable (médico, farmacéutico, cirujano dentista, biólogo, obstetra, enfermera, trabajadora social, psicóloga, tecnólogo médico, nutrición, técnico en enfermería, otro), especialidad, N° RNE y condición de egresado.",
-    "estado": "referencial",
+    "detalle": "Obligatorio: nombres y apellidos completos (con letra de imprenta legible si es manual), N° de DNI o carné de extranjería y N° de colegiatura, según corresponda; código del responsable según la leyenda del formato: 1 médico, 2 farmacéutico, 3 cirujano dentista, 4 biólogo, 5 obstetriz, 6 enfermera, 7 trabajadora social, 8 psicóloga, 9 tecnólogo médico, 10 nutrición, 11 técnico de enfermería, 12 auxiliar de enfermería, 13 otro; especialidad; médicos con especialidad: N° de Registro Nacional de Especialista (RNE) o, en su defecto, la opción «Egresado»",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.8 a) a c) Nombre del responsable de la atención",
+        "pagina": "35-36"
+      },
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 01, formato FUA (leyenda del responsable)",
+        "pagina": "11"
       }
     ]
   },
@@ -146,12 +248,23 @@
     "num": 12,
     "slug": "12-productos-farmaceuticos-medicamentos",
     "nombre": "Productos farmacéuticos / medicamentos",
-    "detalle": "Código SISMED, nombre, forma farmacéutica, concentración y cantidades; sujeto a topes de medicamentos según forma de presentación (RC 06).",
-    "estado": "referencial",
+    "detalle": "Medicamentos de mayor uso según el Catálogo Sectorial, con: código SISMED; nombre (Denominación Común Internacional); forma farmacéutica; concentración; cantidad prescrita (PRES); cantidad entregada (ENTR); N° de orden del diagnóstico (DX) para el que se prescribió",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 2.1 y 2.2 Productos farmacéuticos",
+        "pagina": "37-38"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "referencial",
+        "texto": "El material de estudio menciona topes de medicamentos según la forma de presentación (RC 06); no figuran en la directiva.",
+        "fuente": {
+          "normaId": "material-estudio-his-fua-2025",
+          "seccion": "RC 06"
+        }
       }
     ]
   },
@@ -159,12 +272,13 @@
     "num": 13,
     "slug": "13-dispositivos-medicos-productos-sanitarios",
     "nombre": "Dispositivos médicos / productos sanitarios",
-    "detalle": "Registro de los dispositivos médicos y productos sanitarios entregados.",
-    "estado": "referencial",
+    "detalle": "Dispositivos médicos y productos sanitarios prescritos y entregados, con: código; nombre; presentación (PR); característica (CARACT, descripción complementaria); cantidad prescrita (PRES); cantidad entregada (ENTR); diagnóstico (DX)",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 2.3 Dispositivos médicos y productos sanitarios",
+        "pagina": "38"
       }
     ]
   },
@@ -172,12 +286,13 @@
     "num": 14,
     "slug": "14-procedimientos-imagenes-laboratorio",
     "nombre": "Procedimientos / diagnóstico por imágenes / laboratorio",
-    "detalle": "Registro de procedimientos médicos, imágenes y laboratorio; la cantidad de procedimientos es obligatoria.",
-    "estado": "referencial",
+    "detalle": "Procedimientos e intervenciones quirúrgicas, exámenes de laboratorio y de imágenes: cantidad indicada (IND) y ejecutada (EJE) y diagnóstico (DX) para el que se solicitaron; nombre del examen y código CPMS; resultados en la columna RES cuando corresponda; lo que no se registra en los campos del FUA se considera no brindado",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 2.4 Procedimientos, diagnóstico por imágenes y laboratorio",
+        "pagina": "38-39"
       }
     ]
   },
@@ -185,12 +300,24 @@
     "num": 15,
     "slug": "15-subcomponente-prestacional",
     "nombre": "Subcomponente prestacional (procedimiento)",
-    "detalle": "Detalle del subcomponente del procedimiento registrado.",
-    "estado": "referencial",
+    "detalle": "El reverso del formato oficial incluye un bloque titulado «Sub componente prestacional (procedimientos)»",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 01, formato FUA, reverso",
+        "pagina": "12"
+      }
+    ],
+    "notas": [
+      {
+        "tipo": "sin-criterio",
+        "texto": "El Anexo N° 03 no desarrolla criterios de llenado para este bloque; solo figura en el formato oficial (Anexo N° 01).",
+        "fuente": {
+          "normaId": "directiva-002-2024-sis-grep-v02",
+          "seccion": "Anexo N° 03",
+          "pagina": "15-40"
+        }
       }
     ]
   },
@@ -198,12 +325,13 @@
     "num": 16,
     "slug": "16-observaciones",
     "nombre": "Observaciones",
-    "detalle": "Anotaciones adicionales que sustenten el registro.",
-    "estado": "referencial",
+    "detalle": "Si fuera necesario, en las líneas en blanco de la parte inferior del reverso el prestador registra en forma resumida una nota explicativa sobre la atención",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 2.5 Observaciones",
+        "pagina": "39"
       }
     ]
   },
@@ -211,12 +339,18 @@
     "num": 17,
     "slug": "17-firmas-sello-y-huella",
     "nombre": "Firmas y sello del profesional / firma y huella del asegurado",
-    "detalle": "Firma y sello del responsable de la atención en el anverso del FUA; firma y huella digital del asegurado o, de no ser posible, del representante con nombres, apellidos y documento de identificación.",
-    "estado": "referencial",
+    "detalle": "Anverso: firma (según DNI) y sello del responsable de la atención con el logotipo o nombre de la IPRESS (en el FUA digital, firma digital); firma y huella digital del asegurado o de su representante; si el asegurado no puede colocar su huella, firma su representante con nombres y apellidos completos y N° de DNI o carné de extranjería; reverso: firma y sello del responsable de farmacia, laboratorio o apoyo al diagnóstico, y firma y huella del asegurado o representante en señal de conformidad",
+    "estado": "verificado",
     "fuentes": [
       {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+        "seccion": "Anexo N° 03, 1.9 Firmas, sellos y huella digital",
+        "pagina": "36"
+      },
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 03, 2.6 Firma, sello y/o huella digital",
+        "pagina": "39"
       }
     ]
   }

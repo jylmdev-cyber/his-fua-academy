@@ -42,3 +42,12 @@ Añada una entrada al final por sesión: fecha, agente, objetivo, cambios, verif
 **Siguiente paso**: T-017 (fuente oficial de edad/sexo por código SIS), T-029 (contrastar campos FUA con el Anexo N° 03) y T-028 (regla de sexo en el simulador HIS).
 
 **Publicación (2026-12-11)**: README detallado con badges; rama `feat/validador-combinaciones` fusionada en `main`; Gitleaks sin hallazgos; con autorización del responsable se creó el repositorio público https://github.com/jylmdev-cyber/his-fua-academy y se subieron `main` y `v0.1.0`. Primera ejecución de CI en cola.
+
+---
+
+## 2026-12-11 — Claude (Opus 5.5) — Sesión 1c: campos FUA contra el Anexo N° 03 (T-029)
+
+- Fuente: PDF oficial local (`fuentes/`, SHA-256 en la biblioteca normativa); texto extraído con pdftotext. No se pudo renderizar el formato como imagen (sin poppler ni permiso para instalar PyMuPDF): la disposición de casillas ambiguas (Destino, Sub componente) se cita por rótulos, sin inferir agrupaciones.
+- Los 17 campos quedan `verificado` con numeral y página; nuevo esquema `NotaCampo` (referencial / sin-criterio / inconsistencia) y refinamiento que exige sección y página en campos verificados.
+- Hallazgos: el Anexo N° 03 no desarrolla Destino, Se refiere/contrarrefiere, Sub componente ni Atención directa; en 1.2 e) pide marcar «REFERIDO» en un campo cuyas opciones son Ambulatoria/Referencia/Emergencia.
+- Verificación: validate:data 191, Vitest 207, Playwright + axe 84 (nueva ruta `fua/campos/04-atencion/`).
