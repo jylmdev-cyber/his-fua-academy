@@ -1,0 +1,11 @@
+# Política de cadena de suministro: pnpm aplica una antigüedad mínima de publicación.
+# Ver docs/decisions/ADR-0002-versiones-y-cadena-de-suministro.md
+overrides:
+  # 0.1.5+ exige @astrojs/compiler-rs 0.6 (binario nativo publicado el 2026-12-07,
+  # bloqueado por Control de Aplicaciones de Windows en el entorno de desarrollo).
+  '@astrojs/vite-plugin-astro': 0.1.4
+minimumReleaseAgeExclude:
+  - '@astrojs/sitemap@3.7.8'
+  - lucide-static@1.90.0
+  - eslint-scope@9.1.3
+  - eslint@10.17.0
