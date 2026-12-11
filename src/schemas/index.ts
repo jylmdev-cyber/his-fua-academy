@@ -217,3 +217,32 @@ export const TablaSexoOms = z
       ctx.addIssue({ code: 'custom', message: `Códigos en ambas listas: ${cruce.join(', ')}` });
   });
 export type TablaSexoOms = z.infer<typeof TablaSexoOms>;
+
+/* ------------------------------------------------------------------ */
+/* Códigos prestacionales SIS con grupo de edad en la DA 002-2024 V.02 */
+/* ------------------------------------------------------------------ */
+
+export const PrestacionesSisDirectiva = z.object({
+  fuente: FuenteRef,
+  nota: z.string().min(1),
+  codigos: z
+    .array(
+      z
+        .object({
+          codigo: z.string().regex(/^\d{3}$/),
+          nombre: z.string().min(1),
+          textoLiteral: z.string().min(1),
+          edades: z.object({ min: z.number().int().min(0), max: z.number().int().min(0) }),
+          pagina: z.string().min(1),
+        })
+        .refine((c) => c.edades.min <= c.edades.max, { message: 'Rango de edad invertido' })
+        .refine((c) => c.textoLiteral.includes(c.codigo), {
+          message: 'El texto literal debe contener el código citado',
+        }),
+    )
+    .min(1)
+    .refine((cs) => new Set(cs.map((c) => c.codigo)).size === cs.length, {
+      message: 'Códigos duplicados',
+    }),
+});
+export type PrestacionesSisDirectiva = z.infer<typeof PrestacionesSisDirectiva>;

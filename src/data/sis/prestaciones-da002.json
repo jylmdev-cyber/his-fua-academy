@@ -1,0 +1,40 @@
+{
+  "fuente": {
+    "normaId": "directiva-002-2024-sis-grep-v02",
+    "seccion": "Anexo N° 03, numeral 1.5 e) De la atención del niño",
+    "pagina": "31"
+  },
+  "nota": "Solo se incorporan los códigos cuyo nombre en la directiva fija un grupo de edad. La directiva (sus anexos 1 a 5) no contiene una tabla de códigos prestacionales con edad mínima, edad máxima o sexo permitido. El rango «0-04 años» se interpreta en años cumplidos (0 a 4). El código 002 no se incorpora: el texto «en menores de 01 año de edad» se refiere al marcado de una casilla y el párrafo siguiente amplía su uso, por lo que no fija un rango de edad de forma inequívoca.",
+  "codigos": [
+    {
+      "codigo": "001",
+      "nombre": "Control de crecimiento y desarrollo en menores de 0-04 años",
+      "textoLiteral": "Control de crecimiento y desarrollo en menores de 0-04 años (Cod. Servicio 001)",
+      "edades": {
+        "min": 0,
+        "max": 4
+      },
+      "pagina": "31"
+    },
+    {
+      "codigo": "118",
+      "nombre": "Control de crecimiento y desarrollo en menores de 05-09 años",
+      "textoLiteral": "Control de crecimiento y desarrollo en menores de 05-09 años (Cod. Servicio 118)",
+      "edades": {
+        "min": 5,
+        "max": 9
+      },
+      "pagina": "31"
+    },
+    {
+      "codigo": "119",
+      "nombre": "Control de crecimiento y desarrollo en menores de 10-12 años",
+      "textoLiteral": "Control de crecimiento y desarrollo en menores de 10-12 años (Cod. Servicio 119)",
+      "edades": {
+        "min": 10,
+        "max": 12
+      },
+      "pagina": "31"
+    }
+  ]
+}
