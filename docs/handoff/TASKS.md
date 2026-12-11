@@ -7,6 +7,7 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 ### Publicación y CI
 
 - [T-001] (P0, QA) Revisar la primera ejecución de CI en https://github.com/jylmdev-cyber/his-fua-academy/actions (repositorio creado y `main` + `v0.1.0` subidos con autorización el 2026-12-11) — CI en verde; artefactos `dist`, `lighthouse` disponibles.
+- [T-032] (P2, dependencias) Probar TypeScript 7 cuando `astro check` lo admita de forma estable (hoy rechaza 7.0 y el soporte 7.1+ vía `@astrojs/ts-content-mapper` es experimental); entonces quitar el `ignore` de `typescript` en `.github/dependabot.yml`. Los tipos `@types/node` siguen el Node LTS del proyecto.
 - [T-031] (P1, requiere autorización) Activar GitHub Pages (Source: GitHub Actions) y ejecutar el workflow «Desplegar en GitHub Pages».
 - [T-002] (P1, QA) Revisar resultados de Lighthouse y corregir hasta ≥ 95 en las 4 categorías — informe adjunto en `docs/`.
 - [T-003] (P1, QA) Añadir Gitleaks y CodeQL al CI — jobs en verde.

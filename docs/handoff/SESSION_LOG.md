@@ -51,3 +51,5 @@ Añada una entrada al final por sesión: fecha, agente, objetivo, cambios, verif
 - Los 17 campos quedan `verificado` con numeral y página; nuevo esquema `NotaCampo` (referencial / sin-criterio / inconsistencia) y refinamiento que exige sección y página en campos verificados.
 - Hallazgos: el Anexo N° 03 no desarrolla Destino, Se refiere/contrarrefiere, Sub componente ni Atención directa; en 1.2 e) pide marcar «REFERIDO» en un campo cuyas opciones son Ambulatoria/Referencia/Emergencia.
 - Verificación: validate:data 191, Vitest 207, Playwright + axe 84 (nueva ruta `fua/campos/04-atencion/`).
+
+**Dependabot (2026-12-11)**: PR #2 (TypeScript 7.0.2) falla en CI porque `astro check` no admite TypeScript 7.0; PR #1 (@types/node 26) pasa, pero no corresponde a Node 24 LTS. Ambos se cierran con comentario y `.github/dependabot.yml` ignora los saltos mayores de esos dos paquetes (T-032).
