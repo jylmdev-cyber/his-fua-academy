@@ -6,7 +6,8 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 
 ### Publicación y CI
 
-- [T-001] (P0, QA) Crear repositorio remoto y primera ejecución de CI **con autorización del responsable** — CI en verde; artefactos `dist`, `lighthouse` disponibles.
+- [T-001] (P0, QA) Revisar la primera ejecución de CI en https://github.com/jylmdev-cyber/his-fua-academy/actions (repositorio creado y `main` + `v0.1.0` subidos con autorización el 2026-12-11) — CI en verde; artefactos `dist`, `lighthouse` disponibles.
+- [T-030] (P1, requiere autorización) Activar GitHub Pages (Source: GitHub Actions) y ejecutar el workflow «Desplegar en GitHub Pages».
 - [T-002] (P1, QA) Revisar resultados de Lighthouse y corregir hasta ≥ 95 en las 4 categorías — informe adjunto en `docs/`.
 - [T-003] (P1, QA) Añadir Gitleaks y CodeQL al CI — jobs en verde.
 - [T-004] (P2, QA) Fijar imágenes Docker por digest — `Dockerfile` con `@sha256:`.

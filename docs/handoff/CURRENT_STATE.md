@@ -1,6 +1,6 @@
 # Estado actual
 
-**Fecha**: 2026-12-11 · **Versión**: 0.1.0 · **Rama**: `main` (repositorio local, sin remoto)
+**Fecha**: 2026-12-11 · **Versión**: 0.1.0 · **Rama**: `main` (remoto público [jylmdev-cyber/his-fua-academy](https://github.com/jylmdev-cyber/his-fua-academy), publicado el 2026-12-11)
 
 ## Funciona (verificado)
 
@@ -18,7 +18,7 @@
 
 ## No verificado
 
-- **CI de GitHub Actions**: nunca ejecutado (no hay remoto).
+- **CI de GitHub Actions**: primera ejecución lanzada el 2026-12-11 con el push inicial; resultado por revisar en la pestaña Actions. GitHub Pages aún no activado (despliegue manual).
 - **Lighthouse**: configurado (`lighthouserc.json`) pero sin medición. No se afirma ninguna puntuación.
 - Revisión manual con lector de pantalla.
 - Reglas HIS contra el documento técnico oficial: 0 de 43 en estado `verificada`. Combinaciones: 4 de 14 verificadas (lista OMS de sexo; sexo, código de prestación y CRED 001/118/119 según la DA 002-2024 V.02).

@@ -40,3 +40,5 @@ Añada una entrada al final por sesión: fecha, agente, objetivo, cambios, verif
 **Cambios**: datos `cie10-sexo-oms.json`, norma `oms-cie10-vol2-2019`, predicados y servicios nuevos, conjunto `combinaciones` v1.0.0, página `/simuladores/combinaciones/`, pruebas unitarias, E2E y axe, documentación.
 
 **Siguiente paso**: T-017 (fuente oficial de edad/sexo por código SIS), T-029 (contrastar campos FUA con el Anexo N° 03) y T-028 (regla de sexo en el simulador HIS).
+
+**Publicación (2026-12-11)**: README detallado con badges; rama `feat/validador-combinaciones` fusionada en `main`; Gitleaks sin hallazgos; con autorización del responsable se creó el repositorio público https://github.com/jylmdev-cyber/his-fua-academy y se subieron `main` y `v0.1.0`. Primera ejecución de CI en cola.
