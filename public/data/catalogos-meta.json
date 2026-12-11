@@ -1,0 +1,31 @@
+{
+  "generado": "2026-11-19",
+  "fuentes": [
+    "REUNIS – CIE-10 MINSA (Excel, VOLUMEN VIGENTE): https://www.minsa.gob.pe/reunis/index.asp?op=3",
+    "RM 447-2024-MINSA Anexo 1 (uso) y Anexo 2 (cese de uso)",
+    "CPMS Anexo 1 – RM 550-2023-MINSA"
+  ],
+  "conteos": {
+    "cie10": 15057,
+    "cie10Vigentes": 15037,
+    "cie10Cesados": 20,
+    "cie10Adicion": 0,
+    "rm447Cese": 20,
+    "rm447Adicion": 0,
+    "cpms": 10815
+  },
+  "sincronizado": "2026-12-11",
+  "origen": "Pipeline del repositorio de referencia jylmdev-cyber/ayuda-his-fuas (scripts/import-catalogos.mjs)",
+  "archivos": {
+    "cie10.json": {
+      "sha256Origen": "85d999043f1495fd275e1d7799909bd2febd296f57bc97d837a002c50a647ece",
+      "sha256Publicado": "d572dde3cea01384ed111ab12216e8577fad6b5e9612eb8f8057805e02ff9de8",
+      "correcciones": 2
+    },
+    "cpms.json": {
+      "sha256Origen": "6f08d29379bb403727d71ae086ad3cdb947e8b63bf286733a361eb19f230df93",
+      "sha256Publicado": "6f08d29379bb403727d71ae086ad3cdb947e8b63bf286733a361eb19f230df93",
+      "correcciones": 0
+    }
+  }
+}

@@ -1,0 +1,444 @@
+[
+  {
+    "num": 1,
+    "slug": "01-turno",
+    "nombre": "Turno (mañana, tarde y noche)",
+    "grupo": "general",
+    "resumen": "Marque con un aspa (\"X\") sobre la opción correspondiente para indicar el turno en el que se brindó la atención de salud.",
+    "reglas": [
+      "En caso de realizar atenciones en los tres turnos (mañana, tarde y noche), deberá utilizar una Hoja HIS por cada turno.",
+      "No se pueden registrar en una misma Hoja HIS las atenciones de los tres turnos, aunque hayan sido realizadas por el mismo personal de salud."
+    ],
+    "tags": ["turno", "cabecera"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 1"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 2,
+    "slug": "02-ano",
+    "nombre": "Año",
+    "grupo": "general",
+    "resumen": "Registre el año en que se brindó la atención de salud y/o se desarrolló la actividad de salud.",
+    "reglas": ["Utilice cuatro (4) dígitos."],
+    "ejemplo": "2026",
+    "tags": ["fecha"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 2"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 3,
+    "slug": "03-mes",
+    "nombre": "Mes",
+    "grupo": "general",
+    "resumen": "Registre el mes en que se brindó la atención de salud y/o se desarrolló la actividad de salud.",
+    "reglas": ["Utilice dos (2) dígitos."],
+    "ejemplo": "02",
+    "tags": ["fecha"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 3"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 4,
+    "slug": "04-nombre-del-establecimiento-de-salud",
+    "nombre": "Nombre del Establecimiento de Salud",
+    "grupo": "general",
+    "resumen": "Registre el nombre del establecimiento de salud donde se realizó la atención de salud.",
+    "reglas": [
+      "Cada establecimiento tiene un código de identificación registrado en las Instituciones Prestadoras de Servicios de Salud (IPRESS).",
+      "El código relaciona el ámbito geográfico (departamento, provincia y distrito) y administrativo (DIRESA/GERESA/DIRIS) del establecimiento.",
+      "Dicho código debe encontrarse activo en el RENIPRES para que se registre la información."
+    ],
+    "ejemplo": "C.S. Bellavista",
+    "tags": ["ipress", "renipres", "establecimiento"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 4"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 5,
+    "slug": "05-unidad-productora-de-servicios-de-salud",
+    "nombre": "Unidad Productora de Servicios de Salud (UPSS)",
+    "grupo": "general",
+    "resumen": "Registre el nombre de la UPSS.",
+    "reglas": [
+      "La UPSS es una relación organizada de las denominaciones y códigos estándar de los servicios de atención de salud directa y de soporte que se brindan en los establecimientos de salud."
+    ],
+    "ejemplo": "Medicina General",
+    "tags": ["upss", "servicio"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 5"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 6,
+    "slug": "06-nombre-del-responsable-de-la-atencion",
+    "nombre": "Nombre del Responsable de la Atención de Salud",
+    "grupo": "general",
+    "resumen": "Registre los nombres y apellidos de la persona que realiza la prestación de salud.",
+    "reglas": [
+      "El registro debe ser claro y legible, asegurándose de incluir los nombres completos.",
+      "Es responsabilidad de cada prestador entregar esta información al personal u oficina de estadística de su establecimiento para que en el punto de digitación se ingresen los datos al sistema.",
+      "Sin el registro previo en el módulo \"Personal de Salud\" del HIS MINSA no podrá digitarse ningún registro de atención del personal pendiente de ingreso."
+    ],
+    "ejemplo": "PÉREZ QUISPE, ANA LUCÍA (nombre ficticio de ejemplo)",
+    "tags": ["personal", "profesional"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 6"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 7,
+    "slug": "07-dia-de-la-atencion-de-salud",
+    "nombre": "Día de la Atención de Salud",
+    "grupo": "atencion",
+    "resumen": "En el casillero correspondiente, registre con números arábigos el día en que se realiza la atención de salud.",
+    "reglas": ["Se consigna el día de la prestación, no el día de digitación."],
+    "tags": ["fecha"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 7"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 8,
+    "slug": "08-documento-identidad-historia-clinica-ficha-familiar",
+    "nombre": "Documento de Identidad, Historia Clínica y Ficha Familiar",
+    "grupo": "atencion",
+    "resumen": "Identificación del paciente o del grupo humano donde se realiza la actividad.",
+    "reglas": [
+      "8.1 Documento de Identidad: registre el número de DNI si es peruano, o Carné de Extranjería, Pasaporte o Documento de Identidad Extranjero si es extranjero. También se puede registrar provisionalmente \"Sin documento\" o CNV.",
+      "8.2.a En una Atención de Salud: registre el número de la Historia Clínica o Ficha Familiar. Si es Ficha Familiar, registre el número asignado a la ficha seguido de un guion y el número del integrante del hogar.",
+      "8.2.b En una Actividad Preventivo Promocional (APP): registre las siglas APP seguidas del código que identifica el lugar, institución o grupo humano organizado (colegios, municipalidades, clubes de madres, vaso de leche, niños, adultos, gestantes, autoridades, etc.).",
+      "8.2.c En una Actividad en Animales (AAA): registre las siglas AAA seguidas del código que identifica el tipo de animal.",
+      "8.3 Gestante y Puérpera: registre en la casilla correspondiente la palabra gestante o puérpera, según sea el caso."
+    ],
+    "ejemplo": "HC: 4521 · Ficha familiar: 00001234-01 · APP140 (actividad con niños) · AAA101 (valores ficticios)",
+    "tags": ["dni", "historia clinica", "ficha familiar", "app", "aaa", "gestante"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 8"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 9,
+    "slug": "09-financiador-de-salud",
+    "nombre": "Financiador de Salud",
+    "grupo": "atencion",
+    "resumen": "Registre el código que corresponda al tipo de financiador que subvenciona la atención de salud del paciente.",
+    "reglas": [
+      "La prestación puede ser cubierta por uno o más financiadores.",
+      "Código 1 = USUARIO: la atención ha sido cubierta por el propio paciente (usuario pagante).",
+      "Código 2 = SIS: pacientes asegurados por el Seguro Integral de Salud; se genera el Formato Único de Atención (FUA) correspondiente.",
+      "Los códigos 3, 4, 5, 6, 7, 8 y 9 deben registrarse únicamente cuando exista un convenio entre instituciones.",
+      "Código 10 = OTROS: exoneraciones \"gratuitas\" relacionadas con actividades realizadas por las estrategias sanitarias.",
+      "Código 11 = EXONERADO: exoneraciones gestionadas por la asistenta social del establecimiento de salud."
+    ],
+    "tags": ["financiador", "sis", "essalud", "soat"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 9"
+      }
+    ],
+    "alertas": [
+      "Inconsistencia en el material de referencia (INC-01): el texto indica que los códigos 3 a 9 requieren convenio, mientras que la nota de la tabla menciona solo 7, 8 y 9. Las descripciones de los códigos 7, 8 y 9 no figuran en el material y están pendientes de verificación."
+    ]
+  },
+  {
+    "num": 10,
+    "slug": "10-pertenencia-etnica",
+    "nombre": "Pertenencia Étnica",
+    "grupo": "atencion",
+    "resumen": "Reconocimiento que una persona hace de un conjunto de características socioeconómicas y culturales que considera propias (idioma, cosmovisión, formas de producción, relaciones de parentesco, entre otras).",
+    "reglas": [
+      "El registro comienza cuando el personal de salud pregunta al paciente a qué etnia se siente o considera pertenecer.",
+      "Se registra el grupo étnico según el código correspondiente de la R.M. N° 975-2017/MINSA, que aprueba la Directiva Administrativa N° 240-MINSA/2017/INS.",
+      "Su propósito es facilitar el registro sistemático de las poblaciones étnicas para conocer su perfil epidemiológico y reducir los indicadores de morbilidad."
+    ],
+    "ejemplo": "58 = Mestizo · 60 = Otro (migrantes extranjeros)",
+    "tags": ["etnia", "interculturalidad"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 10"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 11,
+    "slug": "11-distrito-de-procedencia-del-paciente",
+    "nombre": "Distrito de Procedencia del Paciente",
+    "grupo": "atencion",
+    "resumen": "Distrito de residencia del paciente en los últimos 06 meses.",
+    "reglas": [
+      "En una Atención: el distrito del domicilio actual del paciente en el momento de la atención.",
+      "Se considera residente de un distrito cuando tenga permanencia estable a partir de los 06 meses.",
+      "En una APP: el distrito donde está ubicada la institución o el grupo humano organizado donde se realiza la actividad.",
+      "Si el distrito no corresponde al ámbito geográfico del departamento, registre el distrito y el nombre del departamento para una adecuada ubicación."
+    ],
+    "ejemplo": "Acora · Sacas",
+    "tags": ["ubigeo", "domicilio"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 11"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 12,
+    "slug": "12-centro-poblado",
+    "nombre": "Centro Poblado",
+    "grupo": "atencion",
+    "resumen": "Si cuenta con el dato, registre el nombre del Centro Poblado de residencia del paciente.",
+    "reglas": ["Campo condicionado a la disponibilidad del dato."],
+    "ejemplo": "Villa El Salvador · Estrellita de Belén",
+    "tags": ["ubigeo"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 12"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 13,
+    "slug": "13-edad",
+    "nombre": "Edad",
+    "grupo": "atencion",
+    "resumen": "Registre en valores numéricos y enteros, seguido del identificador del tipo de edad.",
+    "reglas": [
+      "El identificador del tipo de edad puede ser días (D), meses (M) o años (A) de la persona atendida."
+    ],
+    "ejemplo": "25 A",
+    "tags": ["edad"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 13"
+      }
+    ],
+    "alertas": [
+      "El material no establece umbrales para pasar de días a meses o de meses a años; el simulador no aplica reglas sobre ese punto (INC-08)."
+    ]
+  },
+  {
+    "num": 14,
+    "slug": "14-sexo",
+    "nombre": "Sexo",
+    "grupo": "atencion",
+    "resumen": "Sexo de la persona atendida.",
+    "reglas": [
+      "En una Atención: marque \"X\" en M si es de sexo masculino o F si es de sexo femenino.",
+      "En Actividades Preventivo Promocionales (APP) y Actividades en Animales (AAA): deje en blanco y trace una línea oblicua."
+    ],
+    "tags": ["sexo"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 14"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 15,
+    "slug": "15-perimetro-cefalico-y-perimetro-abdominal",
+    "nombre": "Perímetro Cefálico y Perímetro Abdominal",
+    "grupo": "atencion",
+    "resumen": "Medidas antropométricas expresadas normalmente en centímetros (cm).",
+    "reglas": [
+      "Perímetro Cefálico: medida de la cabeza en su parte más ancha, de tal forma que el borde inferior de la cinta métrica pase por el arco superciliar a la altura de las cejas, sobre el pabellón auricular y por la prominencia occipital.",
+      "Perímetro Abdominal: medida de la circunferencia abdominal que se realiza para determinar el riesgo de enfermedades no transmisibles.",
+      "Lea y registre el valor de la medida con una aproximación de 0.1 cm."
+    ],
+    "tags": ["antropometria", "pc", "pab"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 15"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 16,
+    "slug": "16-evaluacion-antropometrica-y-hemoglobina",
+    "nombre": "Evaluación Antropométrica y Hemoglobina",
+    "grupo": "atencion",
+    "resumen": "Peso, talla, hemoglobina y fecha de hemoglobina.",
+    "reglas": [
+      "Peso: valoración del estado nutricional; se expresa en kilogramos (kg) con aproximación de 0.1 kg.",
+      "Talla: longitud o estatura para evaluación del crecimiento y estado nutricional; se expresa en centímetros (cm) con aproximación de 0.1 cm.",
+      "Hemoglobina: principal proteína de transporte de oxígeno; se expresa en gramos por decilitro (g/dL) con aproximación de 0.1 g/dL.",
+      "Fecha de Hemoglobina: fecha de entrega del resultado de laboratorio; permite identificar el resultado en el tiempo y evita la duplicidad."
+    ],
+    "ejemplo": "Peso 66.10 kg · Talla 163.2 cm · Hb 11.1 g/dL",
+    "tags": ["peso", "talla", "hemoglobina", "nutricion"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 16"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 17,
+    "slug": "17-condicion-en-el-establecimiento",
+    "nombre": "Establecimiento",
+    "grupo": "atencion",
+    "resumen": "Condición de atención de la persona respecto al establecimiento de salud: Nuevo (N), Continuador (C) o Reingreso (R).",
+    "reglas": [
+      "Nuevo (N): persona que por primera vez en su vida acude a solicitar atención de salud al establecimiento.",
+      "Continuador (C): persona que acude a atenderse en el establecimiento por segunda o más veces en el año.",
+      "Reingreso (R): persona que acude por primera vez en el año al establecimiento, pero que ya había sido atendida anteriormente, en años anteriores."
+    ],
+    "tags": ["nuevos", "atendidos", "ncr"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 17"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 18,
+    "slug": "18-condicion-en-el-servicio",
+    "nombre": "Servicio",
+    "grupo": "atencion",
+    "resumen": "Condición de atención de la persona respecto al servicio: Nuevo (N), Continuador (C) o Reingreso (R).",
+    "reglas": [
+      "Nuevo (N): persona que por primera vez en su vida acude a solicitar atención de salud en el servicio.",
+      "Continuador (C): persona que acude a atenderse en el servicio por segunda o más veces en el año.",
+      "Reingreso (R): persona que acude por primera vez en el año al servicio, pero que ya había sido atendida anteriormente en el servicio, en años anteriores."
+    ],
+    "tags": ["nuevos", "atendidos", "ncr"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 18"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 19,
+    "slug": "19-diagnostico-motivo-consulta-procedimiento-actividad",
+    "nombre": "Diagnóstico, motivo de consulta, procedimiento y actividades de salud",
+    "grupo": "atencion",
+    "resumen": "Descripción del diagnóstico motivo de consulta y/o actividad de salud realizada.",
+    "reglas": [
+      "Se registra la denominación del diagnóstico, procedimiento o actividad de salud.",
+      "En el FUA, el diagnóstico se escribe sin abreviaturas y con el CIE-10 que corresponda."
+    ],
+    "ejemplo": "Supervisión de embarazo con riesgo de 8 semanas · Plan de parto · Dosaje de hemoglobina con hemoglobinómetro",
+    "tags": ["diagnostico", "motivo de consulta"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 19"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 20,
+    "slug": "20-tipo-de-diagnostico",
+    "nombre": "Tipo de Diagnóstico",
+    "grupo": "atencion",
+    "resumen": "Casilleros P, D y R para clasificar el diagnóstico consignado en el ítem 19.",
+    "reglas": ["Marque la casilla P, D o R según corresponda al diagnóstico registrado."],
+    "tags": ["diagnostico", "tipo"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 20"
+      }
+    ],
+    "alertas": [
+      "El material de referencia no define la denominación de los casilleros P, D y R; su significado está pendiente de verificación contra el Documento Técnico HIS MINSA."
+    ]
+  },
+  {
+    "num": 21,
+    "slug": "21-valor-de-lab",
+    "nombre": "Valor de Lab (VALOR LAB)",
+    "grupo": "atencion",
+    "resumen": "Casillero llenado por el personal asistencial; su uso está sujeto a las consideraciones específicas de cada estrategia.",
+    "reglas": [
+      "Número de dosis de vacunas y controles de tratamiento (gestantes, niños, etc.).",
+      "Número de sesiones en actividades profilácticas.",
+      "Insumos de Planificación Familiar.",
+      "Número de participantes en actividades de capacitación, sesiones educativas o sesiones demostrativas.",
+      "Actividades de seguimiento (controles, número de visitas).",
+      "En actividades en animales, se registra la cantidad de animales.",
+      "Incluye otras consideraciones especificadas en el desarrollo de las actividades de las diferentes estrategias sanitarias nacionales y etapas de vida."
+    ],
+    "tags": ["lab", "vacunas", "sesiones"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 21"
+      }
+    ],
+    "alertas": []
+  },
+  {
+    "num": 22,
+    "slug": "22-codigo-cie-10-cpt",
+    "nombre": "Código CIE-10 / CPT (CPMSS)",
+    "grupo": "atencion",
+    "resumen": "Codificación del diagnóstico y del procedimiento realizado.",
+    "reglas": [
+      "CIE-10: Clasificación Internacional de Enfermedades; permite registrar signos, síntomas, hallazgos anormales, quejas y circunstancias de tipo social que ocupan el lugar de los diagnósticos en los registros de salud.",
+      "CPT / Catálogo Sectorial de Procedimientos de Salud: relación ordenada de las denominaciones y códigos de las identificaciones estándar, basado en la codificación y clasificación Current Procedural Terminology."
+    ],
+    "ejemplo": "Z3591 · 59401.06 · 85018.01",
+    "tags": ["cie10", "cpt", "cpmss", "codificacion"],
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Hoja HIS — ítem 22"
+      }
+    ],
+    "alertas": []
+  }
+]

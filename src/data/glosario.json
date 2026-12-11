@@ -1,0 +1,262 @@
+[
+  {
+    "termino": "AAA",
+    "definicion": "Actividad en Animales: actividad de salud realizada en animales a nivel comunitario (por ejemplo, campañas de vacunación antirrábica). En la Hoja HIS se identifica con el código AAA seguido del tipo de animal.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "APP",
+    "definicion": "Actividad Preventivo Promocional: actividad dirigida a grupos humanos organizados (colegios, clubes de madres, vaso de leche, etc.). En la Hoja HIS se identifica con las siglas APP seguidas del código del grupo.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Asegurado SIS",
+    "definicion": "Toda persona residente en el país que está bajo la cobertura financiera en alguno de los regímenes de financiamiento de las IAFAS SIS.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "CIE-10",
+    "definicion": "Clasificación Internacional de Enfermedades, décima revisión: permite registrar signos, síntomas, hallazgos anormales, quejas y circunstancias sociales que ocupan el lugar de los diagnósticos. En el ítem 22 se usa la versión MINSA.",
+    "ver": "catalogos/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "CNV",
+    "definicion": "Certificado de Nacido Vivo: registro que puede consignarse provisionalmente como identificación cuando el recién nacido aún no tiene documento.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "CPMS / CPT",
+    "definicion": "Catálogo Sectorial de Procedimientos de Salud: relación ordenada de denominaciones y códigos estándar de procedimientos, basado en la codificación Current Procedural Terminology.",
+    "ver": "catalogos/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "DIRESA / GERESA / DIRIS",
+    "definicion": "Direcciones Regionales de Salud, Gerencias Regionales de Salud y Direcciones de Redes Integradas de Salud: instancias administrativas a las que se adscribe el código de cada establecimiento.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Establecimiento de salud (EESS)",
+    "definicion": "Institución Prestadora de Servicios de Salud con código de identificación registrado y activo en el RENIPRES, que relaciona su ámbito geográfico y administrativo.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Ficha Familiar",
+    "definicion": "Instrumento de registro del hogar; en la Hoja HIS se consigna su número seguido de un guion y el número del integrante (ejemplo: 00001234-01).",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "FUA",
+    "definicion": "Formato Único de Atención: instrumento en el que se registran y acreditan, en físico o medio magnético, los datos de las prestaciones otorgadas a asegurados SIS. Tiene carácter de declaración jurada.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Historia Clínica",
+    "definicion": "Registro clínico del paciente; la información de la Hoja HIS y del FUA debe ser consistente con ella, incluido el diagnóstico de la misma fecha.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "HIS MINSA",
+    "definicion": "Sistema de información basado en una plataforma web para el registro de diagnósticos, procedimientos y otras actividades de consultorio externo y extramurales.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Hoja HIS",
+    "definicion": "Registro Diario de Atención y Otras Actividades de Salud: instrumento de recojo de datos con dos secciones (datos generales y específicos) y hasta 22 ítems por hoja.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "IAFAS SIS",
+    "definicion": "Instituciones Administradoras de Fondos de Aseguramiento en Salud del SIS: regímenes de financiamiento bajo los cuales una persona es asegurada.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "IPRESS",
+    "definicion": "Institución Prestadora de Servicios de Salud: entidad donde se brinda la atención y que registra su código en el RENIPRES.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Lote",
+    "definicion": "Conjunto de Hojas HIS digitadas, con un máximo de 20 hojas, agrupadas según especialidad para su control de calidad y devolución.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "N / C / R",
+    "definicion": "Nuevo, Continuador y Reingreso: condición de atención de la persona respecto al establecimiento (ítem 17) y al servicio (ítem 18).",
+    "ver": "catalogos/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "P / D / R",
+    "definicion": "Casilleros del tipo de diagnóstico (ítem 20 de la Hoja HIS y campo de diagnósticos del FUA) que clasifican cada diagnóstico consignado.",
+    "ver": "catalogos/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Punto de digitación",
+    "definicion": "Lugar donde se ingresan al sistema HIS MINSA las Hojas HIS registradas en físico cuando el establecimiento no cuenta con condiciones tecnológicas.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "RENIEC",
+    "definicion": "Registro Nacional de Identificación y Estado Civil: fuente de interoperabilidad que actualiza los datos del paciente documentado, por lo que la fecha de nacimiento (*) es opcional.",
+    "ver": "his/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "RENIPRES",
+    "definicion": "Registro Nacional de IPRESS: el código del establecimiento debe estar activo en este registro para que se acepte la información registrada.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Representante del asegurado SIS",
+    "definicion": "Persona con capacidad de ejercicio que actúa a nombre del asegurado; firma el FUA cuando el paciente no puede colocar su huella digital.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "SIS",
+    "definicion": "Seguro Integral de Salud: financiador código 2 en la Hoja HIS; su cobertura genera el Formato Único de Atención correspondiente.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "UPSS",
+    "definicion": "Unidad Productora de Servicios de Salud: relación organizada de denominaciones y códigos estándar de los servicios de atención directa y de soporte (ítem 5).",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "VALOR LAB",
+    "definicion": "Casillero del ítem 21 llenado por el personal asistencial: dosis de vacunas, sesiones profilácticas, insumos de planificación familiar, participantes, visitas de seguimiento o cantidad de animales.",
+    "ver": "his/items/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  },
+  {
+    "termino": "Declaración jurada",
+    "definicion": "Carácter legal del FUA: quien lo suscribe asume la veracidad de los datos ante los procesos de validación prestacional y financiera del SIS.",
+    "ver": "fua/",
+    "fuentes": [
+      {
+        "normaId": "material-estudio-his-fua-2025"
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "front": "¿Cuántas hojas HIS admite como máximo un lote de digitación?",
+    "back": "20 hojas por lote, agrupadas según especialidad.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Cuál es el nombre oficial de la Hoja HIS?",
+    "back": "Registro Diario de Atención y Otras Actividades de Salud.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Cuándo entrega el personal asistencial las Hojas HIS al responsable de estadística?",
+    "back": "Al término de la jornada, en forma diaria.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Cuál es el plazo máximo de devolución de las hojas digitadas al establecimiento de origen?",
+    "back": "No superior a un mes, o una vez finalizado el proceso de digitación y control de calidad.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Cada cuánto se realiza la reunión de monitoreo de errores de registro?",
+    "back": "Mensualmente, entre el responsable de estadística y el jefe del establecimiento.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Qué significa UPSS?",
+    "back": "Unidad Productora de Servicios de Salud: relación organizada de denominaciones y códigos estándar de los servicios de atención directa y de soporte.",
+    "tag": "Hoja HIS"
+  },
+  {
+    "front": "¿Qué carácter tiene el FUA?",
+    "back": "Carácter de declaración jurada (Directiva N° 002-2024-SIS/GREP-V.02).",
+    "tag": "FUA"
+  },
+  {
+    "front": "¿Cuántas prestaciones se registran por FUA?",
+    "back": "Solo una (01) prestación por FUA, con llenado legible.",
+    "tag": "FUA"
+  },
+  {
+    "front": "¿Quién registra y firma los datos de productos farmacéuticos e insumos en el FUA?",
+    "back": "El responsable de farmacia o quien haga sus veces; la cantidad prescrita y entregada es obligatoria.",
+    "tag": "FUA"
+  },
+  {
+    "front": "¿Vigencia de la Directiva N° 002-2024-SIS/GREP-V.02?",
+    "back": "Aprobada por R.J. N° 000178-2024-SIS/J, publicada el 30/11/2024 (deja sin efecto la V.01). Fecha exacta de entrada en vigencia: pendiente de verificación.",
+    "tag": "Normativa"
+  },
+  {
+    "front": "¿Vigencia de la Directiva N° 001-2025-SIS/GREP-V.01?",
+    "back": "Desde el 01 de octubre del año 2025.",
+    "tag": "Normativa"
+  },
+  {
+    "front": "¿Qué procesos de auditoría norma la Directiva N° 001-2025-SIS/GREP-V.01?",
+    "back": "Auditoría automatizada, auditoría de pertinencia y auditoría presencial.",
+    "tag": "Normativa"
+  },
+  {
+    "front": "¿Dónde se registra el código por curso de vida en el FUA?",
+    "back": "En la sección \"DE LA ATENCIÓN\", campo COD. PRESTA.",
+    "tag": "Curso de vida"
+  },
+  {
+    "front": "¿Qué ocurre si una prestación se consigna con un código por curso de vida?",
+    "back": "Queda excluida la posibilidad de registrar simultáneamente esas mismas atenciones mediante códigos fragmentados en otros FUA.",
+    "tag": "Curso de vida"
+  }
+]

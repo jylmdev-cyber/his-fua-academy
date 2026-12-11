@@ -1,0 +1,200 @@
+{
+  "his": {
+    "name": "HIS MINSA",
+    "acronym": "Health Information System (HIS)",
+    "definition": "El HIS MINSA es un sistema de información basado en una plataforma web que permite el registro de diagnósticos, procedimientos y otras actividades realizadas en consultorio externo y en actividades extramurales. Los datos recopilados permiten conocer las atenciones brindadas, la frecuencia de los diagnósticos y cómo evolucionan los indicadores de salud.",
+    "purposes": [
+      {
+        "title": "Control de servicios",
+        "detail": "Llevar un control de los servicios prestados a los usuarios.",
+        "icon": "activity"
+      },
+      {
+        "title": "Estadísticas",
+        "detail": "Obtener estadísticas de la producción de servicios de salud.",
+        "icon": "gauge"
+      },
+      {
+        "title": "Datos epidemiológicos",
+        "detail": "Obtener datos epidemiológicos de la población atendida.",
+        "icon": "database"
+      },
+      {
+        "title": "Costos de atención",
+        "detail": "Establecer los costos de la atención prestada a cada paciente.",
+        "icon": "scale"
+      },
+      {
+        "title": "Perfiles",
+        "detail": "Elaborar perfiles a partir de la información registrada.",
+        "icon": "book"
+      }
+    ],
+    "scope": [
+      "A todo el personal de salud que brinda atención en consulta ambulatoria en actividades de tipo preventivo promocional.",
+      "Al personal de las Oficinas de Estadística de los Establecimientos de Salud, Microrredes, Redes de Salud, Gerencias y Direcciones Regionales de Salud.",
+      "A los coordinadores y responsables encargados de la gestión de las Estrategias Sanitarias y Etapas de Vida.",
+      "A todos los directivos, profesionales, médicos, personal asistencial, personal de estadística y otros con responsabilidad directamente vinculada con el Sistema de Información en Salud."
+    ],
+    "scenarios": [
+      {
+        "id": "linea",
+        "title": "Escenario en línea",
+        "detail": "Se da en establecimientos de salud que cuentan con internet permanente y computadoras con conexión en red en las áreas de atención. El registro de cada actividad realizada con el paciente —diagnósticos, tratamientos, solicitudes y resultados de exámenes— se registra en tiempo real mediante la Hoja HIS y queda almacenado en el sistema HIS MINSA. Esta información se integra a la historia clínica del paciente y puede ser consultada por los prestadores de salud en cualquier momento.",
+        "icon": "database"
+      },
+      {
+        "id": "fisico",
+        "title": "Escenario en físico",
+        "detail": "Se da en establecimientos de salud sin acceso a internet o con conexión limitada. El registro se hace usando la Hoja HIS en papel. Una vez completados los registros de la atención de salud, las Hojas HIS se llevan al punto de digitación, donde se ingresan en el sistema HIS MINSA.",
+        "icon": "file"
+      }
+    ],
+    "instrument": {
+      "name": "Registro Diario de Atención y Otras Actividades de Salud (Hoja HIS)",
+      "detail": "La Hoja HIS está diseñada en dos secciones principales: Datos Generales y Datos Específicos. Estas se distribuyen en casilleros numerados y descritos de manera detallada. En cada Hoja HIS se consignan los datos generales y es posible registrar hasta 22 ítems con información específica relacionada con la atención y/o actividad de salud."
+    },
+    "responsibility": "La responsabilidad de registrar la actividad en la Hoja HIS recae en la persona que brinda la atención de salud en el consultorio externo o lleva a cabo la actividad de salud extramural. Este registro debe realizarse de manera inmediata después de realizada la atención o actividad de salud correspondiente.",
+    "acopio": [
+      "Es responsabilidad del personal de salud asistencial entregar las Hojas HIS de manera oportuna al responsable de estadística del establecimiento de salud.",
+      "Es responsabilidad del personal de estadística del establecimiento digitar diariamente las Hojas HIS o derivarlas al punto de digitación más cercano, si no cuenta con las condiciones tecnológicas.",
+      "Una vez digitadas, las Hojas HIS deben ser agrupadas en lotes según especialidad y devueltas al establecimiento de salud de origen en un plazo no superior a un mes o una vez finalizado el proceso de digitación y control de calidad.",
+      "Cada establecimiento de salud es responsable de archivar las Hojas HIS en condiciones adecuadas, garantizando su conservación y cumpliendo las normas de archivo para evitar su deterioro."
+    ],
+    "quality": "El control de calidad del registro y codificación de las hojas HIS es realizado en primera instancia por el responsable de estadística del establecimiento, quien devolverá las hojas HIS erradas al personal de salud para la subsanación del dato errado.",
+    "sendDate": "El personal de salud asistencial entrega las Hojas HIS al término de la jornada, en forma diaria, al responsable de estadística del Establecimiento de Salud.",
+    "monitoring": "El responsable de estadística del Establecimiento de Salud coordina con el jefe del Establecimiento una reunión mensual para mostrar los errores de registro en las Hojas HIS encontrados en el mes y proponer soluciones de mejora.",
+    "usageRules": [
+      {
+        "title": "Uso individual",
+        "detail": "Cada Hoja HIS es de uso exclusivo para una persona; una misma Hoja HIS no puede ser utilizada por dos personas."
+      },
+      {
+        "title": "Registro de múltiples atenciones",
+        "detail": "Se pueden registrar atenciones y/o actividades de más de un día en una misma Hoja HIS, siempre que correspondan a la misma persona."
+      },
+      {
+        "title": "Uso por turno",
+        "detail": "Se utiliza una Hoja HIS por turno. Es posible registrar atenciones de más de un día en una misma hoja, siempre que no correspondan a diferentes personas y estén dentro del mismo turno."
+      },
+      {
+        "title": "No se registran atenciones de diferentes meses",
+        "detail": "No se deben registrar en una misma Hoja HIS atenciones correspondientes a distintos meses."
+      },
+      {
+        "title": "Fecha de la prestación",
+        "detail": "Las atenciones y/o actividades deben registrarse en la Hoja HIS con la fecha en que se realice la prestación."
+      },
+      {
+        "title": "Consistencia con la Historia Clínica",
+        "detail": "La información registrada en la Historia Clínica del paciente debe ser la misma que se registra en la Hoja HIS, incluyendo diagnóstico, actividad o procedimientos realizados. No puede registrarse un diagnóstico en la historia clínica y otro distinto en la Hoja HIS para un paciente atendido en la misma fecha."
+      }
+    ],
+    "structure": [
+      {
+        "term": "Lote",
+        "def": "Conjunto de Hojas HIS, con un máximo de 20 hojas por lote."
+      },
+      {
+        "term": "Página",
+        "def": "Número correlativo de cada Hoja HIS dentro del lote."
+      },
+      {
+        "term": "Fecha de Procesamiento",
+        "def": "Día en que se realiza el registro en el sistema HIS MINSA."
+      },
+      {
+        "term": "DNI del Digitador",
+        "def": "Número de identificación del responsable de la digitación."
+      }
+    ]
+  },
+  "patientFields": [
+    {
+      "nombre": "Nombres y Apellidos del Paciente",
+      "regla": "De acuerdo a su documento de identidad nacional o extranjero."
+    },
+    {
+      "nombre": "Fecha de Nacimiento (*)",
+      "regla": "Registro opcional. Se utiliza solamente en niños y adultos indocumentados peruanos o extranjeros, ya que la información se actualiza a través de la interoperabilidad con el RENIEC."
+    },
+    {
+      "nombre": "Fecha del último resultado de hemoglobina (Hb)",
+      "regla": "Solo se registra en niños menores de 5 años, adolescentes y gestantes. Se registra sin realizar el ajuste por altura. Es la fecha en que se entrega el resultado del análisis de hemoglobina; su utilidad radica en identificar el resultado en el tiempo y evitar su duplicidad si es registrado más de una vez por diferentes profesionales de salud."
+    },
+    {
+      "nombre": "Fecha de la Última Regla",
+      "regla": "Se registra solamente en gestantes. Permite determinar la edad gestacional y la fecha probable de parto. Si no se dispone de esta información, se debe registrar la fecha de la primera ecografía."
+    }
+  ],
+  "personalModule": {
+    "note": "Todo el personal que brinde atención directa a los pacientes en la consulta externa del establecimiento de salud debe ser ingresado en el módulo de \"Personal de Salud\" del sistema HIS MINSA.",
+    "groups": [
+      {
+        "title": "Datos Personales",
+        "fields": [
+          "Tipo de Documento de Identidad",
+          "Número de Documento de Identidad",
+          "Nombres",
+          "Apellido Paterno",
+          "Apellido Materno",
+          "Sexo",
+          "Fecha de nacimiento",
+          "País"
+        ]
+      },
+      {
+        "title": "Datos Profesionales",
+        "fields": ["Profesión", "Colegio", "Número de Colegiatura"]
+      },
+      {
+        "title": "Datos Laborales",
+        "fields": ["Estado laboral", "Fecha de alta", "Condición laboral"]
+      }
+    ]
+  },
+  "dataFlow": [
+    {
+      "title": "Registro inmediato",
+      "detail": "El profesional que brinda la atención registra la actividad en la Hoja HIS apenas concluye la prestación.",
+      "when": "Inmediato",
+      "icon": "clipboard"
+    },
+    {
+      "title": "Entrega diaria",
+      "detail": "El personal asistencial entrega las Hojas HIS al término de la jornada al responsable de estadística del establecimiento.",
+      "when": "Diario",
+      "icon": "clock"
+    },
+    {
+      "title": "Digitación",
+      "detail": "Estadística digita diariamente las hojas o las deriva al punto de digitación más cercano si no cuenta con condiciones tecnológicas.",
+      "when": "Diario",
+      "icon": "database"
+    },
+    {
+      "title": "Control de calidad",
+      "detail": "El responsable de estadística valida registro y codificación; devuelve las hojas erradas para subsanación del dato.",
+      "when": "Continuo",
+      "icon": "check"
+    },
+    {
+      "title": "Lotes y devolución",
+      "detail": "Las hojas digitadas se agrupan en lotes según especialidad (máx. 20 hojas) y retornan al establecimiento de origen.",
+      "when": "≤ 1 mes",
+      "icon": "layers"
+    },
+    {
+      "title": "Monitoreo mensual",
+      "detail": "Reunión mensual entre estadística y jefatura para revisar errores de registro y proponer mejoras.",
+      "when": "Mensual",
+      "icon": "target"
+    },
+    {
+      "title": "Archivo",
+      "detail": "El establecimiento archiva las Hojas HIS en condiciones adecuadas, cumpliendo las normas de archivo.",
+      "when": "Permanente",
+      "icon": "building"
+    }
+  ]
+}

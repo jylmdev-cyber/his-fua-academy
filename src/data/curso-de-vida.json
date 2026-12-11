@@ -1,0 +1,122 @@
+{
+  "finalidad": "Contribuir a la optimización del registro prestacional en el Formato Único de Atención (FUA) del primer nivel de atención, promoviendo la consolidación de las atenciones integrales por curso de vida en un único registro por atención, mediante la incorporación de los códigos 301-306, en relación con el Modelo de Cuidado Integral de Salud por Curso de Vida.",
+  "ambito": "El presente Documento Técnico es de aplicación en las Instituciones Prestadoras de Servicios de Salud (DIRESA), Gerencias Regionales de Salud (GERESA), Direcciones de Redes Integradas de Salud (DIRIS) o las instancias que hagan sus veces, siempre que cuenten con convenio vigente suscrito con el SIS.",
+  "codes": [
+    {
+      "codigo": "301",
+      "nombre": "Cuidado Integral de Salud del Niño",
+      "rango": "Etapa de niño",
+      "edades": {
+        "min": 0,
+        "max": 11
+      },
+      "estado": "referencial",
+      "fuentes": [
+        {
+          "normaId": "dt-codigos-curso-de-vida",
+          "seccion": "Fichas de registro del material de estudio"
+        }
+      ]
+    },
+    {
+      "codigo": "302",
+      "nombre": "Cuidado Integral de Salud del Adolescente",
+      "rango": "12 a 17 años (RC 01)",
+      "edades": {
+        "min": 12,
+        "max": 17
+      },
+      "estado": "referencial",
+      "fuentes": [
+        {
+          "normaId": "dt-codigos-curso-de-vida",
+          "seccion": "Fichas de registro del material de estudio"
+        }
+      ]
+    },
+    {
+      "codigo": "303",
+      "nombre": "Cuidado Integral de Salud del Joven",
+      "rango": "18 a 29 años",
+      "edades": {
+        "min": 18,
+        "max": 29
+      },
+      "estado": "referencial",
+      "fuentes": [
+        {
+          "normaId": "dt-codigos-curso-de-vida",
+          "seccion": "Fichas de registro del material de estudio"
+        }
+      ]
+    },
+    {
+      "codigo": "304",
+      "nombre": "Cuidado Integral de Salud del Adulto",
+      "rango": "30 a 59 años",
+      "edades": {
+        "min": 30,
+        "max": 59
+      },
+      "estado": "referencial",
+      "fuentes": [
+        {
+          "normaId": "dt-codigos-curso-de-vida",
+          "seccion": "Fichas de registro del material de estudio"
+        }
+      ]
+    },
+    {
+      "codigo": "305",
+      "nombre": "Cuidado Integral de Salud del Adulto Mayor",
+      "rango": "60 años a más",
+      "edades": {
+        "min": 60,
+        "max": null
+      },
+      "estado": "referencial",
+      "fuentes": [
+        {
+          "normaId": "dt-codigos-curso-de-vida",
+          "seccion": "Fichas de registro del material de estudio"
+        }
+      ]
+    },
+    {
+      "codigo": "306",
+      "nombre": null,
+      "rango": null,
+      "edades": null,
+      "estado": "pendiente",
+      "fuentes": [
+        {
+          "normaId": "nota-elperuano-2026-03-05-curso-de-vida",
+          "seccion": "Nota de prensa: menciona seis etapas (incluida «prenatal») sin asignar código a etapa"
+        }
+      ]
+    }
+  ],
+  "rangeNote": "El documento técnico enmarca los códigos en el rango 301-306. El material de estudio solo detalla las fichas 301 a 305. La descripción del código 306 no se publica hasta verificarla contra el documento técnico oficial.",
+  "rules": [
+    {
+      "title": "Invariabilidad de la estructura del FUA",
+      "detail": "La implementación de los códigos modulares por curso de vida (301-306) no implica modificación alguna en la estructura, campos o diseño del Formato Único de Atención."
+    },
+    {
+      "title": "Lineamientos para el registro del código",
+      "detail": "Los códigos por curso de vida deberán registrarse en la sección \"DE LA ATENCIÓN\", específicamente en el campo CODIGO DE PRESTACION (COD. PRESTA.). Este registro identifica la atención integral realizada bajo el enfoque de curso de vida, consolidando en un solo código las intervenciones efectuadas dentro de la misma atención."
+    },
+    {
+      "title": "Responsabilidad profesional: firma y sello en el anverso del FUA",
+      "detail": "Cada FUA debe ser firmado y sellado por el responsable de la atención. El personal de salud que firma asume responsabilidad técnica, legal y administrativa sobre la veracidad y consistencia del registro."
+    },
+    {
+      "title": "Régimen de coexistencia y uso concurrente de códigos prestacionales",
+      "detail": "La incorporación de los códigos modulares por curso de vida no deroga, sustituye ni limita la vigencia de los códigos prestacionales previamente existentes."
+    },
+    {
+      "title": "Exclusión de registro fragmentado",
+      "detail": "Cuando una prestación de salud sea consignada mediante un código prestacional por curso de vida, queda excluida la posibilidad de registrar simultáneamente esas mismas atenciones mediante códigos fragmentados en otros FUA."
+    }
+  ]
+}

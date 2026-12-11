@@ -1,0 +1,223 @@
+[
+  {
+    "num": 1,
+    "slug": "01-numeracion-del-fua",
+    "nombre": "De la numeración del FUA",
+    "detalle": "Es el número que identificará la atención brindada por la IPRESS y debe estar preimpreso en el FUA. El segundo campo corresponde al lote.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 2,
+    "slug": "02-institucion-prestadora-de-servicios-de-salud",
+    "nombre": "De la Institución Prestadora de Servicios de Salud (IPRESS)",
+    "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS que realiza la atención, personal que atiende, lugar de atención (intramural / extramural), tipo de atención (ambulatoria, referencia, emergencia) y referencia realizada por.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 3,
+    "slug": "03-asegurado-usuario",
+    "nombre": "Del asegurado / usuario",
+    "detalle": "Identificación (TDI y N° de documento), código del asegurado SIS (DIRESA/otros y número), asegurado de otras IAFAS, apellidos y nombres, sexo, salud materna (gestante / puérpera), fechas (probable de parto, nacimiento, fallecimiento), N° de historia clínica y etnia.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 4,
+    "slug": "04-atencion",
+    "nombre": "De la atención",
+    "detalle": "Fecha de atención (día, mes, año), hora en formato de 24 horas, UPS y código de prestación (COD. PRESTA), donde se consigna el código por curso de vida cuando corresponda.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 5,
+    "slug": "05-concepto-prestacional",
+    "nombre": "Concepto prestacional",
+    "detalle": "Atención directa y demás conceptos de la prestación registrada.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 6,
+    "slug": "06-destino-del-asegurado-usuario",
+    "nombre": "Del destino del asegurado / usuario",
+    "detalle": "Alta, cita, hospitalización, emergencia, consulta externa, apoyo al diagnóstico, contra referido, fallecido o corte administrativo.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 7,
+    "slug": "07-se-refiere-contrarrefiere-a",
+    "nombre": "Se refiere / contrarrefiere a",
+    "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS a la que se refiere / contrarrefiere y N° de hoja de refer / contrarr.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 8,
+    "slug": "08-actividades-preventivas-y-otros",
+    "nombre": "Actividades preventivas y otros",
+    "detalle": "Peso (kg), talla (cm), presión arterial (mmHg), IMC (kg/m2), perímetro abdominal; de la gestante (CPN, edad gestacional, altura uterina, parto vertical, control puerperio); del recién nacido (edad gestacional, APGAR 1° y 5°, corte tardío de cordón); actividades de gestante/RN/niño/adolescente/joven y adulto (RN prematuro, bajo peso al nacer, enfermedad congénita, TAP/EEDP o TEPSI, consejería nutricional, consejería integral, evaluación integral); adulto mayor (VACAM, tamizaje de salud mental); tamizaje de patologías crónicas (Hb glicosilada, dosaje de albúmina en orina, depuración de creatinina).",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 9,
+    "slug": "09-vacunas",
+    "nombre": "Vacunas (N° de dosis)",
+    "detalle": "BCG, DPT, APO, ASA, SPR, SR, HVB, influenza, parotiditis, rubéola, rotavirus, DT adulto, IPV, pentavalente, antiamarílica, antineumocócica, antitetánica, VPH, otra vacuna, completas para la edad (410) y grupo de riesgo HVB.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 10,
+    "slug": "10-diagnosticos",
+    "nombre": "Diagnósticos",
+    "detalle": "Hasta cinco diagnósticos con descripción sin abreviaturas, tipo de diagnóstico (P/D/R) y código CIE-10, tanto de ingreso como de egreso.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 11,
+    "slug": "11-nombre-del-responsable-de-la-atencion",
+    "nombre": "Nombre del responsable de la atención",
+    "detalle": "N° de DNI, nombre del responsable de la atención y N° de colegiatura; código del responsable (médico, farmacéutico, cirujano dentista, biólogo, obstetra, enfermera, trabajadora social, psicóloga, tecnólogo médico, nutrición, técnico en enfermería, otro), especialidad, N° RNE y condición de egresado.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 12,
+    "slug": "12-productos-farmaceuticos-medicamentos",
+    "nombre": "Productos farmacéuticos / medicamentos",
+    "detalle": "Código SISMED, nombre, forma farmacéutica, concentración y cantidades; sujeto a topes de medicamentos según forma de presentación (RC 06).",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 13,
+    "slug": "13-dispositivos-medicos-productos-sanitarios",
+    "nombre": "Dispositivos médicos / productos sanitarios",
+    "detalle": "Registro de los dispositivos médicos y productos sanitarios entregados.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 14,
+    "slug": "14-procedimientos-imagenes-laboratorio",
+    "nombre": "Procedimientos / diagnóstico por imágenes / laboratorio",
+    "detalle": "Registro de procedimientos médicos, imágenes y laboratorio; la cantidad de procedimientos es obligatoria.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 15,
+    "slug": "15-subcomponente-prestacional",
+    "nombre": "Subcomponente prestacional (procedimiento)",
+    "detalle": "Detalle del subcomponente del procedimiento registrado.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 16,
+    "slug": "16-observaciones",
+    "nombre": "Observaciones",
+    "detalle": "Anotaciones adicionales que sustenten el registro.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  },
+  {
+    "num": 17,
+    "slug": "17-firmas-sello-y-huella",
+    "nombre": "Firmas y sello del profesional / firma y huella del asegurado",
+    "detalle": "Firma y sello del responsable de la atención en el anverso del FUA; firma y huella digital del asegurado o, de no ser posible, del representante con nombres, apellidos y documento de identificación.",
+    "estado": "referencial",
+    "fuentes": [
+      {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Estructura del FUA según material de estudio (numeración por verificar contra anexo)"
+      }
+    ]
+  }
+]

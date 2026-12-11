@@ -1,0 +1,245 @@
+{
+  "fua": {
+    "norma": "Directiva N° 002-2024-SIS/GREP-V.02",
+    "titulo": "Directiva para el registro de la información de las prestaciones otorgadas a los asegurados del Seguro Integral de Salud (SIS) en el Formato Único de Atención (FUA)",
+    "vigencia": "Aprobada por R.J. N° 000178-2024-SIS/J (El Peruano, 30/11/2024), que deja sin efecto la V.01 (R.J. N° 000050-2024-SIS/J). Fecha de entrada en vigencia de la V.02 pendiente de verificación.",
+    "finalidad": "Mejorar el registro de la información de las prestaciones otorgadas a los asegurados del SIS, en el Formato Único de Atención (FUA).",
+    "objetivo": "Estandarizar y regular el proceso de registros de datos, de las prestaciones de salud y administrativas, en el Formato Único de Atención (FUA).",
+    "definitions": [
+      {
+        "term": "Asegurado",
+        "def": "Toda persona residente en el país que esté bajo la cobertura financiera en alguno de los regímenes de financiamiento de las IAFAS SIS."
+      },
+      {
+        "term": "Representante del asegurado SIS",
+        "def": "Es la persona con capacidad de ejercicio que actúa a nombre del asegurado SIS."
+      },
+      {
+        "term": "Formato Único de Atención (FUA)",
+        "def": "Es el instrumento en el que se registran y acreditan, en físico o en medio magnético, los datos requeridos por el SIS sobre las prestaciones asistenciales y/o administrativas, como los del asegurado que la recibe. Se utiliza como fuente de información para los registros informáticos del SIS, así como para los procesos de validación prestacional y financiera. El FUA tiene carácter de DECLARACIÓN JURADA."
+      },
+      {
+        "term": "Prestaciones de salud",
+        "def": "Son atenciones de salud otorgadas a los asegurados SIS en las IPRESS de acuerdo a su categoría y cartera de servicios. Pueden ser prestaciones promocionales, preventivas, recuperativas, paliativas y de rehabilitación; se desarrollan en forma intramural y extramural."
+      }
+    ],
+    "rules": [
+      "Los datos de la prestación de salud son registrados y firmados por el personal de salud que brindó la atención, según corresponde.",
+      "Los datos de productos farmacéuticos e insumos deben ser registrados y firmados por el responsable de farmacia o la que haga sus veces. El registro de la cantidad prescrita y entregada es de carácter obligatorio.",
+      "En caso de apoyo al diagnóstico, los datos son registrados y firmados por el responsable que corresponda. El registro de la cantidad de procedimientos médicos es de carácter obligatorio.",
+      "Para el FUA físico que registra prestaciones de salud, debe contar con la firma y huella digital del asegurado, en señal de conformidad.",
+      "En caso de que el paciente no pueda colocar su huella digital, debe firmar el representante del asegurado, quien debe consignar adicionalmente sus nombres y apellidos completos y el número de su documento de identificación.",
+      "Se registra solo una (01) prestación por FUA. El llenado de los espacios debe asegurar legibilidad.",
+      "El FUA físico será digitado en los aplicativos informáticos del SIS, de acuerdo a los criterios de oportunidad acordados con el SIS.",
+      "Para los procesos de supervisión, control y auditoría que realice el SIS, se darán por rechazados los registros que por sus características no sustenten su autenticidad.",
+      "La IPRESS debe asegurar la incorporación del FUA físico en la historia clínica del asegurado SIS, para efectos de procesos de control u otros que el SIS realice."
+    ],
+    "fields": [
+      {
+        "num": 1,
+        "nombre": "De la numeración del FUA",
+        "detalle": "Es el número que identificará la atención brindada por la IPRESS y debe estar preimpreso en el FUA. El segundo campo corresponde al lote."
+      },
+      {
+        "num": 2,
+        "nombre": "De la Institución Prestadora de Servicios de Salud (IPRESS)",
+        "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS que realiza la atención, personal que atiende, lugar de atención (intramural / extramural), tipo de atención (ambulatoria, referencia, emergencia) y referencia realizada por."
+      },
+      {
+        "num": 3,
+        "nombre": "Del asegurado / usuario",
+        "detalle": "Identificación (TDI y N° de documento), código del asegurado SIS (DIRESA/otros y número), asegurado de otras IAFAS, apellidos y nombres, sexo, salud materna (gestante / puérpera), fechas (probable de parto, nacimiento, fallecimiento), N° de historia clínica y etnia."
+      },
+      {
+        "num": 4,
+        "nombre": "De la atención",
+        "detalle": "Fecha de atención (día, mes, año), hora en formato de 24 horas, UPS y código de prestación (COD. PRESTA), donde se consigna el código por curso de vida cuando corresponda."
+      },
+      {
+        "num": 5,
+        "nombre": "Concepto prestacional",
+        "detalle": "Atención directa y demás conceptos de la prestación registrada."
+      },
+      {
+        "num": 6,
+        "nombre": "Del destino del asegurado / usuario",
+        "detalle": "Alta, cita, hospitalización, emergencia, consulta externa, apoyo al diagnóstico, contra referido, fallecido o corte administrativo."
+      },
+      {
+        "num": 7,
+        "nombre": "Se refiere / contrarrefiere a",
+        "detalle": "Código RENIPRESS de la IPRESS, nombre de la IPRESS a la que se refiere / contrarrefiere y N° de hoja de refer / contrarr."
+      },
+      {
+        "num": 8,
+        "nombre": "Actividades preventivas y otros",
+        "detalle": "Peso (kg), talla (cm), presión arterial (mmHg), IMC (kg/m2), perímetro abdominal; de la gestante (CPN, edad gestacional, altura uterina, parto vertical, control puerperio); del recién nacido (edad gestacional, APGAR 1° y 5°, corte tardío de cordón); actividades de gestante/RN/niño/adolescente/joven y adulto (RN prematuro, bajo peso al nacer, enfermedad congénita, TAP/EEDP o TEPSI, consejería nutricional, consejería integral, evaluación integral); adulto mayor (VACAM, tamizaje de salud mental); tamizaje de patologías crónicas (Hb glicosilada, dosaje de albúmina en orina, depuración de creatinina)."
+      },
+      {
+        "num": 9,
+        "nombre": "Vacunas (N° de dosis)",
+        "detalle": "BCG, DPT, APO, ASA, SPR, SR, HVB, influenza, parotiditis, rubéola, rotavirus, DT adulto, IPV, pentavalente, antiamarílica, antineumocócica, antitetánica, VPH, otra vacuna, completas para la edad (410) y grupo de riesgo HVB."
+      },
+      {
+        "num": 10,
+        "nombre": "Diagnósticos",
+        "detalle": "Hasta cinco diagnósticos con descripción sin abreviaturas, tipo de diagnóstico (P/D/R) y código CIE-10, tanto de ingreso como de egreso."
+      },
+      {
+        "num": 11,
+        "nombre": "Nombre del responsable de la atención",
+        "detalle": "N° de DNI, nombre del responsable de la atención y N° de colegiatura; código del responsable (médico, farmacéutico, cirujano dentista, biólogo, obstetra, enfermera, trabajadora social, psicóloga, tecnólogo médico, nutrición, técnico en enfermería, otro), especialidad, N° RNE y condición de egresado."
+      },
+      {
+        "num": 12,
+        "nombre": "Productos farmacéuticos / medicamentos",
+        "detalle": "Código SISMED, nombre, forma farmacéutica, concentración y cantidades; sujeto a topes de medicamentos según forma de presentación (RC 06)."
+      },
+      {
+        "num": 13,
+        "nombre": "Dispositivos médicos / productos sanitarios",
+        "detalle": "Registro de los dispositivos médicos y productos sanitarios entregados."
+      },
+      {
+        "num": 14,
+        "nombre": "Procedimientos / diagnóstico por imágenes / laboratorio",
+        "detalle": "Registro de procedimientos médicos, imágenes y laboratorio; la cantidad de procedimientos es obligatoria."
+      },
+      {
+        "num": 15,
+        "nombre": "Subcomponente prestacional (procedimiento)",
+        "detalle": "Detalle del subcomponente del procedimiento registrado."
+      },
+      {
+        "num": 16,
+        "nombre": "Observaciones",
+        "detalle": "Anotaciones adicionales que sustenten el registro."
+      },
+      {
+        "num": 17,
+        "nombre": "Firmas y sello del profesional / firma y huella del asegurado",
+        "detalle": "Firma y sello del responsable de la atención en el anverso del FUA; firma y huella digital del asegurado o, de no ser posible, del representante con nombres, apellidos y documento de identificación."
+      }
+    ],
+    "destinationOptions": [
+      "Alta",
+      "Cita",
+      "Hospitalización",
+      "Emergencia",
+      "Consulta externa",
+      "Apoyo al diagnóstico",
+      "Contra referido",
+      "Fallecido",
+      "Corte administrativo"
+    ],
+    "responsibleCodes": [
+      "Médico",
+      "Farmacéutico",
+      "Cirujano dentista",
+      "Biólogo",
+      "Obstetra",
+      "Enfermera",
+      "Trabajadora social",
+      "Psicóloga",
+      "Tecnólogo médico",
+      "Nutrición",
+      "Técnico en enfermería",
+      "Otro"
+    ],
+    "callouts": [
+      "Marcado con aspa \"X\" en los recuadros que corresponda.",
+      "La hora de atención se registra en formato de 24 horas.",
+      "Registrar el código prestacional según curso de vida en el campo COD. PRESTA.",
+      "RC 04: marcar el destino del asegurado según corresponda.",
+      "RC 06: topes de medicamentos según forma de presentación.",
+      "RC 14: registrar las actividades preventivas.",
+      "En el ítem \"Dx\" deberá escribirse el número que corresponde al diagnóstico (1, 2, 3, etc.).",
+      "Diagnóstico sin abreviatura; registrar tipo de diagnóstico y CIE-10 según corresponda."
+    ]
+  },
+  "auditoria": {
+    "norma": "Directiva N° 001-2025-SIS/GREP-V.01",
+    "titulo": "Directiva que regula la auditoría de seguros de las prestaciones de salud brindadas por las IPRESS que cuentan con convenio o contrato con el Seguro Integral de Salud (SIS)",
+    "vigencia": "Deroga instrumentos anteriores desde el 01/10/2025 según la publicación oficial; número de R.J. aprobatoria pendiente de confirmación.",
+    "finalidad": "Garantizar que las prestaciones de salud brindadas a los asegurados del Seguro Integral de Salud cumplan con las condiciones de calidad de los servicios de salud, en el marco de los convenios o contratos suscritos; así como, prevenir la ocurrencia de prestaciones indebidas.",
+    "objetivoGeneral": "Establecer las disposiciones para la ejecución de la auditoría de seguros que realiza el Seguro Integral de Salud a las IPRESS públicas, privadas o mixtas, en el marco de los convenios o contratos suscritos, que permita verificar el correcto cumplimiento de las obligaciones referidas a las prestaciones de salud otorgadas a los asegurados del Seguro Integral de Salud.",
+    "procesos": [
+      {
+        "nombre": "Auditoría Automatizada",
+        "detail": "Implementar y normar el proceso de auditoría automatizada de las prestaciones registradas."
+      },
+      {
+        "nombre": "Auditoría de Pertinencia",
+        "detail": "Implementar y normar el proceso de auditoría de pertinencia de las prestaciones."
+      },
+      {
+        "nombre": "Auditoría Presencial",
+        "detail": "Implementar y normar el proceso de auditoría presencial en las IPRESS."
+      }
+    ],
+    "ambito": "La presente directiva es de cumplimiento obligatorio para todos los órganos del pliego del Seguro Integral de Salud a nivel nacional y para las Instituciones Prestadoras de Servicios de Salud (IPRESS) públicas, privadas o mixtas en lo que corresponda, en el marco de los convenios o contratos vigentes suscritos con el SIS.",
+    "derogadas": [
+      "Directiva Administrativa N° 001-2016-SIS/GREP-V.03, que establece el proceso de control presencial posterior de las prestaciones de salud financiadas por el SIS y sus anexos, aprobada por R.J. N° 006-2016/SIS.",
+      "Directiva que establece el procedimiento de levantamiento de observaciones de los Formatos Únicos de Atención en el proceso de evaluación automática del SIS, aprobada por R.J. N° 231-2022-SIS/J.",
+      "Directiva N° 003-2023-SIS/GREP-V.03, que regula el control prestacional electrónico del SIS y sus anexos, aprobada por R.J. N° 049-2023/SIS/J."
+    ]
+  },
+  "comparativa": [
+    {
+      "aspecto": "Propósito",
+      "his": "Registrar todas las atenciones y actividades de salud del establecimiento, sin importar el financiador.",
+      "fua": "Registrar y acreditar las prestaciones otorgadas a asegurados SIS para la validación prestacional y financiera."
+    },
+    {
+      "aspecto": "Norma / fuente",
+      "his": "Procedimiento de registro HIS MINSA — Documento Técnico 2025 de la OGTI.",
+      "fua": "Directiva N° 002-2024-SIS/GREP-V.02, vigente desde el 01/06/2024."
+    },
+    {
+      "aspecto": "Cuándo se usa",
+      "his": "En toda atención de consulta externa, APP y AAA, con cualquier financiador.",
+      "fua": "Solo cuando el financiador es 2 (SIS); se registra una (01) prestación por FUA."
+    },
+    {
+      "aspecto": "Estructura",
+      "his": "Datos generales y específicos: hasta 22 ítems por fila de atención.",
+      "fua": "17 campos, desde la numeración de la IPRESS hasta firmas y huella."
+    },
+    {
+      "aspecto": "Quién registra",
+      "his": "El profesional que brinda la atención, de manera inmediata tras la actividad.",
+      "fua": "El profesional que brindó la atención; farmacia firma productos farmacéuticos; apoyo al diagnóstico, su responsable."
+    },
+    {
+      "aspecto": "Firma y conformidad",
+      "his": "Firma y sello del responsable HIS MINSA en la cabecera de la hoja.",
+      "fua": "Firma y sello del profesional más firma y huella del asegurado o de su representante."
+    },
+    {
+      "aspecto": "Valor legal",
+      "his": "Instrumento de recojo de datos para estadística, epidemiología y costos.",
+      "fua": "Declaración jurada y fuente de los registros informáticos del SIS."
+    },
+    {
+      "aspecto": "Digitación y devolución",
+      "his": "Digitación diaria en el establecimiento o punto de digitación; lotes de hasta 20 hojas devueltos en ≤ 1 mes.",
+      "fua": "Digitación en los aplicativos del SIS según criterios de oportunidad acordados; se incorpora a la historia clínica."
+    },
+    {
+      "aspecto": "Control de calidad",
+      "his": "Estadística del establecimiento devuelve las hojas erradas para subsanación.",
+      "fua": "Supervisión, control y auditoría del SIS: se rechazan registros que no sustenten autenticidad."
+    },
+    {
+      "aspecto": "Códigos característicos",
+      "his": "Ítems 17/18 (N-C-R), ítem 21 (VALOR LAB) e ítem 22 (CIE-10 / CPMS).",
+      "fua": "COD. PRESTA con códigos por curso de vida 301-306 y CIE-10 en diagnósticos."
+    }
+  ],
+  "puntosContacto": [
+    "El financiador código 2 (SIS) consignado en el ítem 9 de la Hoja HIS es el que genera el FUA correspondiente.",
+    "Ambos instrumentos se incorporan a la historia clínica del paciente o asegurado.",
+    "El diagnóstico de la Hoja HIS, el del FUA y el de la historia clínica deben ser consistentes para una misma fecha.",
+    "La condición N/C/R se registra en los ítems 17 y 18 de la hoja, mientras que el código por curso de vida consolida la atención integral en el FUA."
+  ]
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "financiador",
+    "titulo": "Financiador de salud",
+    "itemRef": "Hoja HIS — ítem 9",
+    "completitud": "parcial",
+    "nota": "Los códigos 7, 8 y 9 se mencionan en el material, pero su denominación no figura en él (INC-01). Se muestran como pendientes de verificación.",
+    "fuentes": [{ "normaId": "material-estudio-his-fua-2025", "seccion": "Ítem 9 — Financiador de salud" }],
+    "filas": [
+      { "codigo": "1", "etiqueta": "Usuario", "nota": "Atención cubierta por el propio paciente (usuario pagante).", "estado": "referencial" },
+      { "codigo": "2", "etiqueta": "Seguro Integral de Salud (SIS)", "nota": "Genera el Formato Único de Atención (FUA) correspondiente.", "estado": "referencial" },
+      { "codigo": "3", "etiqueta": "EsSalud", "estado": "referencial" },
+      { "codigo": "4", "etiqueta": "SOAT", "estado": "referencial" },
+      { "codigo": "5", "etiqueta": "Sanidad FAP", "estado": "referencial" },
+      { "codigo": "6", "etiqueta": "Sanidad Naval", "estado": "referencial" },
+      { "codigo": "7", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" },
+      { "codigo": "8", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" },
+      { "codigo": "9", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" },
+      { "codigo": "10", "etiqueta": "Otros", "nota": "Exoneraciones «gratuitas» relacionadas con actividades de las estrategias sanitarias.", "estado": "referencial" },
+      { "codigo": "11", "etiqueta": "Exonerado", "nota": "Exoneraciones gestionadas por la asistenta social del establecimiento.", "estado": "referencial" }
+    ]
+  },
+  {
+    "id": "condicion-ncr",
+    "titulo": "Condición de atención N / C / R",
+    "itemRef": "Hoja HIS — ítems 17 (establecimiento) y 18 (servicio)",
+    "completitud": "completa",
+    "nota": "Se aplica por separado al establecimiento (ítem 17) y al servicio (ítem 18).",
+    "fuentes": [{ "normaId": "material-estudio-his-fua-2025", "seccion": "Ítems 17 y 18" }],
+    "filas": [
+      { "codigo": "N", "etiqueta": "Nuevo", "nota": "Acude por primera vez en su vida a solicitar atención (al establecimiento o al servicio).", "estado": "referencial" },
+      { "codigo": "C", "etiqueta": "Continuador", "nota": "Acude a atenderse por segunda o más veces en el año.", "estado": "referencial" },
+      { "codigo": "R", "etiqueta": "Reingreso", "nota": "Acude por primera vez en el año, pero ya había sido atendido en años anteriores.", "estado": "referencial" }
+    ]
+  },
+  {
+    "id": "pertenencia-etnica",
+    "titulo": "Pertenencia étnica (muestra)",
+    "itemRef": "Hoja HIS — ítem 10",
+    "completitud": "muestra",
+    "nota": "MUESTRA PARCIAL. El material ilustra solo los códigos 58 y 60. La tabla completa figura en el Anexo N° 2 de la D.A. N° 240-MINSA/2017/INS (R.M. N° 975-2017/MINSA) y está pendiente de incorporación.",
+    "fuentes": [{ "normaId": "rm-975-2017-minsa", "seccion": "Anexo N° 2" }, { "normaId": "material-estudio-his-fua-2025", "seccion": "Ítem 10" }],
+    "filas": [
+      { "codigo": "58", "etiqueta": "Mestizo", "estado": "referencial" },
+      { "codigo": "60", "etiqueta": "Otro", "nota": "Migrantes extranjeros, según el ejemplo del material.", "estado": "referencial" }
+    ]
+  },
+  {
+    "id": "tipo-diagnostico",
+    "titulo": "Tipo de diagnóstico",
+    "itemRef": "Hoja HIS — ítem 20",
+    "completitud": "parcial",
+    "nota": "El material identifica los casilleros P, D y R, pero no define su denominación. Pendiente de verificación contra el Documento Técnico HIS MINSA.",
+    "fuentes": [{ "normaId": "material-estudio-his-fua-2025", "seccion": "Ítem 20" }],
+    "filas": [
+      { "codigo": "P", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" },
+      { "codigo": "D", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" },
+      { "codigo": "R", "etiqueta": null, "nota": "Denominación pendiente de verificación.", "estado": "pendiente" }
+    ]
+  },
+  {
+    "id": "tipo-edad",
+    "titulo": "Identificador del tipo de edad",
+    "itemRef": "Hoja HIS — ítem 13",
+    "completitud": "completa",
+    "nota": "La edad se registra en valores numéricos enteros seguidos del identificador.",
+    "fuentes": [{ "normaId": "material-estudio-his-fua-2025", "seccion": "Ítem 13" }],
+    "filas": [
+      { "codigo": "D", "etiqueta": "Días", "estado": "referencial" },
+      { "codigo": "M", "etiqueta": "Meses", "estado": "referencial" },
+      { "codigo": "A", "etiqueta": "Años", "estado": "referencial" }
+    ]
+  },
+  {
+    "id": "turno",
+    "titulo": "Turno de atención",
+    "itemRef": "Hoja HIS — ítem 1",
+    "completitud": "completa",
+    "nota": "Una Hoja HIS por turno.",
+    "fuentes": [{ "normaId": "material-estudio-his-fua-2025", "seccion": "Ítem 1" }],
+    "filas": [
+      { "codigo": "M", "etiqueta": "Mañana", "estado": "referencial" },
+      { "codigo": "T", "etiqueta": "Tarde", "estado": "referencial" },
+      { "codigo": "N", "etiqueta": "Noche", "estado": "referencial" }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "fecha": "2026-12-11",
+    "version": "0.1.0",
+    "ambito": "software",
+    "titulo": "Base del proyecto HIS & FUA Academy",
+    "cambios": [
+      "Auditoría del sitio de referencia y plan de implementación por fases.",
+      "Proyecto Astro 7 + TypeScript estricto + Tailwind CSS 4 con Design System propio, modo claro/oscuro y navegación accesible.",
+      "Centro de conocimiento HIS con página permanente para cada uno de los 22 ítems.",
+      "Centro de conocimiento FUA con página para cada uno de los 17 campos del material de estudio.",
+      "Biblioteca de códigos CIE-10 MINSA y CPMS con búsqueda sin tildes, filtros, copia y exportación CSV.",
+      "Simulador HIS con varias atenciones y diagnósticos, validación en tiempo real y exportación del ejercicio."
+    ]
+  },
+  {
+    "fecha": "2026-12-11",
+    "version": "reglas-his 1.0.0",
+    "ambito": "reglas",
+    "titulo": "Conjunto de reglas HIS versión 1.0.0",
+    "cambios": [
+      "43 reglas declarativas con ID, fuente, estado de revisión y casos de prueba.",
+      "HIS-ATE-010 (financiador con convenio) y HIS-ATE-029 (grupos para la fecha de Hb) quedan en estado «pendiente de verificación normativa» por inconsistencias de la fuente."
+    ]
+  },
+  {
+    "fecha": "2026-12-11",
+    "version": "normativa 2026.12",
+    "ambito": "normativa",
+    "titulo": "Verificación inicial de normas",
+    "cambios": [
+      "Directiva N° 002-2024-SIS/GREP-V.02: aprobada por R.J. N° 000178-2024-SIS/J (El Peruano, 30/11/2024).",
+      "Código prestacional 306: pendiente de verificación (sin asignación oficial localizada)."
+    ]
+  },
+  {
+    "fecha": "2026-12-11",
+    "version": "catalogos 2026-11-19",
+    "ambito": "catalogos",
+    "titulo": "Catálogos CIE-10 MINSA y CPMS",
+    "cambios": [
+      "Incorporados desde el pipeline del sitio de referencia (generados el 2026-11-19).",
+      "Corregida la codificación de dos nombres de capítulo CIE-10 (INC-09)."
+    ]
+  }
+]
