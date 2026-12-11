@@ -19,6 +19,8 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 - [T-013] (P1) Verificar el código 306 en el documento técnico de curso de vida — datos completos con fuente o se mantiene pendiente.
 - [T-014] (P1) Confirmar la RJ de aprobación de la DA 001-2025-SIS/GREP.
 - [T-015] (P1) Contrastar los 17 campos del FUA con el anexo de la DA 002-2024 V.02 (INC-12).
+- [T-017] (P0) Obtener los anexos de la DA 002-2024-SIS/GREP V.02 (códigos prestacionales con edad mínima/máxima y sexo; diagnósticos por prestación) e incorporarlos como `src/data/sis/prestaciones.json` — CMB-PRE-002/003 y CMB-CMB-001 dejan de estar pendientes.
+- [T-018] (P1) Buscar una tabla oficial MINSA/SIS de consistencia edad ↔ CIE-10 — CMB-EDA-002 resuelta o documentada como inexistente.
 - [T-016] (P2) Completar la tabla de pertenencia étnica con fuente oficial (INC-11).
 
 ### Funcionalidad
@@ -31,6 +33,8 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 - [T-025] (P2, interfaz) `/herramientas/` (calculadora de edad, validador de formato de códigos) y `/favoritos/` (fase 17).
 - [T-026] (P2, interfaz) PWA con Workbox, precache versionado y aviso de actualización (fase 18).
 - [T-027] (P3, interfaz) Web Worker para el índice de catálogos (TD-N04).
+
+- [T-028] (P2, reglas) Reutilizar la regla de sexo OMS en el simulador HIS (diagnóstico vs. ítem 14) — nueva regla `HIS-DX-007` con casos.
 
 ### Accesibilidad
 

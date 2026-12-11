@@ -6,13 +6,13 @@
 
 | Verificación                                          | Resultado                                                                                          |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm validate:data`                                  | Catálogos íntegros (SHA-256), referencias cruzadas OK, 129 pruebas de datos y reglas               |
-| `pnpm test` (Vitest)                                  | 145/145                                                                                            |
+| `pnpm validate:data`                                  | Catálogos íntegros (SHA-256), referencias cruzadas OK, 175 pruebas de datos y reglas               |
+| `pnpm test` (Vitest)                                  | 191/191                                                                                            |
 | `pnpm check` (astro check)                            | 0 errores, 0 avisos                                                                                |
 | `pnpm lint`                                           | Sin errores                                                                                        |
-| `pnpm build`                                          | 59 páginas; Pagefind indexa 56                                                                     |
-| Playwright E2E (Edge local, escritorio + Pixel 7)     | 16/16                                                                                              |
-| axe-core (13 rutas × claro/oscuro × escritorio/móvil) | 52/52 sin violaciones WCAG A/AA                                                                    |
+| `pnpm build`                                          | 60 páginas; Pagefind indexa 57                                                                     |
+| Playwright E2E (Edge local, escritorio + Pixel 7)     | 22/22                                                                                              |
+| axe-core (14 rutas × claro/oscuro × escritorio/móvil) | 56/56 sin violaciones WCAG A/AA                                                                    |
 | Navegador (manual)                                    | Inicio, simulador con ejemplo, CIE-10, Ctrl+K, móvil 375 px sin desbordamiento, sin errores de CSP |
 | Docker                                                | Imagen construida (~99 MB); contenedor endurecido responde 200/404 con cabeceras de seguridad      |
 
@@ -21,11 +21,11 @@
 - **CI de GitHub Actions**: nunca ejecutado (no hay remoto).
 - **Lighthouse**: configurado (`lighthouserc.json`) pero sin medición. No se afirma ninguna puntuación.
 - Revisión manual con lector de pantalla.
-- Reglas contra el documento técnico oficial: 0 de 43 en estado `verificada`.
+- Reglas HIS contra el documento técnico oficial: 0 de 43 en estado `verificada`. Combinaciones: 1 de 13 verificada (lista OMS de sexo).
 
 ## Módulos
 
-Disponibles: inicio, HIS (22 ítems), FUA (17 campos), catálogos CIE-10/CPMS/prestacionales, curso de vida, simulador HIS, normativa, glosario, novedades, acerca de, privacidad, 404, búsqueda global.
+Disponibles: inicio, HIS (22 ítems), FUA (17 campos), catálogos CIE-10/CPMS/prestacionales, curso de vida, simulador HIS, validador de combinaciones CIE-10/edad/sexo/código prestacional, normativa, glosario, novedades, acerca de, privacidad, 404, búsqueda global.
 
 No implementados: visores HIS/FUA, simuladores FUA e integrado, laboratorio de auditoría, academia, herramientas, favoritos unificados, PWA. No hay enlaces ni botones hacia ellos.
 
@@ -39,6 +39,9 @@ No implementados: visores HIS/FUA, simuladores FUA e integrado, laboratorio de a
 - 17 campos del FUA según material, no contrastados con el anexo oficial — INC-12.
 - Fórmula de producción extramural no publicada — INC-02.
 - RJ de aprobación de la DA 001-2025-SIS/GREP (000115-2025-SIS/J) por confirmar.
+
+- Tabla de códigos prestacionales SIS con edad mínima, máxima y sexo (anexos de la DA 002-2024-SIS/GREP V.02): no incorporada; el PDF de gob.pe rechazó la descarga automatizada (403).
+- Restricciones edad ↔ CIE-10 y diagnósticos admitidos por prestación: sin fuente oficial incorporada.
 
 ## Particularidades técnicas
 

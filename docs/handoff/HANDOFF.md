@@ -4,7 +4,7 @@
 
 ## En una frase
 
-La base de la plataforma está construida y probada localmente (unitarias, E2E, axe, Docker); falta publicarla con autorización, ejecutar CI y Lighthouse por primera vez, verificar las reglas contra el documento técnico oficial y construir los módulos restantes.
+La base de la plataforma y el validador de combinaciones están construidos y probados localmente (unitarias, E2E, axe, Docker); falta publicarlos con autorización, ejecutar CI y Lighthouse por primera vez, verificar las reglas contra el documento técnico oficial y construir los módulos restantes.
 
 ## Para continuar
 
