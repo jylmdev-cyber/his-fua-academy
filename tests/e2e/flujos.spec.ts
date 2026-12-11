@@ -99,3 +99,42 @@ test('rutas antiguas redirigen a las nuevas', async ({ page }) => {
   await page.goto('simulador/');
   await page.waitForURL(/simuladores\/his\/$/);
 });
+
+test.describe('validador de combinaciones', () => {
+  test('ejemplo coherente: sin observaciones y con comprobaciones pendientes declaradas', async ({
+    page,
+  }) => {
+    const errores = vigilarConsola(page);
+    await page.goto('simuladores/combinaciones/');
+    await expect(page.locator('[data-estado-catalogo]')).toContainText('cargado', { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Ejemplo coherente' }).click();
+    const veredicto = page.locator('[data-veredicto]');
+    await expect(veredicto).toContainText('Sin observaciones en las reglas disponibles');
+    await expect(veredicto).toContainText('no realizadas');
+    await expect(page.locator('#cmb-edad')).toContainText('24 años');
+    expect(errores).toEqual([]);
+  });
+
+  test('varón con diagnóstico obstétrico: advertencia OMS junto al campo sexo', async ({ page }) => {
+    await page.goto('simuladores/combinaciones/');
+    await page.getByRole('button', { name: 'Ejemplo: sexo inconsistente' }).click();
+    await expect(page.locator('[data-veredicto]')).toContainText('Revise antes de registrar');
+    await expect(page.locator('[data-hallazgos]')).toContainText('CMB-SEX-001');
+    await expect(page.locator('#cmb-sexo-error')).toContainText('CMB-SEX-001');
+  });
+
+  test('código CPMS en la casilla CIE-10 y código 306: error y pendiente, nunca validado', async ({
+    page,
+  }) => {
+    await page.goto('simuladores/combinaciones/');
+    await page.getByLabel('Femenino (F)').check();
+    await page.getByLabel('Fecha de nacimiento').fill('2000-01-01');
+    await page.getByLabel('Diagnóstico CIE-10').fill('85018');
+    await page.getByLabel('Código prestacional SIS').fill('306');
+    await page.getByRole('button', { name: 'Validar combinación' }).click();
+    await expect(page.locator('[data-veredicto]')).toContainText('Corrija antes de registrar');
+    await expect(page.locator('#cmb-cie-error')).toContainText('CMB-DX-001');
+    await expect(page.getByLabel('Diagnóstico CIE-10')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('[data-pendientes]')).toContainText('CMB-PRE-001');
+  });
+});

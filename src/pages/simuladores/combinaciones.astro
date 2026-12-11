@@ -1,0 +1,613 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import Icon from '../../components/ui/Icon.astro';
+import EstadoBadge from '../../components/ui/EstadoBadge.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import { cursoVida, normas, reglasCombinaciones, tablaSexoOms } from '../../lib/data';
+import { jsonSeguro } from '../../lib/json';
+import { url } from '../../lib/url';
+
+const nombresNormas = Object.fromEntries(normas.map((n) => [n.id, n.numero ?? n.titulo]));
+const estadoBadge: Record<string, string> = {
+  verificada: 'verificado',
+  referencial: 'referencial',
+  pendiente: 'pendiente',
+  suspendida: 'derogado',
+};
+const activas = reglasCombinaciones.reglas.filter((r) => r.estadoRevision !== 'pendiente').length;
+const pendientes = reglasCombinaciones.reglas.length - activas;
+---
+
+<Base
+  title="Validador de combinaciones CIE-10, edad, sexo y código prestacional"
+  description="Simulador educativo que revisa, antes de registrar, la consistencia entre diagnóstico CIE-10, edad, sexo y código prestacional SIS, indicando qué se valida, con qué fuente y qué está pendiente de verificación normativa."
+  tipo="Simulador"
+  wide
+>
+  <PageHeader
+    titulo="Validador de combinaciones antes de registrar"
+    eyebrow="Practicar"
+    subtitulo="Compruebe si un diagnóstico CIE-10, la edad, el sexo y el código prestacional SIS son consistentes entre sí antes de registrarlos en la Hoja HIS o el FUA."
+    migas={[{ label: 'Simuladores', href: 'simuladores/' }, { label: 'Combinaciones' }]}
+  />
+
+  <Alerta tipo="aviso" titulo="Use solo datos ficticios · resultado orientativo">
+    No ingrese datos de pacientes reales; nada se guarda ni se envía. Solo se aplican {activas} reglas con
+    fuente identificada; otras {pendientes} comprobaciones quedan pendientes de verificación normativa y se
+    muestran como tales. Un resultado sin observaciones no garantiza la aceptación por el SIS ni por el MINSA.
+  </Alerta>
+
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_28rem]">
+    <form id="cmb-form" class="card min-w-0 space-y-5" novalidate aria-labelledby="t-datos">
+      <h2 id="t-datos" class="text-lg font-bold">
+        Datos de la atención (ficticios)
+      </h2>
+
+      <div class="no-print flex flex-wrap gap-2" role="group" aria-label="Ejemplos ficticios">
+        <button type="button" class="btn-ghost text-sm" data-ejemplo="coherente">
+          Ejemplo coherente
+        </button>
+        <button type="button" class="btn-ghost text-sm" data-ejemplo="sexo">
+          Ejemplo: sexo inconsistente
+        </button>
+        <button type="button" class="btn-ghost text-sm" data-ejemplo="edad">
+          Ejemplo: edad fuera de rango
+        </button>
+      </div>
+
+      <fieldset id="cmb-sexo" aria-describedby="cmb-sexo-error">
+        <legend class="label">Sexo</legend>
+        <div class="mt-1 flex gap-6">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="sexo" value="F" class="size-4" /> Femenino (F)
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="sexo" value="M" class="size-4" /> Masculino (M)
+          </label>
+        </div>
+        <p id="cmb-sexo-error" class="mt-1 text-xs text-red-700 dark:text-red-400" hidden></p>
+      </fieldset>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="cmb-nac">
+            Fecha de nacimiento
+          </label>
+          <input
+            class="input"
+            type="date"
+            id="cmb-nac"
+            name="fechaNacimiento"
+            aria-describedby="cmb-nac-error"
+          />
+          <p id="cmb-nac-error" class="mt-1 text-xs text-red-700 dark:text-red-400" hidden></p>
+        </div>
+        <div>
+          <label class="label" for="cmb-at">
+            Fecha de atención
+          </label>
+          <input class="input" type="date" id="cmb-at" name="fechaAtencion" aria-describedby="cmb-edad" />
+          <p id="cmb-edad" class="mt-1 text-xs text-slate-600 dark:text-slate-400" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div>
+        <label class="label" for="cmb-cie">
+          Diagnóstico CIE-10
+        </label>
+        <input
+          class="input font-mono uppercase"
+          id="cmb-cie"
+          name="cie"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Ej.: Z34.9"
+          aria-describedby="cmb-cie-desc cmb-cie-error"
+        />
+        <p id="cmb-cie-desc" class="mt-1 text-xs text-slate-600 dark:text-slate-400" aria-live="polite"></p>
+        <p id="cmb-cie-error" class="mt-1 text-xs text-red-700 dark:text-red-400" hidden></p>
+        <p class="mt-1 text-xs">
+          <a class="link inline-block min-h-6 py-1" href={url('catalogos/cie10/')}>
+            Buscar en la biblioteca CIE-10
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <label class="label" for="cmb-pre">
+          Código prestacional SIS
+        </label>
+        <input
+          class="input font-mono"
+          id="cmb-pre"
+          name="prestacional"
+          inputmode="numeric"
+          autocomplete="off"
+          list="cmb-pre-lista"
+          placeholder="Ej.: 303"
+          aria-describedby="cmb-pre-desc cmb-pre-error"
+        />
+        <datalist id="cmb-pre-lista">
+          {cursoVida.codes.map((c) => (
+            <option value={c.codigo}>{c.nombre ?? 'Pendiente de verificación normativa'}</option>
+          ))}
+        </datalist>
+        <p id="cmb-pre-desc" class="mt-1 text-xs text-slate-600 dark:text-slate-400" aria-live="polite"></p>
+        <p id="cmb-pre-error" class="mt-1 text-xs text-red-700 dark:text-red-400" hidden></p>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          Incorporados: códigos de curso de vida 301-306 (
+          <a class="link" href={url('curso-de-vida/')}>
+            ver tabla
+          </a>
+          ). Otros códigos se aceptan, pero su edad y sexo permitidos no se pueden validar.
+        </p>
+      </div>
+
+      <div class="no-print flex flex-wrap gap-2">
+        <button type="submit" class="btn-primary">
+          <Icon name="shield-check" class="size-4" /> Validar combinación
+        </button>
+        <button type="reset" class="btn-secondary">
+          <Icon name="rotate-ccw" class="size-4" /> Limpiar
+        </button>
+      </div>
+    </form>
+
+    <section
+      aria-labelledby="t-resultado"
+      class="xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
+    >
+      <div class="card">
+        <h2 id="t-resultado" class="text-lg font-bold">
+          Resultado
+        </h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          Reglas de combinaciones v{reglasCombinaciones.version} ·
+          <span data-estado-catalogo>Cargando catálogo CIE-10…</span>
+        </p>
+        <div class="mt-3" role="status" data-veredicto></div>
+        <h3 class="mt-4 text-sm font-bold">Hallazgos</h3>
+        <ul class="mt-2 space-y-2" data-hallazgos></ul>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-bold">
+            Comprobaciones no realizadas (<span data-n-pendientes>0</span>)
+          </summary>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            Pendientes de verificación normativa: no se aplican hasta contar con la fuente oficial.
+          </p>
+          <ul class="mt-2 space-y-2" data-pendientes></ul>
+        </details>
+        <details class="mt-3">
+          <summary class="cursor-pointer text-sm font-bold">
+            Reglas cumplidas (<span data-n-correctos>0</span>)
+          </summary>
+          <ul class="mt-2 space-y-1 text-sm" data-correctos></ul>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="t-reglas" class="mt-10">
+    <h2 id="t-reglas" class="text-2xl font-bold">
+      Qué se valida y con qué fuente
+    </h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      La lista de sexo proviene del Volumen 2 de la CIE-10 (OMS, 6.ª ed. 2019), Anexo 7.8:
+      {tablaSexoOms.conteos.femenino} categorías femeninas y {tablaSexoOms.conteos.masculino} masculinas. La
+      OMS la recomienda para revisar la consistencia y pedir aclaración: figurar en ella no impide usar un
+      código en ambos sexos, por eso su resultado es una advertencia y no un error.
+    </p>
+    <div
+      tabindex="0"
+      role="region"
+      aria-label="Tabla de reglas del validador de combinaciones"
+      class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"
+    >
+      <table class="table-his min-w-[48rem]">
+        <caption class="sr-only">Reglas del validador de combinaciones</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Comprobación</th>
+            <th scope="col">Severidad</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Fuente</th>
+          </tr>
+        </thead>
+        <tbody>
+          {reglasCombinaciones.reglas.map((r) => (
+            <tr>
+              <td class="font-mono text-xs whitespace-nowrap">{r.id}</td>
+              <td>
+                {r.descripcion}
+                {r.motivoEstado && (
+                  <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">{r.motivoEstado}</p>
+                )}
+              </td>
+              <td class="text-sm">
+                {r.estadoRevision === 'pendiente'
+                  ? '—'
+                  : r.severidad === 'critico'
+                    ? 'Error crítico'
+                    : r.severidad === 'advertencia'
+                      ? 'Advertencia'
+                      : 'Información'}
+              </td>
+              <td>
+                <EstadoBadge estado={estadoBadge[r.estadoRevision] ?? r.estadoRevision} />
+              </td>
+              <td class="text-xs">
+                <a class="link" href={`${url('normativa/')}#${r.fuente.normaId}`}>
+                  {nombresNormas[r.fuente.normaId] ?? r.fuente.normaId}
+                </a>
+                {r.fuente.seccion && <> — {r.fuente.seccion}</>}
+                {r.fuente.pagina && <>, p. {r.fuente.pagina}</>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <Fuentes
+    fuentes={[
+      { normaId: 'oms-cie10-vol2-2019', seccion: '4.3.8 y Anexo 7.8', pagina: '155, 259-264' },
+      { normaId: 'rm-447-2024-minsa', seccion: 'Anexos 1 y 2' },
+      { normaId: 'dt-codigos-curso-de-vida' },
+      { normaId: 'directiva-002-2024-sis-grep-v02' },
+    ]}
+  />
+
+  <script
+    type="application/json"
+    id="cmb-datos"
+    set:html={jsonSeguro({ nombresNormas, urlNormativa: url('normativa/'), urlCie: url('data/cie10.json') })}
+  />
+  <script>
+    import {
+      crearConsultaPrestaciones,
+      crearConsultaSexo,
+      evaluarCombinacion,
+      type EntradaCombinacion,
+    } from '../../modules/combinaciones/validador';
+    import { crearIndiceCodigos, expandirCie } from '../../modules/catalogos/catalogo';
+    import { normalizarCodigo } from '../../modules/reglas/predicados';
+    import type { Resultado, ServiciosMotor } from '../../modules/reglas/tipos';
+    import { CursoVida } from '../../schemas';
+    import sexoOms from '../../data/catalogos/cie10-sexo-oms.json';
+    import cursoVidaJson from '../../data/curso-de-vida.json';
+
+    interface Datos {
+      nombresNormas: Record<string, string>;
+      urlNormativa: string;
+      urlCie: string;
+    }
+    const D = JSON.parse(document.getElementById('cmb-datos')!.textContent!) as Datos;
+    const codigosCv = CursoVida.parse(cursoVidaJson).codes;
+    const sexoCie = crearConsultaSexo(sexoOms);
+    const srv: ServiciosMotor = { sexoCie, prestaciones: crearConsultaPrestaciones(codigosCv) };
+    const descripciones = new Map<string, { descripcion: string; estado: string }>();
+
+    const form = document.getElementById('cmb-form') as HTMLFormElement;
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const nac = $<HTMLInputElement>('#cmb-nac');
+    const at = $<HTMLInputElement>('#cmb-at');
+    const cie = $<HTMLInputElement>('#cmb-cie');
+    const pre = $<HTMLInputElement>('#cmb-pre');
+    const veredictoEl = $('[data-veredicto]');
+    const hallazgosEl = $('[data-hallazgos]');
+    const pendientesEl = $('[data-pendientes]');
+    const correctosEl = $('[data-correctos]');
+    let validado = false; // los errores por campo se muestran tras el primer «Validar»
+
+    const h = <K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {},
+      ...hijos: (Node | string)[]
+    ) => {
+      const el = document.createElement(tag);
+      const { class: c, ...resto } = props;
+      if (c) el.className = c;
+      Object.assign(el, resto);
+      el.append(...hijos);
+      return el;
+    };
+
+    const hoyIso = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    function entrada(): EntradaCombinacion {
+      const sexo = form.querySelector<HTMLInputElement>('input[name="sexo"]:checked')?.value ?? '';
+      return {
+        sexo,
+        fechaNacimiento: nac.value,
+        fechaAtencion: at.value,
+        cie: cie.value,
+        prestacional: pre.value,
+      };
+    }
+
+    const CAMPOS: Record<string, string> = {
+      'atencion.sexo': 'cmb-sexo',
+      'atencion.fechaNacimiento': 'cmb-nac',
+      'atencion.cie': 'cmb-cie',
+      'atencion.prestacional': 'cmb-pre',
+    };
+    const ESTILO: Record<string, { t: string; c: string }> = {
+      error: { t: 'Error crítico', c: 'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/50' },
+      advertencia: {
+        t: 'Advertencia',
+        c: 'border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/50',
+      },
+      'no-evaluable': {
+        t: 'No evaluable',
+        c: 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
+      },
+      informacion: {
+        t: 'Información',
+        c: 'border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950/50',
+      },
+      pendiente: {
+        t: 'Pendiente de verificación normativa',
+        c: 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-800',
+      },
+    };
+    const VEREDICTO = {
+      corregir: {
+        t: 'Corrija antes de registrar',
+        d: 'Hay errores críticos en la combinación.',
+        c: 'bg-red-50 text-red-900 ring-red-600/30 dark:bg-red-950 dark:text-red-200',
+        i: '✖',
+      },
+      revisar: {
+        t: 'Revise antes de registrar',
+        d: 'Hay advertencias: confirme los datos antes de registrar.',
+        c: 'bg-amber-50 text-amber-900 ring-amber-600/40 dark:bg-amber-950 dark:text-amber-200',
+        i: '!',
+      },
+      incompleto: {
+        t: 'Validación incompleta',
+        d: 'Algunas reglas no pudieron evaluarse (por ejemplo, el catálogo aún se está cargando).',
+        c: 'bg-slate-100 text-slate-800 ring-slate-500/30 dark:bg-slate-800 dark:text-slate-200',
+        i: '…',
+      },
+      'sin-observaciones': {
+        t: 'Sin observaciones en las reglas disponibles',
+        d: 'Las comprobaciones pendientes de verificación normativa no se realizaron.',
+        c: 'bg-green-50 text-green-900 ring-green-600/30 dark:bg-green-950 dark:text-green-200',
+        i: '✔',
+      },
+    } as const;
+
+    function fuente(r: Resultado) {
+      const p = h('p', { class: 'mt-1 text-xs text-slate-600 dark:text-slate-400' }, 'Fuente: ');
+      p.append(
+        h(
+          'a',
+          { class: 'link', href: `${D.urlNormativa}#${r.fuente.normaId}` },
+          D.nombresNormas[r.fuente.normaId] ?? r.fuente.normaId,
+        ),
+      );
+      if (r.fuente.seccion) p.append(` — ${r.fuente.seccion}`);
+      if (r.fuente.pagina) p.append(`, p. ${r.fuente.pagina}`);
+      return p;
+    }
+
+    function tarjeta(r: Resultado, detalle?: string) {
+      const e = ESTILO[r.estado]!;
+      const li = h('li', { class: `rounded-lg border p-3 text-sm ${e.c}` });
+      li.append(
+        h(
+          'p',
+          { class: 'flex flex-wrap items-center gap-2 text-xs' },
+          h('span', { class: 'code-chip' }, r.reglaId),
+          h('strong', {}, e.t),
+          `· ${r.itemRef}`,
+        ),
+        h('p', { class: 'mt-1 font-medium text-ink dark:text-white' }, r.mensaje),
+      );
+      if (detalle) li.append(h('p', { class: 'mt-1 text-slate-700 dark:text-slate-300' }, detalle));
+      if (r.estado === 'error' || r.estado === 'advertencia')
+        li.append(
+          h('p', { class: 'mt-1 text-slate-700 dark:text-slate-300' }, `Corrección: ${r.recomendacion}`),
+        );
+      li.append(fuente(r));
+      const id = CAMPOS[r.campo];
+      if (id && (r.estado === 'error' || r.estado === 'advertencia')) {
+        const ir = h('button', { type: 'button', class: 'link mt-1 text-xs' }, 'Ir al campo');
+        ir.addEventListener('click', () => {
+          const el = document.getElementById(id);
+          (el?.matches('fieldset') ? el.querySelector<HTMLInputElement>('input') : el)?.focus();
+        });
+        li.append(ir);
+      }
+      return li;
+    }
+
+    function describir() {
+      const e = entrada();
+      const c = normalizarCodigo(e.cie);
+      const info = descripciones.get(c);
+      const sx = c ? sexoCie(c) : null;
+      const desc = $('#cmb-cie-desc');
+      desc.textContent = !c
+        ? ''
+        : info
+          ? `${info.descripcion}${info.estado === 'cesado' ? ' (cese de uso)' : ''}${sx ? ` · Lista OMS: categoría limitada a, o más probable en, sexo ${sx === 'F' ? 'femenino' : 'masculino'}.` : ''}`
+          : descripciones.size
+            ? 'Código no encontrado en el catálogo CIE-10 MINSA.'
+            : '';
+      const cv = codigosCv.find((x) => x.codigo === e.prestacional.trim());
+      $('#cmb-pre-desc').textContent = !e.prestacional.trim()
+        ? ''
+        : cv
+          ? cv.estado === 'pendiente'
+            ? `${cv.codigo}: pendiente de verificación normativa (sin nombre ni rango verificados).`
+            : `${cv.codigo}: ${cv.nombre} · ${cv.rango} (según material de estudio).`
+          : 'Código no incorporado: no se puede validar su edad ni sexo permitidos.';
+    }
+
+    function validar() {
+      describir();
+      const ev = evaluarCombinacion(entrada(), srv);
+      $('#cmb-edad').textContent = ev.edad
+        ? `Edad a la fecha de atención: ${ev.edad.anios} años, ${ev.edad.meses} meses y ${ev.edad.dias} días.`
+        : '';
+
+      const v = VEREDICTO[ev.veredicto];
+      const pend = ev.resumen.pendiente;
+      veredictoEl.replaceChildren(
+        h(
+          'div',
+          { class: `rounded-xl p-4 ring-1 ${v.c}` },
+          h('p', { class: 'text-base font-bold' }, h('span', { ariaHidden: 'true' }, `${v.i} `), v.t),
+          h(
+            'p',
+            { class: 'mt-1 text-sm' },
+            `${v.d} Errores: ${ev.resumen.error} · advertencias: ${ev.resumen.advertencia} · no realizadas: ${pend}.`,
+          ),
+        ),
+      );
+
+      const hallazgos = ev.resultados.filter((r) =>
+        ['error', 'advertencia', 'no-evaluable', 'informacion'].includes(r.estado),
+      );
+      const orden = ['error', 'advertencia', 'no-evaluable', 'informacion'];
+      hallazgos.sort((a, b) => orden.indexOf(a.estado) - orden.indexOf(b.estado));
+      hallazgosEl.replaceChildren(
+        ...(hallazgos.length
+          ? hallazgos.map((r) => {
+              let det: string | undefined;
+              if (r.reglaId === 'CMB-SEX-001') {
+                const sx = sexoCie(normalizarCodigo(cie.value));
+                det = `Según la lista OMS, ${cie.value.trim().toUpperCase()} es una categoría limitada a, o más probable en, sexo ${sx === 'F' ? 'femenino' : 'masculino'}; el sexo registrado es ${entrada().sexo === 'F' ? 'femenino' : 'masculino'}.`;
+              }
+              return tarjeta(r, det);
+            })
+          : [
+              h(
+                'li',
+                { class: 'text-sm text-slate-600 dark:text-slate-400' },
+                'Ningún hallazgo en las reglas aplicadas.',
+              ),
+            ]),
+      );
+      const pendientes = ev.resultados.filter((r) => r.estado === 'pendiente');
+      $('[data-n-pendientes]').textContent = String(pendientes.length);
+      pendientesEl.replaceChildren(...pendientes.map((r) => tarjeta(r)));
+      const correctos = ev.resultados.filter((r) => r.estado === 'correcto');
+      $('[data-n-correctos]').textContent = String(correctos.length);
+      correctosEl.replaceChildren(
+        ...correctos.map((r) =>
+          h('li', {}, h('span', { class: 'code-chip' }, r.reglaId), ` ${r.itemRef}: cumplida`),
+        ),
+      );
+
+      // Errores junto a cada campo (tras el primer intento de validación)
+      for (const id of Object.values(CAMPOS)) {
+        const err = document.getElementById(`${id}-error`);
+        if (err) {
+          err.hidden = true;
+          err.textContent = '';
+        }
+        document.getElementById(id)?.removeAttribute('aria-invalid');
+      }
+      if (!validado) return;
+      for (const r of ev.resultados) {
+        if (r.estado !== 'error' && r.estado !== 'advertencia') continue;
+        const id = CAMPOS[r.campo];
+        const err = id ? document.getElementById(`${id}-error`) : null;
+        if (id && err && err.hidden) {
+          err.hidden = false;
+          err.textContent = `${r.reglaId}: ${r.mensaje}`;
+          if (r.estado === 'error') document.getElementById(id)?.setAttribute('aria-invalid', 'true');
+        }
+      }
+    }
+
+    const EJEMPLOS: Record<string, EntradaCombinacion> = {
+      coherente: {
+        sexo: 'F',
+        fechaNacimiento: '2001-05-10',
+        fechaAtencion: '2026-03-10',
+        cie: 'Z34.9',
+        prestacional: '303',
+      },
+      sexo: {
+        sexo: 'M',
+        fechaNacimiento: '1990-08-20',
+        fechaAtencion: '2026-03-10',
+        cie: 'O80.0',
+        prestacional: '304',
+      },
+      edad: {
+        sexo: 'F',
+        fechaNacimiento: '2019-02-01',
+        fechaAtencion: '2026-03-10',
+        cie: 'D50.9',
+        prestacional: '302',
+      },
+    };
+    function cargar(e: EntradaCombinacion) {
+      form
+        .querySelectorAll<HTMLInputElement>('input[name="sexo"]')
+        .forEach((r) => (r.checked = r.value === e.sexo));
+      nac.value = e.fechaNacimiento;
+      at.value = e.fechaAtencion;
+      cie.value = e.cie;
+      pre.value = e.prestacional;
+      validado = true;
+      validar();
+    }
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-ejemplo]')
+      .forEach((b) => b.addEventListener('click', () => cargar(EJEMPLOS[b.dataset['ejemplo']!]!)));
+
+    form.addEventListener('input', validar);
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      validado = true;
+      validar();
+      const primero = form.querySelector<HTMLElement>(
+        '[aria-invalid="true"], fieldset[aria-invalid="true"] input',
+      );
+      if (primero) primero.focus();
+      else veredictoEl.scrollIntoView({ block: 'nearest' });
+    });
+    form.addEventListener('reset', () =>
+      setTimeout(() => {
+        validado = false;
+        at.value = hoyIso();
+        validar();
+      }),
+    );
+
+    // Valores iniciales: fecha de atención de hoy y ?cie= desde la biblioteca de códigos.
+    at.value = hoyIso();
+    const q = new URLSearchParams(location.search);
+    const cieParam = q.get('cie') ?? q.get('codigo');
+    if (cieParam && /^[A-Za-z0-9.]{3,8}$/.test(cieParam)) cie.value = cieParam.toUpperCase();
+    validar();
+
+    // Catálogo CIE-10 en segundo plano: habilita existencia, cese de uso y descripción.
+    const estadoCat = $('[data-estado-catalogo]');
+    fetch(D.urlCie)
+      .then((r) => r.json())
+      .then((crudo) => {
+        const filas = expandirCie(crudo);
+        for (const f of filas)
+          descripciones.set(f.codigo.toUpperCase(), { descripcion: f.descripcion, estado: f.estado });
+        srv.catalogo = crearIndiceCodigos(filas, []);
+        estadoCat.textContent = `Catálogo CIE-10 MINSA cargado (${filas.length.toLocaleString('es-PE')} códigos).`;
+        validar();
+      })
+      .catch(() => {
+        estadoCat.textContent = 'No se pudo cargar el catálogo: la existencia del código no se evalúa.';
+      });
+  </script>
+</Base>

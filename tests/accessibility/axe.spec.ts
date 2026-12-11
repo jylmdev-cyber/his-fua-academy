@@ -16,6 +16,7 @@ const rutas = [
   'catalogos/prestacionales/',
   'curso-de-vida/',
   'simuladores/his/',
+  'simuladores/combinaciones/',
   'normativa/',
   'glosario/',
   'privacidad/',

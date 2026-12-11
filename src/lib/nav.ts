@@ -26,6 +26,7 @@ export const navegacion: NavGroup[] = [
     links: [
       { label: 'Simuladores', href: 'simuladores/', icon: 'flask-conical' },
       { label: 'Simulador HIS', href: 'simuladores/his/', icon: 'square-pen' },
+      { label: 'Validador de combinaciones', href: 'simuladores/combinaciones/', icon: 'shield-check' },
     ],
   },
   {
