@@ -5,7 +5,15 @@
   "type": "module",
   "description": "HIS & FUA Academy — plataforma interactiva de aprendizaje, codificación y calidad del registro en salud (educativa, no oficial). Desarrollado por JIMDEV.",
   "license": "MIT",
-  "author": "jimdev",
+  "author": "jimdev <jylmdev@gmail.com>",
+  "homepage": "https://jylmdev-cyber.github.io/his-fua-academy/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jylmdev-cyber/his-fua-academy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jylmdev-cyber/his-fua-academy/issues"
+  },
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.23.4"
