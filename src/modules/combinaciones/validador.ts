@@ -8,7 +8,7 @@ import { evaluarRegistro, resumir, type RegistroGenerico, type Resumen } from '.
 import { normalizarCodigo } from '../reglas/predicados';
 import { ConjuntoReglas, type Resultado, type ServiciosMotor } from '../reglas/tipos';
 import { edadExacta, type EdadExacta } from '../curso-vida/asistente';
-import type { CodigoCursoVida } from '../../schemas';
+import type { CodigoCursoVida, PrestacionesSisDirectiva } from '../../schemas';
 
 export const reglasCombinaciones = ConjuntoReglas.parse(reglasJson);
 
@@ -48,18 +48,28 @@ export function crearConsultaSexo(tabla: TablaSexoOms): (codigo: string) => 'F' 
   };
 }
 
-/** Servicio de códigos prestacionales a partir de los códigos de curso de vida incorporados. */
+type InfoPrestacion = NonNullable<ReturnType<NonNullable<ServiciosMotor['prestaciones']>['buscar']>>;
+
+/**
+ * Servicio de códigos prestacionales: códigos de curso de vida (301-306) y, opcionalmente, los códigos
+ * cuyo nombre en la DA 002-2024-SIS/GREP V.02 fija un grupo de edad (001, 118, 119).
+ */
 export function crearConsultaPrestaciones(
   codigos: CodigoCursoVida[],
+  directiva: PrestacionesSisDirectiva['codigos'] = [],
 ): NonNullable<ServiciosMotor['prestaciones']> {
-  const mapa = new Map(codigos.map((c) => [c.codigo, c]));
-  return {
-    buscar(codigo) {
-      const c = mapa.get(codigo.trim());
-      if (!c) return undefined;
-      return { min: c.edades?.min ?? null, max: c.edades?.max ?? null, pendiente: c.estado === 'pendiente' };
-    },
-  };
+  const mapa = new Map<string, InfoPrestacion>();
+  for (const c of codigos)
+    mapa.set(c.codigo, {
+      min: c.edades?.min ?? null,
+      max: c.edades?.max ?? null,
+      pendiente: c.estado === 'pendiente',
+    });
+  for (const c of directiva) {
+    if (mapa.has(c.codigo)) throw new Error(`Código prestacional duplicado entre fuentes: ${c.codigo}`);
+    mapa.set(c.codigo, { min: c.edades.min, max: c.edades.max, pendiente: false });
+  }
+  return { buscar: (codigo) => mapa.get(codigo.trim()) };
 }
 
 /** Convierte la entrada en el registro genérico del motor, con la edad calculada (años cumplidos). */

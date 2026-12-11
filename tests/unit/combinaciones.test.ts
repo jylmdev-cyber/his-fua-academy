@@ -8,15 +8,17 @@ import {
   evaluarCombinacion,
   reglasCombinaciones,
 } from '@/modules/combinaciones/validador';
-import { CursoVida, TablaSexoOms } from '@/schemas';
+import { CursoVida, PrestacionesSisDirectiva, TablaSexoOms } from '@/schemas';
 import reglasJson from '@/data/reglas/combinaciones.json';
 import sexoJson from '@/data/catalogos/cie10-sexo-oms.json';
 import cursoVidaJson from '@/data/curso-de-vida.json';
+import prestacionesJson from '@/data/sis/prestaciones-da002.json';
 import documentos from '@/data/normativa/documentos.json';
 
 const tabla = TablaSexoOms.parse(sexoJson);
 const sexoCie = crearConsultaSexo(tabla);
-const prestaciones = crearConsultaPrestaciones(CursoVida.parse(cursoVidaJson).codes);
+const da002 = PrestacionesSisDirectiva.parse(prestacionesJson);
+const prestaciones = crearConsultaPrestaciones(CursoVida.parse(cursoVidaJson).codes, da002.codigos);
 /** Catálogo CIE-10 simulado (códigos sin punto). */
 const catalogo = {
   existe: (c: string) => ['Z349', 'N40', 'O800', 'A90X', 'J069', 'D509'].includes(c),
@@ -132,6 +134,16 @@ describe('evaluarCombinacion', () => {
     expect(ev.resultados.find((r) => r.reglaId === 'CMB-DX-001')?.estado).toBe('error');
   });
 
+  it('CRED 001/118/119: grupo de edad según la DA 002-2024 V.02 (advertencia verificada)', () => {
+    const cred = { ...entrada, cie: 'Z001', fechaNacimiento: '2020-01-01' }; // 6 años
+    const r118 = evaluarCombinacion({ ...cred, prestacional: '118' }, srv);
+    expect(r118.resultados.find((r) => r.reglaId === 'CMB-EDA-003')?.estado).toBe('correcto');
+    const r001 = evaluarCombinacion({ ...cred, prestacional: '001' }, srv);
+    expect(r001.resultados.find((r) => r.reglaId === 'CMB-EDA-003')?.estado).toBe('advertencia');
+    expect(r001.resultados.find((r) => r.reglaId === 'CMB-EDA-001')).toBeUndefined();
+    expect(r001.resultados.find((r) => r.reglaId === 'CMB-PRE-002')).toBeUndefined();
+  });
+
   it('código 306 y códigos no incorporados quedan pendientes, nunca en error', () => {
     for (const prestacional of ['306', '017']) {
       const ev = evaluarCombinacion({ ...entrada, prestacional }, srv);
@@ -155,5 +167,27 @@ describe('evaluarCombinacion', () => {
     expect(ev.resultados.filter((r) => r.estado === 'error').map((r) => r.reglaId)).toEqual(
       expect.arrayContaining(['CMB-DAT-001', 'CMB-DAT-002', 'CMB-DAT-003', 'CMB-DX-001']),
     );
+  });
+});
+
+describe('códigos prestacionales de la DA 002-2024-SIS/GREP V.02', () => {
+  it('solo códigos con grupo de edad literal en la directiva, citando la página', () => {
+    expect(da002.codigos.map((c) => c.codigo)).toEqual(['001', '118', '119']);
+    expect(da002.fuente.normaId).toBe('directiva-002-2024-sis-grep-v02');
+    for (const c of da002.codigos) expect(c.pagina).toBe('31');
+  });
+
+  it('la norma está verificada con SHA-256 del PDF oficial', () => {
+    const n = documentos.find((d) => d.id === 'directiva-002-2024-sis-grep-v02');
+    expect(n?.estado).toBe('verificado');
+    expect(n?.sha256).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it('rechaza un código duplicado entre fuentes', () => {
+    expect(() =>
+      crearConsultaPrestaciones(CursoVida.parse(cursoVidaJson).codes, [
+        { ...da002.codigos[0]!, codigo: '301', textoLiteral: '301' },
+      ]),
+    ).toThrow(/duplicado/);
   });
 });

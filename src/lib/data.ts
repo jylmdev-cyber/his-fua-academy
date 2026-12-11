@@ -13,6 +13,7 @@ import {
   Novedad,
   TablaAuxiliar,
   TablaSexoOms,
+  PrestacionesSisDirectiva,
 } from '../schemas';
 import itemsJson from '../data/his/items.json';
 import camposJson from '../data/fua/campos.json';
@@ -26,6 +27,7 @@ import flashcardsJson from '../data/academia/flashcards.json';
 import novedadesJson from '../data/novedades.json';
 import catalogosMeta from '../../public/data/catalogos-meta.json';
 import sexoOmsJson from '../data/catalogos/cie10-sexo-oms.json';
+import prestacionesDa002Json from '../data/sis/prestaciones-da002.json';
 import { reglasHis } from '../modules/his/modelo';
 import { reglasCombinaciones } from '../modules/combinaciones/validador';
 
@@ -41,6 +43,7 @@ export const glosario = z
 export const flashcards = z.array(Flashcard).parse(flashcardsJson);
 export const novedades = z.array(Novedad).parse(novedadesJson);
 export const tablaSexoOms = TablaSexoOms.parse(sexoOmsJson);
+export const prestacionesDa002 = PrestacionesSisDirectiva.parse(prestacionesDa002Json);
 export { hisConocimiento, fuaConocimiento, catalogosMeta, reglasHis, reglasCombinaciones };
 
 export const gruposItems: Record<HisItem['grupo'], string> = {

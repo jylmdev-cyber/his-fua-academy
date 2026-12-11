@@ -1,19 +1,19 @@
 {
   "conjunto": "combinaciones",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "fechaRevision": "2026-12-11",
   "reglas": [
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "validacion",
       "severidad": "critico",
       "vigenteDesde": null,
-      "estadoRevision": "referencial",
+      "estadoRevision": "verificada",
       "id": "CMB-DAT-001",
       "ambito": "atencion",
       "campo": "atencion.sexo",
-      "itemRef": "HIS ítem 14",
+      "itemRef": "FUA · sexo (HIS ítem 14)",
       "descripcion": "El sexo del paciente se registra como F (femenino) o M (masculino).",
       "valida": {
         "campo": "atencion.sexo",
@@ -22,8 +22,9 @@
       "mensaje": "Falta el sexo del paciente o no es F o M.",
       "recomendacion": "Seleccione el sexo registrado en el documento de identidad del paciente (ficticio en este ejercicio).",
       "fuente": {
-        "normaId": "material-estudio-his-fua-2025",
-        "seccion": "Ítem 14 — Sexo"
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 03, 1.3 Del asegurado, e) Sexo: «marcar con un aspa el género masculino o femenino»",
+        "pagina": "21"
       },
       "casos": {
         "positivos": [{}],
@@ -75,16 +76,16 @@
       }
     },
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "validacion",
       "severidad": "critico",
       "vigenteDesde": null,
-      "estadoRevision": "referencial",
+      "estadoRevision": "verificada",
       "id": "CMB-DAT-003",
       "ambito": "atencion",
       "campo": "atencion.prestacional",
-      "itemRef": "FUA — código prestacional",
+      "itemRef": "FUA · código de prestación",
       "descripcion": "Cada atención registrada en el FUA lleva un código prestacional.",
       "valida": {
         "campo": "atencion.prestacional",
@@ -94,7 +95,8 @@
       "recomendacion": "Registre el código prestacional que corresponde a la prestación brindada.",
       "fuente": {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Concepto prestacional (estructura del FUA según material de estudio)"
+        "seccion": "Anexo N° 03, 1.4 De la atención, c) Código de Prestación: «se registrará de manera obligatoria»",
+        "pagina": "26"
       },
       "casos": {
         "positivos": [{}],
@@ -288,7 +290,7 @@
       }
     },
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "validacion",
       "severidad": "advertencia",
@@ -300,7 +302,15 @@
       "itemRef": "Curso de vida 301-305",
       "descripcion": "La edad cumplida a la fecha de atención está dentro del rango del código prestacional por curso de vida.",
       "aplicaSi": {
-        "predicado": "prestacionalConRangoEdad"
+        "todas": [
+          {
+            "campo": "atencion.prestacional",
+            "en": ["301", "302", "303", "304", "305"]
+          },
+          {
+            "predicado": "prestacionalConRangoEdad"
+          }
+        ]
       },
       "requiere": ["atencion.edadAnios"],
       "valida": {
@@ -332,6 +342,89 @@
             "atencion": {
               "prestacional": "302",
               "edadAnios": "24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "verificada",
+      "id": "CMB-EDA-003",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "CRED 001 · 118 · 119",
+      "descripcion": "La edad cumplida corresponde al grupo de edad que nombra la prestación de control de crecimiento y desarrollo (001: 0-04 años; 118: 05-09 años; 119: 10-12 años).",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.prestacional",
+            "en": ["001", "118", "119"]
+          },
+          {
+            "predicado": "prestacionalConRangoEdad"
+          }
+        ]
+      },
+      "requiere": ["atencion.edadAnios"],
+      "valida": {
+        "predicado": "edadEnRangoPrestacional"
+      },
+      "mensaje": "La edad no corresponde al grupo de edad de la prestación CRED registrada.",
+      "recomendacion": "Revise la fecha de nacimiento o registre el código CRED del grupo de edad: 001 (0-04 años), 118 (05-09 años) o 119 (10-12 años).",
+      "fuente": {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexo N° 03, 1.5 e) De la atención del niño",
+        "pagina": "31"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "prestacional": "001",
+              "edadAnios": "0"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "001",
+              "edadAnios": "4"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "118",
+              "edadAnios": "5"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "119",
+              "edadAnios": "12"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "prestacional": "001",
+              "edadAnios": "5"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "118",
+              "edadAnios": "10"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "119",
+              "edadAnios": "9"
             }
           }
         ]
@@ -372,7 +465,7 @@
       }
     },
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "aviso",
       "severidad": "advertencia",
@@ -382,7 +475,7 @@
       "ambito": "atencion",
       "campo": "atencion.prestacional",
       "itemRef": "FUA — código prestacional",
-      "descripcion": "Edad y sexo permitidos para códigos prestacionales distintos de los de curso de vida.",
+      "descripcion": "Edad permitida para códigos prestacionales sin rango de edad documentado en las fuentes incorporadas.",
       "aplicaSi": {
         "todas": [
           {
@@ -391,17 +484,18 @@
           },
           {
             "no": {
-              "predicado": "prestacionalIncorporado"
+              "predicado": "prestacionalConRangoEdad"
             }
           }
         ]
       },
-      "mensaje": "Este código prestacional no puede validarse.",
-      "recomendacion": "Verifique edad y sexo permitidos en la tabla oficial de códigos prestacionales del SIS.",
-      "motivoEstado": "Pendiente de verificación normativa: la tabla oficial de códigos prestacionales con edad mínima, edad máxima y sexo permitido (anexos de la DA 002-2024-SIS/GREP V.02) no está incorporada a la plataforma.",
+      "mensaje": "La edad permitida para este código prestacional no puede validarse.",
+      "recomendacion": "Verifique la edad permitida en la fuente oficial del SIS para este código.",
+      "motivoEstado": "Pendiente de verificación normativa: la DA 002-2024-SIS/GREP V.02, verificada contra el PDF oficial, no contiene una tabla de códigos prestacionales con edad mínima, edad máxima ni sexo permitido (sus anexos 1-5 son los formatos FUA, los criterios de registro y el flujograma). La fuente oficial de esa tabla no está identificada.",
       "fuente": {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Anexos — tabla de códigos prestacionales (edad mínima, edad máxima, sexo)"
+        "seccion": "IX. Anexos: sin tabla de edad por código prestacional",
+        "pagina": "10"
       },
       "casos": {
         "positivos": [
@@ -409,13 +503,25 @@
             "atencion": {
               "prestacional": "017"
             }
+          },
+          {
+            "atencion": {
+              "prestacional": "306"
+            }
           }
         ],
-        "negativos": [{}]
+        "negativos": [
+          {},
+          {
+            "atencion": {
+              "prestacional": "001"
+            }
+          }
+        ]
       }
     },
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "aviso",
       "severidad": "advertencia",
@@ -425,31 +531,32 @@
       "ambito": "atencion",
       "campo": "atencion.prestacional",
       "itemRef": "FUA — código prestacional",
-      "descripcion": "Sexo permitido para los códigos prestacionales de curso de vida.",
+      "descripcion": "Sexo permitido para el código prestacional.",
       "aplicaSi": {
-        "todas": [
-          {
-            "campo": "atencion.prestacional",
-            "presente": true
-          },
-          {
-            "predicado": "prestacionalIncorporado"
-          }
-        ]
+        "campo": "atencion.prestacional",
+        "presente": true
       },
-      "mensaje": "No se valida el sexo permitido para este código.",
-      "recomendacion": "Verifique el sexo permitido en la tabla oficial de códigos prestacionales del SIS.",
-      "motivoEstado": "Pendiente de verificación normativa: el sexo permitido por código prestacional no está documentado en los datos incorporados (anexos de la DA 002-2024-SIS/GREP V.02 por obtener).",
+      "mensaje": "No se valida el sexo permitido para este código prestacional.",
+      "recomendacion": "Verifique el sexo permitido en la fuente oficial del SIS para este código.",
+      "motivoEstado": "Pendiente de verificación normativa: la DA 002-2024-SIS/GREP V.02, verificada contra el PDF oficial, no contiene una tabla de códigos prestacionales con edad mínima, edad máxima ni sexo permitido (sus anexos 1-5 son los formatos FUA, los criterios de registro y el flujograma). La fuente oficial de esa tabla no está identificada.",
       "fuente": {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Anexos — tabla de códigos prestacionales (sexo permitido)"
+        "seccion": "IX. Anexos: sin tabla de sexo por código prestacional",
+        "pagina": "10"
       },
       "casos": {
-        "positivos": [{}],
-        "negativos": [
+        "positivos": [
+          {},
           {
             "atencion": {
               "prestacional": "017"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "prestacional": ""
             }
           }
         ]
@@ -490,7 +597,7 @@
       }
     },
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "modulo": "integrado",
       "tipo": "aviso",
       "severidad": "advertencia",
@@ -515,10 +622,11 @@
       },
       "mensaje": "No se valida la compatibilidad entre diagnóstico y prestación.",
       "recomendacion": "Verifique en la normativa SIS qué diagnósticos admite la prestación.",
-      "motivoEstado": "Pendiente de verificación normativa: no se ha incorporado una tabla oficial de diagnósticos CIE-10 admitidos por código prestacional SIS.",
+      "motivoEstado": "Pendiente de verificación normativa: no se ha identificado una tabla oficial de diagnósticos CIE-10 admitidos por código prestacional SIS; la DA 002-2024-SIS/GREP V.02, verificada contra el PDF oficial, no la contiene (en el numeral 1.7 solo exige registrar el código CIE-10).",
       "fuente": {
         "normaId": "directiva-002-2024-sis-grep-v02",
-        "seccion": "Anexos — diagnósticos admitidos por prestación"
+        "seccion": "Anexo N° 03, 1.7 Diagnóstico; IX. Anexos: sin tabla de diagnósticos por prestación",
+        "pagina": "10, 34"
       },
       "casos": {
         "positivos": [{}],
