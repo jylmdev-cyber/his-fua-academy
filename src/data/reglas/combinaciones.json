@@ -1,0 +1,535 @@
+{
+  "conjunto": "combinaciones",
+  "version": "1.0.0",
+  "fechaRevision": "2026-12-11",
+  "reglas": [
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DAT-001",
+      "ambito": "atencion",
+      "campo": "atencion.sexo",
+      "itemRef": "HIS ítem 14",
+      "descripcion": "El sexo del paciente se registra como F (femenino) o M (masculino).",
+      "valida": {
+        "campo": "atencion.sexo",
+        "en": ["F", "M"]
+      },
+      "mensaje": "Falta el sexo del paciente o no es F o M.",
+      "recomendacion": "Seleccione el sexo registrado en el documento de identidad del paciente (ficticio en este ejercicio).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 14 — Sexo"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "sexo": ""
+            }
+          },
+          {
+            "atencion": {
+              "sexo": "X"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DAT-002",
+      "ambito": "atencion",
+      "campo": "atencion.fechaNacimiento",
+      "itemRef": "HIS ítem 13",
+      "descripcion": "La edad se calcula con la fecha de nacimiento y la fecha de atención; la de nacimiento no puede ser posterior.",
+      "valida": {
+        "campo": "atencion.edadAnios",
+        "presente": true
+      },
+      "mensaje": "No se puede calcular la edad: faltan fechas, no son válidas o la de nacimiento es posterior a la de atención.",
+      "recomendacion": "Registre ambas fechas en formato válido y verifique su orden.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 13 — Edad"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "edadAnios": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DAT-003",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "FUA — código prestacional",
+      "descripcion": "Cada atención registrada en el FUA lleva un código prestacional.",
+      "valida": {
+        "campo": "atencion.prestacional",
+        "presente": true
+      },
+      "mensaje": "Falta el código prestacional.",
+      "recomendacion": "Registre el código prestacional que corresponde a la prestación brindada.",
+      "fuente": {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Concepto prestacional (estructura del FUA según material de estudio)"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "prestacional": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DX-001",
+      "ambito": "atencion",
+      "campo": "atencion.cie",
+      "itemRef": "HIS ítem 22",
+      "descripcion": "El diagnóstico se registra con un código CIE-10 (letra, dos dígitos y hasta tres caracteres más), no con un código CPMS ni prestacional.",
+      "valida": {
+        "predicado": "cieFormatoValido"
+      },
+      "mensaje": "El código no tiene formato CIE-10.",
+      "recomendacion": "Ingrese un código CIE-10 (p. ej. Z34.9). Si es un código CPMS o prestacional, regístrelo en su casilla: no mezcle catálogos.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 22 — Código CIE-10 / CPT (CPMS)"
+      },
+      "casos": {
+        "positivos": [
+          {},
+          {
+            "atencion": {
+              "cie": "Z34.9"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "cie": ""
+            }
+          },
+          {
+            "atencion": {
+              "cie": "85018"
+            }
+          },
+          {
+            "atencion": {
+              "cie": "303"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DX-002",
+      "ambito": "atencion",
+      "campo": "atencion.cie",
+      "itemRef": "HIS ítem 22",
+      "descripcion": "El código CIE-10 existe en el catálogo CIE-10 MINSA.",
+      "aplicaSi": {
+        "predicado": "cieFormatoValido"
+      },
+      "valida": {
+        "predicado": "cieExisteEnCatalogo"
+      },
+      "mensaje": "El código no figura en el catálogo CIE-10 MINSA.",
+      "recomendacion": "Búsquelo en la biblioteca de códigos y use el código exacto del catálogo.",
+      "fuente": {
+        "normaId": "rm-447-2024-minsa",
+        "seccion": "Anexo 1 — Catálogo CIE-10 MINSA en uso"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "cie": "U999"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-DX-003",
+      "ambito": "atencion",
+      "campo": "atencion.cie",
+      "itemRef": "HIS ítem 22",
+      "descripcion": "El código CIE-10 no figura entre los códigos con cese de uso.",
+      "aplicaSi": {
+        "predicado": "cieFormatoValido"
+      },
+      "valida": {
+        "predicado": "cieNoCesado"
+      },
+      "mensaje": "El código figura con cese de uso (R.M. 447-2024-MINSA).",
+      "recomendacion": "Use el código vigente que corresponda según la biblioteca de códigos.",
+      "fuente": {
+        "normaId": "rm-447-2024-minsa",
+        "seccion": "Anexo 2 — cese de uso"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "cie": "A90X"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "verificada",
+      "id": "CMB-SEX-001",
+      "ambito": "atencion",
+      "campo": "atencion.sexo",
+      "itemRef": "CIE-10 ↔ sexo",
+      "descripcion": "Consistencia entre el sexo del paciente y las categorías CIE-10 limitadas a, o más probables en, un solo sexo (lista OMS).",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.sexo",
+            "en": ["F", "M"]
+          },
+          {
+            "predicado": "cieFormatoValido"
+          },
+          {
+            "predicado": "cieTieneRestriccionSexo"
+          }
+        ]
+      },
+      "valida": {
+        "predicado": "sexoConsistenteConCie"
+      },
+      "mensaje": "El diagnóstico figura en la lista OMS de categorías limitadas a, o más probables en, el otro sexo.",
+      "recomendacion": "Verifique el sexo y el diagnóstico antes de registrar. Si ambos son correctos, el código puede mantenerse: la OMS indica que figurar en la lista no impide usarlo en ambos sexos.",
+      "fuente": {
+        "normaId": "oms-cie10-vol2-2019",
+        "seccion": "4.3.8 y Anexo 7.8",
+        "pagina": "155, 259-264"
+      },
+      "casos": {
+        "positivos": [
+          {},
+          {
+            "atencion": {
+              "sexo": "M",
+              "cie": "N40"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "sexo": "M"
+            }
+          },
+          {
+            "atencion": {
+              "sexo": "F",
+              "cie": "N40"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "CMB-EDA-001",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "Curso de vida 301-305",
+      "descripcion": "La edad cumplida a la fecha de atención está dentro del rango del código prestacional por curso de vida.",
+      "aplicaSi": {
+        "predicado": "prestacionalConRangoEdad"
+      },
+      "requiere": ["atencion.edadAnios"],
+      "valida": {
+        "predicado": "edadEnRangoPrestacional"
+      },
+      "mensaje": "La edad no corresponde al rango del código prestacional por curso de vida.",
+      "recomendacion": "Revise la fecha de nacimiento o elija el código del curso de vida que corresponde a la edad (rangos según material de estudio, por verificar).",
+      "fuente": {
+        "normaId": "dt-codigos-curso-de-vida",
+        "seccion": "Rangos de 301-305 según fichas del material de estudio"
+      },
+      "casos": {
+        "positivos": [
+          {},
+          {
+            "atencion": {
+              "prestacional": "301",
+              "edadAnios": "5"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "edadAnios": "40"
+            }
+          },
+          {
+            "atencion": {
+              "prestacional": "302",
+              "edadAnios": "24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "CMB-PRE-001",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "Curso de vida 306",
+      "descripcion": "El código 306 se valida contra su etapa de vida.",
+      "aplicaSi": {
+        "campo": "atencion.prestacional",
+        "igual": "306"
+      },
+      "mensaje": "El código 306 no puede validarse.",
+      "recomendacion": "Consulte el documento técnico oficial de códigos por curso de vida.",
+      "motivoEstado": "Pendiente de verificación normativa: no hay asignación oficial verificada de nombre, etapa ni rango de edad para el código 306 (INC-04).",
+      "fuente": {
+        "normaId": "dt-codigos-curso-de-vida",
+        "seccion": "Código 306"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "prestacional": "306"
+            }
+          }
+        ],
+        "negativos": [{}]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "CMB-PRE-002",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "FUA — código prestacional",
+      "descripcion": "Edad y sexo permitidos para códigos prestacionales distintos de los de curso de vida.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.prestacional",
+            "presente": true
+          },
+          {
+            "no": {
+              "predicado": "prestacionalIncorporado"
+            }
+          }
+        ]
+      },
+      "mensaje": "Este código prestacional no puede validarse.",
+      "recomendacion": "Verifique edad y sexo permitidos en la tabla oficial de códigos prestacionales del SIS.",
+      "motivoEstado": "Pendiente de verificación normativa: la tabla oficial de códigos prestacionales con edad mínima, edad máxima y sexo permitido (anexos de la DA 002-2024-SIS/GREP V.02) no está incorporada a la plataforma.",
+      "fuente": {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexos — tabla de códigos prestacionales (edad mínima, edad máxima, sexo)"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "prestacional": "017"
+            }
+          }
+        ],
+        "negativos": [{}]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "CMB-PRE-003",
+      "ambito": "atencion",
+      "campo": "atencion.prestacional",
+      "itemRef": "FUA — código prestacional",
+      "descripcion": "Sexo permitido para los códigos prestacionales de curso de vida.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.prestacional",
+            "presente": true
+          },
+          {
+            "predicado": "prestacionalIncorporado"
+          }
+        ]
+      },
+      "mensaje": "No se valida el sexo permitido para este código.",
+      "recomendacion": "Verifique el sexo permitido en la tabla oficial de códigos prestacionales del SIS.",
+      "motivoEstado": "Pendiente de verificación normativa: el sexo permitido por código prestacional no está documentado en los datos incorporados (anexos de la DA 002-2024-SIS/GREP V.02 por obtener).",
+      "fuente": {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexos — tabla de códigos prestacionales (sexo permitido)"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "prestacional": "017"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "CMB-EDA-002",
+      "ambito": "atencion",
+      "campo": "atencion.cie",
+      "itemRef": "CIE-10 ↔ edad",
+      "descripcion": "Consistencia entre la edad del paciente y el diagnóstico CIE-10.",
+      "aplicaSi": {
+        "campo": "atencion.cie",
+        "presente": true
+      },
+      "mensaje": "No se valida la edad frente al diagnóstico.",
+      "recomendacion": "Revise que el diagnóstico sea plausible para la edad del paciente.",
+      "motivoEstado": "Pendiente de verificación normativa: el Volumen 2 de la CIE-10 (OMS, 2019) no publica restricciones de edad por código y no se ha incorporado una tabla oficial MINSA o SIS de consistencia edad-diagnóstico.",
+      "fuente": {
+        "normaId": "oms-cie10-vol2-2019",
+        "seccion": "Sin lista de restricciones por edad"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "cie": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "integrado",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "CMB-CMB-001",
+      "ambito": "atencion",
+      "campo": "atencion.cie",
+      "itemRef": "CIE-10 ↔ código prestacional",
+      "descripcion": "Compatibilidad entre el diagnóstico CIE-10 y el código prestacional.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.cie",
+            "presente": true
+          },
+          {
+            "campo": "atencion.prestacional",
+            "presente": true
+          }
+        ]
+      },
+      "mensaje": "No se valida la compatibilidad entre diagnóstico y prestación.",
+      "recomendacion": "Verifique en la normativa SIS qué diagnósticos admite la prestación.",
+      "motivoEstado": "Pendiente de verificación normativa: no se ha incorporado una tabla oficial de diagnósticos CIE-10 admitidos por código prestacional SIS.",
+      "fuente": {
+        "normaId": "directiva-002-2024-sis-grep-v02",
+        "seccion": "Anexos — diagnósticos admitidos por prestación"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "prestacional": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

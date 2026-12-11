@@ -12,6 +12,7 @@ import {
   Norma,
   Novedad,
   TablaAuxiliar,
+  TablaSexoOms,
 } from '../schemas';
 import itemsJson from '../data/his/items.json';
 import camposJson from '../data/fua/campos.json';
@@ -24,7 +25,9 @@ import glosarioJson from '../data/glosario.json';
 import flashcardsJson from '../data/academia/flashcards.json';
 import novedadesJson from '../data/novedades.json';
 import catalogosMeta from '../../public/data/catalogos-meta.json';
+import sexoOmsJson from '../data/catalogos/cie10-sexo-oms.json';
 import { reglasHis } from '../modules/his/modelo';
+import { reglasCombinaciones } from '../modules/combinaciones/validador';
 
 export const hisItems = z.array(HisItem).parse(itemsJson);
 export const fuaCampos = z.array(FuaCampo).parse(camposJson);
@@ -37,7 +40,8 @@ export const glosario = z
   .sort((a, b) => a.termino.localeCompare(b.termino, 'es'));
 export const flashcards = z.array(Flashcard).parse(flashcardsJson);
 export const novedades = z.array(Novedad).parse(novedadesJson);
-export { hisConocimiento, fuaConocimiento, catalogosMeta, reglasHis };
+export const tablaSexoOms = TablaSexoOms.parse(sexoOmsJson);
+export { hisConocimiento, fuaConocimiento, catalogosMeta, reglasHis, reglasCombinaciones };
 
 export const gruposItems: Record<HisItem['grupo'], string> = {
   general: 'Datos generales',
@@ -53,6 +57,7 @@ export function norma(id: string): Norma | undefined {
 export const ultimaActualizacion = [
   ...normas.map((n) => n.fechaRevision),
   reglasHis.fechaRevision,
+  reglasCombinaciones.fechaRevision,
   ...novedades.map((n) => n.fecha),
 ]
   .sort()

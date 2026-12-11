@@ -140,4 +140,13 @@ export interface ServiciosMotor {
     existe(codigo: string): boolean;
     cesado(codigo: string): boolean;
   };
+  /**
+   * Restricción de sexo de un código CIE-10 según la lista OMS (Vol. 2, Anexo 7.8):
+   * 'F' o 'M' si la categoría está limitada a, o es más probable en, un solo sexo; null si no figura.
+   */
+  sexoCie?: (codigo: string) => 'F' | 'M' | null;
+  /** Códigos prestacionales incorporados con rango de edad documentado (hoy solo curso de vida). */
+  prestaciones?: {
+    buscar(codigo: string): { min: number | null; max: number | null; pendiente: boolean } | undefined;
+  };
 }
