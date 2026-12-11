@@ -1,6 +1,19 @@
 [
   {
     "fecha": "2026-12-11",
+    "version": "reglas-combinaciones 1.1.0",
+    "ambito": "reglas",
+    "titulo": "Validador de combinaciones CIE-10, edad, sexo y código prestacional",
+    "cambios": [
+      "Nuevo simulador para revisar, antes de registrar, la consistencia entre diagnóstico CIE-10, edad, sexo y código prestacional SIS.",
+      "Consistencia sexo-diagnóstico según la lista de la OMS (CIE-10, Volumen 2, 6.ª ed. 2019, Anexo 7.8: 791 categorías femeninas y 128 masculinas), como advertencia, tal como la recomienda la OMS.",
+      "Grupo de edad de los códigos CRED 001 (0-04 años), 118 (05-09 años) y 119 (10-12 años) según la DA 002-2024-SIS/GREP V.02, Anexo N° 03, p. 31; sexo y código de prestación obligatorios según la misma directiva.",
+      "Edad frente a los códigos 301-305 de curso de vida según los rangos del material de estudio.",
+      "Quedan pendientes de verificación normativa, sin aplicarse: código 306, edad permitida de otros códigos prestacionales, sexo permitido por código, edad frente a diagnóstico y diagnósticos admitidos por prestación. La DA 002-2024-SIS/GREP V.02 no contiene una tabla de edad o sexo por código prestacional."
+    ]
+  },
+  {
+    "fecha": "2026-12-11",
     "version": "0.1.0",
     "ambito": "software",
     "titulo": "Base del proyecto HIS & FUA Academy",

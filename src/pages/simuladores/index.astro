@@ -11,7 +11,7 @@ const activas = reglasHis.reglas.filter(
 
 <Base
   title="Simuladores"
-  description="Simuladores educativos para practicar el llenado de la Hoja HIS con atenciones ficticias y validación en tiempo real."
+  description="Simuladores educativos: Hoja HIS con atenciones ficticias y validador de combinaciones CIE-10, edad, sexo y código prestacional, con validación en tiempo real."
   tipo="Simulador"
 >
   <PageHeader
@@ -28,6 +28,16 @@ const activas = reglasHis.reglas.filter(
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Varias atenciones y diagnósticos, modo guiado, vista previa, exportación e importación del
           ejercicio. {activas} reglas activas.
+        </p>
+      </a>
+    </li>
+    <li>
+      <a href={url('simuladores/combinaciones/')} class="card block h-full hover:border-brand-500">
+        <Icon name="shield-check" class="size-6 text-teal-600 dark:text-cyan-500" />
+        <h2 class="mt-2 text-lg font-bold">Validador de combinaciones</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Antes de registrar: consistencia entre diagnóstico CIE-10, edad, sexo y código prestacional SIS, con
+          la fuente de cada comprobación y lo que queda pendiente de verificación.
         </p>
       </a>
     </li>

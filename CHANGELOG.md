@@ -4,6 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido
+
+- Validador de combinaciones CIE-10 · edad · sexo · código prestacional SIS (`/simuladores/combinaciones/`) con veredicto previo al registro, errores junto a cada campo, ejemplos ficticios y tabla pública de reglas con estado y fuente.
+- Conjunto de reglas `combinaciones` v1.1.0 (14 reglas: 4 verificadas, 5 referenciales, 5 pendientes).
+- Códigos CRED 001, 118 y 119 con su grupo de edad según la DA 002-2024-SIS/GREP V.02 (Anexo N° 03, p. 31), en `src/data/sis/prestaciones-da002.json`.
+- DA 002-2024-SIS/GREP V.02 verificada contra el PDF oficial (SHA-256 registrado); se documenta que no contiene una tabla de edad o sexo por código prestacional.
+- Lista OMS de categorías CIE-10 limitadas a un sexo (Vol. 2, 6.ª ed. 2019, Anexo 7.8) y registro del Volumen 2 en la biblioteca normativa con SHA-256.
+- Pruebas: 60 unitarias, 3 flujos E2E y la ruta en axe.
+
 ## [0.1.0] — 2026-12-11
 
 Primera versión de la reconstrucción a partir del sitio de referencia «ayuda-his-fuas».

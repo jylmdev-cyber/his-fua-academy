@@ -7,7 +7,7 @@
  * 2. Referencias cruzadas: todo `normaId` citado en los datos existe en la biblioteca normativa;
  *    todo enlace `ver` del glosario apunta a una página existente.
  * 3. Esquemas Zod y casos de prueba de reglas: se delegan a Vitest
- *    (tests/unit/datos.test.ts y tests/unit/reglas.test.ts), que importan los mismos esquemas
+ *    (tests/unit/datos.test.ts, reglas.test.ts y combinaciones.test.ts), que importan los mismos esquemas
  *    que usa el build. Así hay una sola definición de forma de los datos.
  *
  * Sale con código 1 ante cualquier error.
@@ -94,6 +94,7 @@ const vitest = spawnSync(
     'run',
     'tests/unit/datos.test.ts',
     'tests/unit/reglas.test.ts',
+    'tests/unit/combinaciones.test.ts',
   ],
   { cwd: raiz, stdio: 'inherit' },
 );

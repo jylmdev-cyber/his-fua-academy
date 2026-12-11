@@ -189,3 +189,60 @@ export const Novedad = z.object({
   cambios: z.array(z.string()).min(1),
 });
 export type Novedad = z.infer<typeof Novedad>;
+
+/* ------------------------------------------------------------------ */
+/* Lista OMS de categorías CIE-10 limitadas a un sexo (Vol. 2, Anexo 7.8) */
+/* ------------------------------------------------------------------ */
+
+const CodigoOms = z.string().regex(/^[A-Z]\d{2}(\.\d)?$/, 'Código OMS de 3 caracteres o subcategoría X00.0');
+
+export const TablaSexoOms = z
+  .object({
+    fuente: FuenteRef,
+    criterio: z.string().min(20),
+    coincidencia: z.string().min(20),
+    femenino: z.array(CodigoOms).min(1),
+    masculino: z.array(CodigoOms).min(1),
+    conteos: z.object({ femenino: z.number().int(), masculino: z.number().int() }),
+    sinCorrespondenciaEnCatalogoMinsa: z.array(CodigoOms),
+  })
+  .superRefine((t, ctx) => {
+    if (t.conteos.femenino !== t.femenino.length || t.conteos.masculino !== t.masculino.length)
+      ctx.addIssue({ code: 'custom', message: 'Los conteos no coinciden con las listas' });
+    const f = new Set(t.femenino);
+    if (f.size !== t.femenino.length || new Set(t.masculino).size !== t.masculino.length)
+      ctx.addIssue({ code: 'custom', message: 'Códigos duplicados' });
+    const cruce = t.masculino.filter((c) => f.has(c));
+    if (cruce.length)
+      ctx.addIssue({ code: 'custom', message: `Códigos en ambas listas: ${cruce.join(', ')}` });
+  });
+export type TablaSexoOms = z.infer<typeof TablaSexoOms>;
+
+/* ------------------------------------------------------------------ */
+/* Códigos prestacionales SIS con grupo de edad en la DA 002-2024 V.02 */
+/* ------------------------------------------------------------------ */
+
+export const PrestacionesSisDirectiva = z.object({
+  fuente: FuenteRef,
+  nota: z.string().min(1),
+  codigos: z
+    .array(
+      z
+        .object({
+          codigo: z.string().regex(/^\d{3}$/),
+          nombre: z.string().min(1),
+          textoLiteral: z.string().min(1),
+          edades: z.object({ min: z.number().int().min(0), max: z.number().int().min(0) }),
+          pagina: z.string().min(1),
+        })
+        .refine((c) => c.edades.min <= c.edades.max, { message: 'Rango de edad invertido' })
+        .refine((c) => c.textoLiteral.includes(c.codigo), {
+          message: 'El texto literal debe contener el código citado',
+        }),
+    )
+    .min(1)
+    .refine((cs) => new Set(cs.map((c) => c.codigo)).size === cs.length, {
+      message: 'Códigos duplicados',
+    }),
+});
+export type PrestacionesSisDirectiva = z.infer<typeof PrestacionesSisDirectiva>;

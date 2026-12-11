@@ -50,19 +50,26 @@
     "emisor": "Seguro Integral de Salud (SIS)",
     "fechaPublicacion": "2024-11-30",
     "fechaVigencia": null,
-    "estado": "verificado-parcial",
-    "estadoDetalle": "Aprobación y publicación verificadas en El Peruano. La resolución no fija en su texto la fecha de entrada en vigencia; contenido por numeral pendiente de contrastar con el PDF oficial.",
+    "estado": "verificado",
+    "estadoDetalle": "Contenido contrastado con el PDF oficial publicado en gob.pe (50 páginas; SHA-256 registrado), aprobado por el artículo 2 de la R.J. N° 000178-2024-SIS/J (PDF de gob.pe, SHA-256 d4b84eef71fefb4ee2dcee65aff9fd247833647b0c4d6ef5f9b6307fbb285bc2). La resolución no fija una fecha de entrada en vigencia distinta de su publicación. Anexos: 01 FUA de prestaciones de salud; 02 FUA de prestaciones administrativas; 03 criterios de registro de prestaciones de salud; 04 criterios de prestaciones administrativas; 05 flujograma (p. 10). No incluye una tabla de códigos prestacionales con edad o sexo permitidos.",
     "aprobadaPor": "Resolución Jefatural N° 000178-2024-SIS/J (29/11/2024)",
     "deroga": ["directiva-002-2024-sis-grep-v01"],
     "modificaciones": [],
-    "urlOficial": "https://busquedas.elperuano.pe/dispositivo/NL/2349526-1",
+    "urlOficial": "https://cdn.www.gob.pe/uploads/document/file/7310926/6245149-directiva-n-02-2024-sis-grep-v-02-actualizado.pdf",
     "evidencia": [
       "https://busquedas.elperuano.pe/dispositivo/NL/2349526-1",
+      "https://www.gob.pe/institucion/sis/normas-legales/6245149-000178-2024-sis-j",
       "https://cdn.www.gob.pe/uploads/document/file/7310926/6245149-directiva-n-02-2024-sis-grep-v-02-actualizado.pdf"
     ],
     "fechaRevision": "2026-12-11",
-    "sha256": null,
-    "seccionesRelevantes": ["Disposiciones generales del registro", "Anexo: estructura del FUA"]
+    "sha256": "cf6a3a1d356b03fab827acbbb6d132e5aaac30fd21276c79096bb959046150ed",
+    "seccionesRelevantes": [
+      "IX. Anexos (p. 10)",
+      "Anexo N° 03, 1.3 Del asegurado: e) Sexo (p. 21)",
+      "Anexo N° 03, 1.4 De la atención: c) Código de prestación (p. 26)",
+      "Anexo N° 03, 1.5 e) De la atención del niño: códigos 001, 118 y 119 (p. 31)",
+      "Anexo N° 03, 1.7 Diagnóstico: CIE-10 (p. 34)"
+    ]
   },
   {
     "id": "directiva-002-2024-sis-grep-v01",
@@ -217,5 +224,28 @@
     "fechaRevision": "2026-12-11",
     "sha256": null,
     "seccionesRelevantes": []
+  },
+  {
+    "id": "oms-cie10-vol2-2019",
+    "tipo": "manual",
+    "titulo": "Clasificación Estadística Internacional de Enfermedades y Problemas Relacionados con la Salud, 10.ª revisión — Volumen 2, Manual de instrucciones (6.ª edición, 2019)",
+    "numero": null,
+    "emisor": "Organización Mundial de la Salud (OMS)",
+    "fechaPublicacion": "2019",
+    "fechaVigencia": null,
+    "estado": "verificado",
+    "estadoDetalle": "Texto oficial revisado (PDF en icd.who.int; SHA-256 registrado): 3.1.5 y 4.3.8 (consistencia entre sexo y diagnóstico) y Anexo 7.8, pp. 259-264 (791 categorías femeninas y 128 masculinas). Es una recomendación internacional de control de consistencia: no es norma peruana ni reemplaza las validaciones propias del HIS MINSA o del SIS. El Volumen 2 no publica una lista equivalente de restricciones por edad.",
+    "aprobadaPor": null,
+    "deroga": [],
+    "modificaciones": [],
+    "urlOficial": "https://icd.who.int/browse10/Content/statichtml/ICD10Volume2_en_2019.pdf",
+    "evidencia": ["https://icd.who.int/browse10/Content/statichtml/ICD10Volume2_en_2019.pdf"],
+    "fechaRevision": "2026-12-11",
+    "sha256": "e9157b38cbc2609a4ca02835a3cd43f4e78094ded0e5cec9fd0b28fcf3c2378e",
+    "seccionesRelevantes": [
+      "3.1.5 Categorías limitadas a un sexo",
+      "4.3.8 Consistencia entre sexo del paciente y diagnóstico",
+      "Anexo 7.8"
+    ]
   }
 ]
