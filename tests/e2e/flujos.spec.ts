@@ -138,3 +138,11 @@ test.describe('validador de combinaciones', () => {
     await expect(page.locator('[data-pendientes]')).toContainText('CMB-PRE-001');
   });
 });
+
+test('campo FUA: verificado con la directiva y notas separadas de lo verificado', async ({ page }) => {
+  await page.goto('fua/campos/04-atencion/');
+  await expect(page.getByText('Verificado').first()).toBeVisible();
+  await expect(page.locator('[data-nota="sin-criterio"]')).toContainText('Hora');
+  await expect(page.locator('[data-nota="referencial"]')).toContainText('curso de vida');
+  await expect(page.getByRole('complementary', { name: 'Fuentes' })).toContainText('Anexo N° 03, 1.4');
+});

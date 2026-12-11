@@ -17,9 +17,11 @@ import { url } from '../../../lib/url';
     subtitulo="Cada campo tiene su propia página con el detalle de lo que se registra y su fuente."
     migas={[{ label: 'FUA SIS', href: 'fua/' }, { label: 'Campos' }]}
   />
-  <Alerta tipo="aviso" titulo="Estructura según el material de estudio">
-    Los {fuaCampos.length} campos y su numeración corresponden al material de estudio de referencia. Están
-    pendientes de contrastarse con el anexo oficial del formato FUA de la Directiva N° 002-2024-SIS/GREP-V.02.
+  <Alerta tipo="info" titulo="Contrastado con la Directiva N° 002-2024-SIS/GREP-V.02">
+    El contenido de los {fuaCampos.length} campos se contrastó con el formato oficial (Anexo N° 01) y con los
+    criterios de registro (Anexo N° 03), con numeral y página. La numeración 1-{fuaCampos.length} es la del
+    material de estudio: la directiva organiza los criterios en anverso (1.1-1.9) y reverso (2.1-2.6). Cada
+    campo indica lo que la directiva no desarrolla y lo que solo procede del material.
   </Alerta>
   <ol class="mt-6 space-y-3">
     {fuaCampos.map((c) => (
