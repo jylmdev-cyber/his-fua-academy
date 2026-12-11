@@ -1,0 +1,1890 @@
+{
+  "conjunto": "his",
+  "version": "1.0.0",
+  "fechaRevision": "2026-12-11",
+  "reglas": [
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-001",
+      "ambito": "cabecera",
+      "campo": "cabecera.turno",
+      "itemRef": "Ítem 1",
+      "descripcion": "El turno debe marcarse con una sola opción: mañana (M), tarde (T) o noche (N).",
+      "valida": {
+        "campo": "cabecera.turno",
+        "en": ["M", "T", "N"]
+      },
+      "mensaje": "Falta marcar el turno o el valor no es M, T o N.",
+      "recomendacion": "Marque con un aspa el turno de la atención. Use una Hoja HIS por turno; nunca registre los tres turnos en una misma hoja.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 1 — Turno"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "cabecera": {
+              "turno": "T"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "cabecera": {
+              "turno": ""
+            }
+          },
+          {
+            "cabecera": {
+              "turno": "X"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-002",
+      "ambito": "cabecera",
+      "campo": "cabecera.anio",
+      "itemRef": "Ítem 2",
+      "descripcion": "El año se registra con cuatro dígitos.",
+      "valida": {
+        "campo": "cabecera.anio",
+        "patron": "^\\d{4}$"
+      },
+      "mensaje": "El año no tiene cuatro (4) dígitos.",
+      "recomendacion": "Registre el año completo, por ejemplo 2026.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 2 — Año"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "cabecera": {
+              "anio": "2026"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "cabecera": {
+              "anio": "26"
+            }
+          },
+          {
+            "cabecera": {
+              "anio": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-003",
+      "ambito": "cabecera",
+      "campo": "cabecera.mes",
+      "itemRef": "Ítem 3",
+      "descripcion": "El mes se registra con dos dígitos (01 a 12).",
+      "valida": {
+        "campo": "cabecera.mes",
+        "patron": "^(0[1-9]|1[0-2])$"
+      },
+      "mensaje": "El mes no tiene dos (2) dígitos válidos.",
+      "recomendacion": "Registre el mes con dos dígitos, por ejemplo 02 para febrero.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 3 — Mes"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "cabecera": {
+              "mes": "02"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "cabecera": {
+              "mes": "2"
+            }
+          },
+          {
+            "cabecera": {
+              "mes": "13"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-004",
+      "ambito": "cabecera",
+      "campo": "cabecera.establecimiento",
+      "itemRef": "Ítem 4",
+      "descripcion": "Se registra el nombre del establecimiento de salud donde se realizó la atención.",
+      "valida": {
+        "campo": "cabecera.establecimiento",
+        "presente": true
+      },
+      "mensaje": "Falta el nombre del establecimiento de salud.",
+      "recomendacion": "Registre el nombre del establecimiento. Su código debe estar activo en el RENIPRESS para que la información se registre.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 4 — Nombre del establecimiento de salud"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "cabecera": {
+              "establecimiento": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-005",
+      "ambito": "cabecera",
+      "campo": "cabecera.upss",
+      "itemRef": "Ítem 5",
+      "descripcion": "Se registra el nombre de la Unidad Productora de Servicios de Salud (UPSS).",
+      "valida": {
+        "campo": "cabecera.upss",
+        "presente": true
+      },
+      "mensaje": "Falta la UPSS.",
+      "recomendacion": "Registre el nombre de la UPSS donde se brindó la atención.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 5 — UPSS"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "cabecera": {
+              "upss": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-CAB-006",
+      "ambito": "cabecera",
+      "campo": "cabecera.responsable",
+      "itemRef": "Ítem 6",
+      "descripcion": "Se registran los nombres y apellidos de quien realiza la prestación.",
+      "valida": {
+        "campo": "cabecera.responsable",
+        "presente": true
+      },
+      "mensaje": "Falta el nombre del responsable de la atención.",
+      "recomendacion": "Registre nombres y apellidos completos, de forma clara y legible.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 6 — Nombre del responsable de la atención de salud"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "cabecera": {
+              "responsable": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-001",
+      "ambito": "atencion",
+      "campo": "atencion.dia",
+      "itemRef": "Ítem 7",
+      "descripcion": "El día de la atención se registra con números arábigos.",
+      "valida": {
+        "campo": "atencion.dia",
+        "patron": "^(0?[1-9]|[12]\\d|3[01])$"
+      },
+      "mensaje": "El día de la atención falta o no es un número entre 1 y 31.",
+      "recomendacion": "Registre con números arábigos el día en que se realizó la atención, no el día de digitación.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 7 — Día de la atención de salud"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "dia": "15"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "dia": ""
+            }
+          },
+          {
+            "atencion": {
+              "dia": "32"
+            }
+          },
+          {
+            "atencion": {
+              "dia": "XV"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-002",
+      "ambito": "atencion",
+      "campo": "atencion.dia",
+      "itemRef": "Ítem 7",
+      "descripcion": "La fecha formada por año, mes y día debe existir en el calendario.",
+      "requiere": ["cabecera.anio", "cabecera.mes", "atencion.dia"],
+      "valida": {
+        "predicado": "fechaAtencionExiste"
+      },
+      "mensaje": "El día registrado no existe en el mes y año de la hoja.",
+      "recomendacion": "Verifique la fecha real de la prestación (por ejemplo, febrero no tiene día 30).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítems 2, 3 y 7 — consistencia de la fecha de atención"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "cabecera": {
+              "anio": "2024",
+              "mes": "02"
+            },
+            "atencion": {
+              "dia": "29"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "cabecera": {
+              "anio": "2026",
+              "mes": "02"
+            },
+            "atencion": {
+              "dia": "30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-003",
+      "ambito": "atencion",
+      "campo": "atencion.documento",
+      "itemRef": "Ítem 8.1",
+      "descripcion": "En una atención se registra el documento de identidad del paciente (o provisionalmente «Sin documento» o CNV).",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.documento",
+        "presente": true
+      },
+      "mensaje": "Falta el documento de identidad del paciente.",
+      "recomendacion": "Registre DNI, carné de extranjería, pasaporte o documento extranjero; provisionalmente «Sin documento» o CNV.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 8.1 — Documento de identidad"
+      },
+      "casos": {
+        "positivos": [
+          {},
+          {
+            "atencion": {
+              "documento": "SIN DOCUMENTO"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "documento": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-004",
+      "ambito": "atencion",
+      "campo": "atencion.historiaClinica",
+      "itemRef": "Ítem 8.2",
+      "descripcion": "En una atención se registra el número de historia clínica o de ficha familiar.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.historiaClinica",
+        "presente": true
+      },
+      "mensaje": "Falta la historia clínica o ficha familiar.",
+      "recomendacion": "Registre el número de historia clínica o el de ficha familiar seguido de guion y número de integrante.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 8.2.a — En una atención de salud"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "historiaClinica": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-005",
+      "ambito": "atencion",
+      "campo": "atencion.historiaClinica",
+      "itemRef": "Ítem 8.2",
+      "descripcion": "En una actividad preventivo promocional (APP) se registran las siglas APP seguidas del código del grupo.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "app"
+      },
+      "valida": {
+        "campo": "atencion.historiaClinica",
+        "patron": "^APP\\d+$"
+      },
+      "mensaje": "En una APP el casillero debe contener «APP» seguido del código del lugar o grupo.",
+      "recomendacion": "Ejemplo: APP140 (actividad con niños). No registre historia clínica en una APP.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 8.2.b — Actividad preventivo promocional"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "tipoActividad": "app",
+              "historiaClinica": "APP140"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "tipoActividad": "app",
+              "historiaClinica": "4521"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-006",
+      "ambito": "atencion",
+      "campo": "atencion.historiaClinica",
+      "itemRef": "Ítem 8.2",
+      "descripcion": "En una actividad en animales (AAA) se registran las siglas AAA seguidas del código del tipo de animal.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "aaa"
+      },
+      "valida": {
+        "campo": "atencion.historiaClinica",
+        "patron": "^AAA\\d+$"
+      },
+      "mensaje": "En una AAA el casillero debe contener «AAA» seguido del código del animal.",
+      "recomendacion": "Ejemplo: AAA101.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 8.2.c — Actividad en animales"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "tipoActividad": "aaa",
+              "historiaClinica": "AAA101"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "tipoActividad": "aaa",
+              "historiaClinica": "APP101"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-007",
+      "ambito": "atencion",
+      "campo": "atencion.historiaClinica",
+      "itemRef": "Ítem 8.2",
+      "descripcion": "La ficha familiar se registra como número de ficha, guion y número del integrante.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "atencion.tipoActividad",
+            "igual": "atencion"
+          },
+          {
+            "campo": "atencion.historiaClinica",
+            "patron": "-"
+          }
+        ]
+      },
+      "valida": {
+        "campo": "atencion.historiaClinica",
+        "patron": "^\\d+-\\d+$"
+      },
+      "mensaje": "El número de ficha familiar no sigue el formato «ficha-integrante».",
+      "recomendacion": "Ejemplo: 00001234-01.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 8.2.a — Ficha familiar"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "historiaClinica": "00001234-01"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "historiaClinica": "F-1234"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-008",
+      "ambito": "atencion",
+      "campo": "atencion.condicionMaterna",
+      "itemRef": "Ítem 8.3",
+      "descripcion": "La condición de gestante o puérpera no es consistente con sexo masculino.",
+      "aplicaSi": {
+        "campo": "atencion.condicionMaterna",
+        "presente": true
+      },
+      "valida": {
+        "no": {
+          "campo": "atencion.sexo",
+          "igual": "M"
+        }
+      },
+      "mensaje": "Se marcó gestante o puérpera en una persona de sexo masculino.",
+      "recomendacion": "Revise el sexo (ítem 14) o la condición materna (ítem 8.3).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítems 8.3 y 14 — consistencia"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "condicionMaterna": "gestante",
+              "sexo": "F"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "condicionMaterna": "gestante",
+              "sexo": "M"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-009",
+      "ambito": "atencion",
+      "campo": "atencion.financiador",
+      "itemRef": "Ítem 9",
+      "descripcion": "Se registra un código de financiador existente en la tabla del ítem 9.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.financiador",
+        "en": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+      },
+      "mensaje": "Falta el financiador o el código no existe en la tabla.",
+      "recomendacion": "Registre el código del financiador (1 Usuario, 2 SIS, 3 EsSalud, 4 SOAT, 5 Sanidad FAP, 6 Sanidad Naval, 10 Otros, 11 Exonerado).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 9 — Financiador de salud"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "financiador": "1"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "financiador": ""
+            }
+          },
+          {
+            "atencion": {
+              "financiador": "12"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "HIS-ATE-010",
+      "ambito": "atencion",
+      "campo": "atencion.financiador",
+      "itemRef": "Ítem 9",
+      "descripcion": "Ciertos códigos de financiador solo se registran cuando existe convenio entre instituciones.",
+      "aplicaSi": {
+        "campo": "atencion.financiador",
+        "en": ["3", "4", "5", "6", "7", "8", "9"]
+      },
+      "mensaje": "Este código de financiador solo procede con convenio vigente entre instituciones.",
+      "recomendacion": "Verifique la existencia del convenio.",
+      "motivoEstado": "Pendiente de verificación normativa: el material indica en un punto que los códigos 3 a 9 requieren convenio y en otro solo los códigos 7, 8 y 9 (INC-01).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 9 — Financiador de salud"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "financiador": "7"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "financiador": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "aviso",
+      "severidad": "informacion",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-011",
+      "ambito": "atencion",
+      "campo": "atencion.financiador",
+      "itemRef": "Ítem 9",
+      "descripcion": "Cuando el financiador es SIS (código 2) se genera el Formato Único de Atención (FUA).",
+      "aplicaSi": {
+        "campo": "atencion.financiador",
+        "igual": "2"
+      },
+      "mensaje": "Financiador SIS: esta atención genera el FUA correspondiente.",
+      "recomendacion": "Complete el FUA con datos consistentes con la Hoja HIS (fecha, diagnósticos y códigos).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 9 — Código 2 = SIS"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "financiador": "2"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "financiador": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-012",
+      "ambito": "atencion",
+      "campo": "atencion.etnia",
+      "itemRef": "Ítem 10",
+      "descripcion": "Se registra el código de pertenencia étnica según lo que el paciente declara.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.etnia",
+        "patron": "^\\d{1,3}$"
+      },
+      "mensaje": "Falta el código de pertenencia étnica o no es numérico.",
+      "recomendacion": "Pregunte al paciente a qué etnia se siente o considera pertenecer y registre el código de la R.M. N° 975-2017/MINSA.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 10 — Pertenencia étnica"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "etnia": "58"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "etnia": ""
+            }
+          },
+          {
+            "atencion": {
+              "etnia": "mestizo"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-013",
+      "ambito": "atencion",
+      "campo": "atencion.distrito",
+      "itemRef": "Ítem 11",
+      "descripcion": "Se registra el distrito de procedencia (atención) o el distrito donde se realiza la actividad (APP).",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "en": ["atencion", "app"]
+      },
+      "valida": {
+        "campo": "atencion.distrito",
+        "presente": true
+      },
+      "mensaje": "Falta el distrito de procedencia.",
+      "recomendacion": "Registre el distrito de residencia de los últimos 6 meses; en una APP, el distrito de la institución o grupo.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 11 — Distrito de procedencia"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "distrito": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-014",
+      "ambito": "atencion",
+      "campo": "atencion.edad",
+      "itemRef": "Ítem 13",
+      "descripcion": "La edad se registra en valores numéricos enteros.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.edad",
+        "enteroNoNegativo": true
+      },
+      "mensaje": "La edad falta o no es un número entero.",
+      "recomendacion": "Registre la edad en valores enteros, seguida de D, M o A.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 13 — Edad"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "edad": "25"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "edad": ""
+            }
+          },
+          {
+            "atencion": {
+              "edad": "2.5"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-015",
+      "ambito": "atencion",
+      "campo": "atencion.tipoEdad",
+      "itemRef": "Ítem 13",
+      "descripcion": "La edad va seguida del identificador del tipo de edad: días (D), meses (M) o años (A).",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.tipoEdad",
+        "en": ["D", "M", "A"]
+      },
+      "mensaje": "Falta el identificador del tipo de edad (D, M o A).",
+      "recomendacion": "Ejemplo: 25 A.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 13 — Edad"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "tipoEdad": "M"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "tipoEdad": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-016",
+      "ambito": "atencion",
+      "campo": "atencion.sexo",
+      "itemRef": "Ítem 14",
+      "descripcion": "En una atención se marca M o F según el sexo de la persona atendida.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.sexo",
+        "en": ["M", "F"]
+      },
+      "mensaje": "En una atención el sexo debe marcarse como M o F.",
+      "recomendacion": "Marque «X» en M o F. La línea oblicua solo se usa en APP y AAA.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 14 — Sexo"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "sexo": "F"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "sexo": ""
+            }
+          },
+          {
+            "atencion": {
+              "sexo": "BLANCO"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-017",
+      "ambito": "atencion",
+      "campo": "atencion.sexo",
+      "itemRef": "Ítem 14",
+      "descripcion": "En APP y AAA el sexo se deja en blanco y se traza una línea oblicua.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "en": ["app", "aaa"]
+      },
+      "valida": {
+        "campo": "atencion.sexo",
+        "en": ["BLANCO"]
+      },
+      "mensaje": "En APP y AAA el sexo no se marca: se deja en blanco con línea oblicua.",
+      "recomendacion": "Deje el casillero en blanco y trace una línea oblicua.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 14 — Sexo"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "tipoActividad": "app",
+              "historiaClinica": "APP140",
+              "sexo": "BLANCO"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "tipoActividad": "app",
+              "historiaClinica": "APP140",
+              "sexo": "F"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-018",
+      "ambito": "atencion",
+      "campo": "atencion.perimetroCefalico",
+      "itemRef": "Ítem 15",
+      "descripcion": "El valor de perímetro cefálico se registra con una aproximación de 0.1 cm.",
+      "aplicaSi": {
+        "campo": "atencion.perimetroCefalico",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.perimetroCefalico",
+        "decimalesMax": 1
+      },
+      "mensaje": "El valor de perímetro cefálico no es numérico o tiene más de un decimal.",
+      "recomendacion": "Lea y registre el valor con una aproximación de 0.1 cm (un decimal).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 15 — perímetro cefálico"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "perimetroCefalico": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "perimetroCefalico": "11.15"
+            }
+          },
+          {
+            "atencion": {
+              "perimetroCefalico": "abc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-019",
+      "ambito": "atencion",
+      "campo": "atencion.perimetroAbdominal",
+      "itemRef": "Ítem 15",
+      "descripcion": "El valor de perímetro abdominal se registra con una aproximación de 0.1 cm.",
+      "aplicaSi": {
+        "campo": "atencion.perimetroAbdominal",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.perimetroAbdominal",
+        "decimalesMax": 1
+      },
+      "mensaje": "El valor de perímetro abdominal no es numérico o tiene más de un decimal.",
+      "recomendacion": "Lea y registre el valor con una aproximación de 0.1 cm (un decimal).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 15 — perímetro abdominal"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "perimetroAbdominal": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "perimetroAbdominal": "11.15"
+            }
+          },
+          {
+            "atencion": {
+              "perimetroAbdominal": "abc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-020",
+      "ambito": "atencion",
+      "campo": "atencion.peso",
+      "itemRef": "Ítem 16",
+      "descripcion": "El valor de peso se registra con una aproximación de 0.1 kg.",
+      "aplicaSi": {
+        "campo": "atencion.peso",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.peso",
+        "decimalesMax": 1
+      },
+      "mensaje": "El valor de peso no es numérico o tiene más de un decimal.",
+      "recomendacion": "Lea y registre el valor con una aproximación de 0.1 kg (un decimal).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 16 — peso"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "peso": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "peso": "11.15"
+            }
+          },
+          {
+            "atencion": {
+              "peso": "abc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-021",
+      "ambito": "atencion",
+      "campo": "atencion.talla",
+      "itemRef": "Ítem 16",
+      "descripcion": "El valor de talla se registra con una aproximación de 0.1 cm.",
+      "aplicaSi": {
+        "campo": "atencion.talla",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.talla",
+        "decimalesMax": 1
+      },
+      "mensaje": "El valor de talla no es numérico o tiene más de un decimal.",
+      "recomendacion": "Lea y registre el valor con una aproximación de 0.1 cm (un decimal).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 16 — talla"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "talla": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "talla": "11.15"
+            }
+          },
+          {
+            "atencion": {
+              "talla": "abc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-022",
+      "ambito": "atencion",
+      "campo": "atencion.hemoglobina",
+      "itemRef": "Ítem 16",
+      "descripcion": "El valor de hemoglobina se registra con una aproximación de 0.1 g/dL.",
+      "aplicaSi": {
+        "campo": "atencion.hemoglobina",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.hemoglobina",
+        "decimalesMax": 1
+      },
+      "mensaje": "El valor de hemoglobina no es numérico o tiene más de un decimal.",
+      "recomendacion": "Lea y registre el valor con una aproximación de 0.1 g/dL (un decimal).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 16 — hemoglobina"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "hemoglobina": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "hemoglobina": "11.15"
+            }
+          },
+          {
+            "atencion": {
+              "hemoglobina": "abc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-023",
+      "ambito": "atencion",
+      "campo": "atencion.fechaHb",
+      "itemRef": "Ítem 16",
+      "descripcion": "Si se registra hemoglobina, se consigna la fecha de entrega del resultado.",
+      "aplicaSi": {
+        "campo": "atencion.hemoglobina",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.fechaHb",
+        "presente": true
+      },
+      "mensaje": "Hay valor de hemoglobina sin fecha del resultado.",
+      "recomendacion": "Registre la fecha de entrega del resultado de laboratorio para ubicarlo en el tiempo y evitar duplicidad.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 16 — Fecha de hemoglobina"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "hemoglobina": "11.1",
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "hemoglobina": "11.1",
+              "fechaHb": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-024",
+      "ambito": "atencion",
+      "campo": "atencion.condEstablecimiento",
+      "itemRef": "Ítem 17",
+      "descripcion": "En una atención se marca la condición respecto al establecimiento: N, C o R.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.condEstablecimiento",
+        "en": ["N", "C", "R"]
+      },
+      "mensaje": "Falta la condición N/C/R en el establecimiento.",
+      "recomendacion": "N: primera vez en su vida; C: segunda o más veces en el año; R: primera vez en el año, atendido en años anteriores.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 17 — Establecimiento"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "condEstablecimiento": "N"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "condEstablecimiento": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-025",
+      "ambito": "atencion",
+      "campo": "atencion.condServicio",
+      "itemRef": "Ítem 18",
+      "descripcion": "En una atención se marca la condición respecto al servicio: N, C o R.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.condServicio",
+        "en": ["N", "C", "R"]
+      },
+      "mensaje": "Falta la condición N/C/R en el servicio.",
+      "recomendacion": "Evalúe la condición respecto al servicio, por separado de la del establecimiento.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 18 — Servicio"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "condServicio": "R"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "condServicio": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-026",
+      "ambito": "atencion",
+      "campo": "atencion.nombrePaciente",
+      "itemRef": "Datos del paciente",
+      "descripcion": "En una atención se registran los nombres y apellidos del paciente según su documento.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "atencion.nombrePaciente",
+        "presente": true
+      },
+      "mensaje": "Faltan los nombres y apellidos del paciente.",
+      "recomendacion": "Registre nombres y apellidos según el documento de identidad (en el simulador use solo nombres ficticios).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Datos del paciente — nombres y apellidos"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "atencion": {
+              "nombrePaciente": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-027",
+      "ambito": "atencion",
+      "campo": "atencion.fur",
+      "itemRef": "Datos del paciente",
+      "descripcion": "La fecha de la última regla se registra solamente en gestantes.",
+      "aplicaSi": {
+        "campo": "atencion.fur",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.condicionMaterna",
+        "igual": "gestante"
+      },
+      "mensaje": "Se registró fecha de última regla en una persona no marcada como gestante.",
+      "recomendacion": "Registre la FUR solo en gestantes y marque la condición en el ítem 8.3; sin FUR, use la fecha de la primera ecografía.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Datos del paciente — fecha de la última regla"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "fur": "2025-06-10",
+              "condicionMaterna": "gestante"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "fur": "2025-06-10",
+              "condicionMaterna": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-028",
+      "ambito": "atencion",
+      "campo": "atencion.fechaNacimiento",
+      "itemRef": "Datos del paciente",
+      "descripcion": "La fecha de nacimiento es opcional y se usa solamente en pacientes indocumentados.",
+      "aplicaSi": {
+        "campo": "atencion.fechaNacimiento",
+        "presente": true
+      },
+      "valida": {
+        "campo": "atencion.documento",
+        "en": ["SIN DOCUMENTO", "CNV"]
+      },
+      "mensaje": "Se registró fecha de nacimiento en un paciente con documento.",
+      "recomendacion": "Con documento de identidad el dato se actualiza por interoperabilidad con el RENIEC; la fecha de nacimiento solo se usa en indocumentados.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Datos del paciente — fecha de nacimiento (*)"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "fechaNacimiento": "2020-01-01",
+              "documento": "CNV"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "fechaNacimiento": "2020-01-01",
+              "documento": "70000001"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "aviso",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "pendiente",
+      "id": "HIS-ATE-029",
+      "ambito": "atencion",
+      "campo": "atencion.fechaHb",
+      "itemRef": "Datos del paciente",
+      "descripcion": "La fecha del último resultado de hemoglobina solo se registra en niños menores de 5 años, adolescentes y gestantes.",
+      "aplicaSi": {
+        "campo": "atencion.fechaHb",
+        "presente": true
+      },
+      "mensaje": "Verifique que el paciente sea menor de 5 años, adolescente o gestante.",
+      "recomendacion": "Registre la fecha de Hb solo en los grupos indicados.",
+      "motivoEstado": "Pendiente de verificación normativa: el material no define el rango de edad de «adolescente» para esta regla y usa rangos distintos en otras secciones (INC-03).",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Datos del paciente — fecha del último resultado de Hb"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "fechaHb": "2026-02-10"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "fechaHb": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-030",
+      "ambito": "atencion",
+      "campo": "atencion.diagnosticos",
+      "itemRef": "Ítem 19",
+      "descripcion": "Cada atención o actividad registra al menos un diagnóstico, motivo de consulta, procedimiento o actividad.",
+      "valida": {
+        "campo": "atencion.totalDiagnosticos",
+        "patron": "^[1-9]\\d*$"
+      },
+      "mensaje": "La atención no tiene ningún diagnóstico, procedimiento o actividad registrada.",
+      "recomendacion": "Agregue al menos una fila en los ítems 19 a 22.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 19 — Diagnóstico, motivo de consulta, procedimiento y actividades"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "totalDiagnosticos": "1"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "totalDiagnosticos": "0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-ATE-031",
+      "ambito": "atencion",
+      "campo": "atencion.diagnosticos",
+      "itemRef": "Ítem 21",
+      "descripcion": "En actividades en animales se registra en VALOR LAB la cantidad de animales.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "aaa"
+      },
+      "valida": {
+        "campo": "atencion.primerLab",
+        "enteroNoNegativo": true
+      },
+      "mensaje": "En una AAA falta registrar en VALOR LAB la cantidad de animales.",
+      "recomendacion": "Registre la cantidad de animales en el casillero VALOR LAB.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 21 — Valor LAB"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "atencion": {
+              "tipoActividad": "aaa",
+              "historiaClinica": "AAA101",
+              "sexo": "BLANCO",
+              "primerLab": "12"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "atencion": {
+              "tipoActividad": "aaa",
+              "historiaClinica": "AAA101",
+              "sexo": "BLANCO",
+              "primerLab": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-001",
+      "ambito": "diagnostico",
+      "campo": "dx.descripcion",
+      "itemRef": "Ítem 19",
+      "descripcion": "Se registra la denominación del diagnóstico, procedimiento o actividad de salud.",
+      "valida": {
+        "campo": "dx.descripcion",
+        "presente": true
+      },
+      "mensaje": "Falta la descripción del diagnóstico o actividad.",
+      "recomendacion": "Escriba la denominación del diagnóstico, motivo de consulta, procedimiento o actividad.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 19"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "dx": {
+              "descripcion": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-002",
+      "ambito": "diagnostico",
+      "campo": "dx.tipo",
+      "itemRef": "Ítem 20",
+      "descripcion": "Se marca el tipo de diagnóstico en los casilleros P, D o R.",
+      "aplicaSi": {
+        "campo": "dx.descripcion",
+        "presente": true
+      },
+      "valida": {
+        "campo": "dx.tipo",
+        "en": ["P", "D", "R"]
+      },
+      "mensaje": "Falta marcar el tipo de diagnóstico (P, D o R).",
+      "recomendacion": "Marque uno de los casilleros P, D o R para cada diagnóstico.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 20 — Tipo de diagnóstico"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "dx": {
+              "tipo": "D"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "dx": {
+              "tipo": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-003",
+      "ambito": "diagnostico",
+      "campo": "dx.codigo",
+      "itemRef": "Ítem 22",
+      "descripcion": "En una atención se registra el código CIE-10 del diagnóstico o el código CPMS del procedimiento.",
+      "aplicaSi": {
+        "campo": "atencion.tipoActividad",
+        "igual": "atencion"
+      },
+      "valida": {
+        "campo": "dx.codigo",
+        "presente": true
+      },
+      "mensaje": "Falta el código CIE-10 / CPMS.",
+      "recomendacion": "Codifique cada diagnóstico (CIE-10) o procedimiento (CPMS). Use la biblioteca de códigos para buscarlo.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 22 — Código CIE-10 / CPT (CPMS)"
+      },
+      "casos": {
+        "positivos": [{}],
+        "negativos": [
+          {
+            "dx": {
+              "codigo": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "critico",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-004",
+      "ambito": "diagnostico",
+      "campo": "dx.codigo",
+      "itemRef": "Ítem 22",
+      "descripcion": "El código tiene un formato reconocible de CIE-10 o de CPMS.",
+      "aplicaSi": {
+        "campo": "dx.codigo",
+        "presente": true
+      },
+      "valida": {
+        "predicado": "codigoFormatoValido"
+      },
+      "mensaje": "El código no tiene formato de CIE-10 (p. ej. Z35.9 o Z3591) ni de CPMS (p. ej. 59401 u 85018).",
+      "recomendacion": "No escriba siglas ni texto en el casillero de código; busque el código oficial.",
+      "fuente": {
+        "normaId": "material-estudio-his-fua-2025",
+        "seccion": "Ítem 22 — Código CIE-10 / CPT (CPMS)"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "dx": {
+              "codigo": "Z35.9"
+            }
+          },
+          {
+            "dx": {
+              "codigo": "85018"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "dx": {
+              "codigo": "HTA"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-005",
+      "ambito": "diagnostico",
+      "campo": "dx.codigo",
+      "itemRef": "Ítem 22",
+      "descripcion": "El código existe en los catálogos CIE-10 MINSA o CPMS cargados.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "dx.codigo",
+            "presente": true
+          },
+          {
+            "predicado": "codigoFormatoValido"
+          }
+        ]
+      },
+      "valida": {
+        "predicado": "codigoExisteEnCatalogo"
+      },
+      "mensaje": "El código no se encontró en los catálogos CIE-10 MINSA ni CPMS cargados.",
+      "recomendacion": "Verifique el código en la biblioteca de códigos.",
+      "fuente": {
+        "normaId": "rm-447-2024-minsa",
+        "seccion": "Catálogo CIE-10 MINSA / CPMS (R.M. N° 550-2023-MINSA)"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "dx": {
+              "codigo": "Z3591"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "dx": {
+              "codigo": "Z9999"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "modulo": "his",
+      "tipo": "validacion",
+      "severidad": "advertencia",
+      "vigenteDesde": null,
+      "estadoRevision": "referencial",
+      "id": "HIS-DX-006",
+      "ambito": "diagnostico",
+      "campo": "dx.codigo",
+      "itemRef": "Ítem 22",
+      "descripcion": "El código CIE-10 no figura en la relación de códigos con cese de uso.",
+      "aplicaSi": {
+        "todas": [
+          {
+            "campo": "dx.codigo",
+            "presente": true
+          },
+          {
+            "predicado": "codigoFormatoValido"
+          }
+        ]
+      },
+      "valida": {
+        "predicado": "codigoNoCesado"
+      },
+      "mensaje": "El código figura con cese de uso en la R.M. N° 447-2024-MINSA (Anexo 2).",
+      "recomendacion": "Use el código vigente que corresponda.",
+      "fuente": {
+        "normaId": "rm-447-2024-minsa",
+        "seccion": "Anexo 2 — cese de uso"
+      },
+      "casos": {
+        "positivos": [
+          {
+            "dx": {
+              "codigo": "Z3591"
+            }
+          }
+        ],
+        "negativos": [
+          {
+            "dx": {
+              "codigo": "A90X"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
