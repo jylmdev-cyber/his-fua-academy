@@ -12,3 +12,6 @@ coverage/
 Thumbs.db
 .claude/settings.local.json
 .lighthouseci/
+
+# Fuentes normativas descargadas (PDF oficiales; se citan por SHA-256, no se versionan)
+fuentes/
