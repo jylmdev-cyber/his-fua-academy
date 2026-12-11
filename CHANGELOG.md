@@ -1,0 +1,30 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+## [0.1.0] — 2026-12-11
+
+Primera versión de la reconstrucción a partir del sitio de referencia «ayuda-his-fuas».
+
+### Añadido
+
+- Auditoría inicial del sitio de referencia (12 inconsistencias INC-01..12) e inventario de contenido.
+- Proyecto Astro 7 estático con TypeScript estricto, Tailwind CSS 4, CSP por `<meta>` con hashes y fuentes locales.
+- Datos canónicos en JSON validados con Zod: 22 ítems HIS, 17 campos FUA, curso de vida, biblioteca normativa (11 documentos), tablas auxiliares, glosario (26 términos).
+- Catálogos CIE-10 MINSA (15 057) y CPMS (10 815) con búsqueda sin tildes, filtros, favoritos, exportación CSV segura y enlaces permanentes.
+- Motor de reglas declarativo (sin `eval`) y conjunto HIS v1.0.0 con 43 reglas, cada una con fuente, estado de revisión y casos de prueba.
+- Simulador HIS: varias atenciones y diagnósticos, modo guiado, validación en vivo accesible, vista previa, exportar/importar JSON y vista de impresión.
+- Asistente de curso de vida por edad que nunca sugiere el código 306 (pendiente).
+- Búsqueda global con Pagefind (Ctrl+K), glosario, novedades, privacidad con borrado de datos locales.
+- Redirecciones de las rutas antiguas `/simulador/` y `/asistente/`.
+- Pruebas: Vitest (145), Playwright E2E (8 flujos × 2 dispositivos) y axe-core (13 rutas × 2 temas × 2 dispositivos).
+- Docker (nginx sin privilegios, sistema de archivos de solo lectura), CI de GitHub Actions con acciones fijadas por SHA, despliegue manual a Pages, Dependabot, Lighthouse CI, SBOM CycloneDX.
+- Documentación de continuidad entre agentes y ADR.
+
+### Corregido respecto al sitio de referencia
+
+- Mojibake en capítulos CIE-10 («HEMATOPOYˆTICOS» → «HEMATOPOYÉTICOS»).
+- Identificadores reales del material sustituidos por datos ficticios.
+- Vigencia de la Directiva 002-2024-SIS/GREP actualizada a la V.02 (RJ 000178-2024-SIS/J).
