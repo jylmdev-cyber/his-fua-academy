@@ -32,11 +32,37 @@ describe('esquemas de datos', () => {
     for (const i of parsed) expect(fuentesValidas(i.fuentes), `ítem ${i.num}`).toBe(true);
   });
 
-  it('campos FUA: 17 campos según el material, slugs únicos', () => {
+  it('campos FUA: 17 campos, slugs únicos', () => {
     const parsed = campos.map((c) => FuaCampo.parse(c));
     expect(parsed).toHaveLength(17);
     expect(new Set(parsed.map((c) => c.slug)).size).toBe(17);
     for (const c of parsed) expect(fuentesValidas(c.fuentes)).toBe(true);
+  });
+
+  it('campos FUA: contrastados con los anexos 01 y 03 de la DA 002-2024 V.02, con página', () => {
+    const parsed = campos.map((c) => FuaCampo.parse(c));
+    for (const c of parsed) {
+      expect(c.estado, `campo ${c.num}`).toBe('verificado');
+      expect(
+        c.fuentes.every(
+          (f) => f.normaId === 'directiva-002-2024-sis-grep-v02' && /Anexo N° 0[13]/.test(f.seccion ?? ''),
+        ),
+        `campo ${c.num}`,
+      ).toBe(true);
+      for (const n of c.notas ?? []) {
+        expect(fuentesValidas([n.fuente]), `nota del campo ${c.num}`).toBe(true);
+        // Lo que solo procede del material nunca se atribuye a la directiva.
+        if (n.tipo === 'referencial') expect(n.fuente.normaId).not.toBe('directiva-002-2024-sis-grep-v02');
+      }
+    }
+    // Afirmaciones del material que la directiva no recoge quedan como notas, no en el detalle verificado.
+    const detalle = parsed.map((c) => c.detalle).join(' ');
+    expect(detalle).not.toMatch(/24 horas|RC 06|sin abreviaturas/);
+  });
+
+  it('campos FUA: un campo verificado sin página es rechazado', () => {
+    const c = FuaCampo.safeParse({ ...campos[0], fuentes: [{ normaId: 'directiva-002-2024-sis-grep-v02' }] });
+    expect(c.success).toBe(false);
   });
 
   it('curso de vida: 301-306, con 306 pendiente y SIN descripción inventada', () => {

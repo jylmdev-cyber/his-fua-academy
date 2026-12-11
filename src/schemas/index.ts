@@ -96,14 +96,28 @@ export type HisItem = z.infer<typeof HisItem>;
 /* FUA                                                                 */
 /* ------------------------------------------------------------------ */
 
-export const FuaCampo = z.object({
-  num: z.number().int().min(1),
-  slug: z.string().regex(/^\d{2}-[a-z0-9-]+$/),
-  nombre: z.string().min(2),
-  detalle: z.string().min(10),
-  estado: EstadoDato,
-  fuentes: z.array(FuenteRef).min(1),
+export const NotaCampo = z.object({
+  /** referencial: dato del material no presente en la norma; sin-criterio: la norma no lo desarrolla;
+   *  inconsistencia: contradicción dentro de la propia norma. */
+  tipo: z.enum(['referencial', 'sin-criterio', 'inconsistencia']),
+  texto: z.string().min(10),
+  fuente: FuenteRef,
 });
+export type NotaCampo = z.infer<typeof NotaCampo>;
+
+export const FuaCampo = z
+  .object({
+    num: z.number().int().min(1),
+    slug: z.string().regex(/^\d{2}-[a-z0-9-]+$/),
+    nombre: z.string().min(2),
+    detalle: z.string().min(10),
+    estado: EstadoDato,
+    fuentes: z.array(FuenteRef).min(1),
+    notas: z.array(NotaCampo).optional(),
+  })
+  .refine((c) => c.estado !== 'verificado' || c.fuentes.every((f) => f.seccion && f.pagina), {
+    message: 'Un campo verificado debe citar sección y página en cada fuente',
+  });
 export type FuaCampo = z.infer<typeof FuaCampo>;
 
 /* ------------------------------------------------------------------ */
