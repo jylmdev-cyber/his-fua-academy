@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { formatoFecha, novedades, normas } from '../lib/data';
+import { url } from '../lib/url';
+import pkg from '../../package.json';
+
+const AMBITOS: Record<string, string> = {
+  software: 'Software',
+  contenido: 'Contenido',
+  reglas: 'Reglas de validación',
+  catalogos: 'Catálogos',
+  normativa: 'Normativa',
+};
+const pendientes = normas.filter((n) => n.estado === 'pendiente');
+---
+
+<Base
+  title="Novedades"
+  description="Historial de versiones de HIS & FUA Academy: software, contenidos, reglas de validación, catálogos y normativa."
+  tipo="Novedades"
+>
+  <PageHeader
+    titulo="Novedades y control de versiones"
+    eyebrow="Proyecto"
+    subtitulo={`Versión del software: ${pkg.version}. Contenidos, reglas y catálogos se versionan por separado.`}
+    migas={[{ label: 'Novedades' }]}
+  />
+  <ol class="space-y-4">
+    {novedades.map((n) => (
+      <li class="card">
+        <p class="flex flex-wrap items-center gap-2 text-sm">
+          <span class="code-chip">{n.version}</span>
+          <span class="font-semibold text-teal-700 dark:text-cyan-500">{AMBITOS[n.ambito]}</span>
+          <time datetime={n.fecha} class="text-slate-600 dark:text-slate-400">
+            {formatoFecha(n.fecha)}
+          </time>
+        </p>
+        <h2 class="mt-2 text-lg font-bold">{n.titulo}</h2>
+        <ul class="prose-his text-sm">
+          {n.cambios.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  <h2 class="mt-10 text-2xl font-bold">Documentos pendientes de revisión</h2>
+  <ul class="prose-his">
+    {pendientes.map((n) => (
+      <li>
+        <a href={url(`normativa/#${n.id}`)}>{n.numero ?? n.titulo}</a>
+      </li>
+    ))}
+  </ul>
+</Base>

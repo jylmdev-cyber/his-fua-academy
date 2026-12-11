@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  tipo?: 'info' | 'aviso' | 'error' | 'ok';
+  titulo?: string;
+}
+const { tipo = 'info', titulo } = Astro.props;
+const estilos = {
+  info: {
+    icono: 'info',
+    clase:
+      'border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-200',
+  },
+  aviso: {
+    icono: 'triangle-alert',
+    clase:
+      'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200',
+  },
+  error: {
+    icono: 'circle-alert',
+    clase: 'border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200',
+  },
+  ok: {
+    icono: 'circle-check',
+    clase:
+      'border-green-200 bg-green-50 text-green-900 dark:border-green-900 dark:bg-green-950/60 dark:text-green-200',
+  },
+}[tipo];
+---
+
+<div class:list={['my-4 flex gap-3 rounded-xl border p-4 text-sm', estilos.clase]} role="note">
+  <Icon name={estilos.icono} class="mt-0.5 size-5 shrink-0" />
+  <div>
+    {titulo && <p class="font-semibold">{titulo}</p>}
+    <slot />
+  </div>
+</div>

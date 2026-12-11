@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
+import Alerta from '../../../components/ui/Alerta.astro';
+import { fuaCampos } from '../../../lib/data';
+import { url } from '../../../lib/url';
+---
+
+<Base
+  title="Campos del FUA"
+  description="Explorador de los campos del Formato Único de Atención (FUA) del SIS según el material de estudio, con página para cada campo."
+  tipo="FUA"
+>
+  <PageHeader
+    titulo="Explorador de campos del FUA"
+    eyebrow="Módulo FUA"
+    subtitulo="Cada campo tiene su propia página con el detalle de lo que se registra y su fuente."
+    migas={[{ label: 'FUA SIS', href: 'fua/' }, { label: 'Campos' }]}
+  />
+  <Alerta tipo="aviso" titulo="Estructura según el material de estudio">
+    Los {fuaCampos.length} campos y su numeración corresponden al material de estudio de referencia. Están
+    pendientes de contrastarse con el anexo oficial del formato FUA de la Directiva N° 002-2024-SIS/GREP-V.02.
+  </Alerta>
+  <ol class="mt-6 space-y-3">
+    {fuaCampos.map((c) => (
+      <li>
+        <a href={url(`fua/campos/${c.slug}/`)} class="card flex gap-4 hover:border-brand-500">
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-teal-700 font-mono font-bold text-white">
+            {c.num}
+          </span>
+          <span>
+            <span class="block font-bold text-ink dark:text-white">{c.nombre}</span>
+            <span class="mt-1 line-clamp-2 block text-sm text-slate-600 dark:text-slate-400">
+              {c.detalle}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>

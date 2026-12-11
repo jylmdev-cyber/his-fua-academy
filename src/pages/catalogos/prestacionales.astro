@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import EstadoBadge from '../../components/ui/EstadoBadge.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import { cursoVida } from '../../lib/data';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Códigos prestacionales"
+  description="Códigos prestacionales por curso de vida del SIS (301-306) para el campo COD. PRESTA. del FUA, con estado de verificación de cada código."
+  tipo="Catálogo"
+>
+  <PageHeader
+    titulo="Códigos prestacionales SIS"
+    eyebrow="Biblioteca de códigos"
+    subtitulo="Códigos por curso de vida que se registran en el campo COD. PRESTA. de la sección «De la atención» del FUA."
+    migas={[{ label: 'Catálogos', href: 'catalogos/' }, { label: 'Prestacionales' }]}
+  />
+  <Alerta tipo="aviso" titulo="Catálogo parcial">
+    Esta tabla contiene solo los códigos por curso de vida. El catálogo completo de códigos prestacionales del
+    SIS no está incorporado.
+    {cursoVida.rangeNote}
+  </Alerta>
+  <div
+    tabindex="0"
+    role="region"
+    aria-label="Tabla de códigos prestacionales por curso de vida"
+    class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"
+  >
+    <table class="table-his">
+      <caption class="sr-only">Códigos prestacionales por curso de vida</caption>
+      <thead>
+        <tr>
+          <th scope="col">Código</th>
+          <th scope="col">Denominación</th>
+          <th scope="col">Rango de edad</th>
+          <th scope="col">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {cursoVida.codes.map((c) => (
+          <tr>
+            <td>
+              <span class="code-chip">{c.codigo}</span>
+            </td>
+            <td>
+              {c.nombre ?? (
+                <em class="text-slate-500 dark:text-slate-400">Pendiente de verificación normativa</em>
+              )}
+            </td>
+            <td>{c.rango ?? '—'}</td>
+            <td>
+              <EstadoBadge estado={c.estado} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4">
+    <a class="link" href={url('curso-de-vida/')}>
+      Ver reglas de aplicación y asistente por edad
+    </a>
+  </p>
+  <Fuentes
+    fuentes={[
+      { normaId: 'dt-codigos-curso-de-vida' },
+      { normaId: 'nota-elperuano-2026-03-05-curso-de-vida' },
+    ]}
+  />
+</Base>

@@ -1,0 +1,75 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
+import Fuentes from '../../../components/ui/Fuentes.astro';
+import EstadoBadge from '../../../components/ui/EstadoBadge.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { fuaCampos } from '../../../lib/data';
+import { url } from '../../../lib/url';
+
+export const getStaticPaths = (() =>
+  fuaCampos.map((campo, i) => ({
+    params: { slug: campo.slug },
+    props: { campo, anterior: fuaCampos[i - 1], siguiente: fuaCampos[i + 1] },
+  }))) satisfies GetStaticPaths;
+
+const { campo, anterior, siguiente } = Astro.props;
+// Divide el detalle en elementos cuando el material los enumera separados por comas o punto y coma.
+const elementos = campo.detalle
+  .split(/;\s+/)
+  .map((s) => s.trim())
+  .filter(Boolean);
+---
+
+<Base
+  title={`Campo FUA ${campo.num}: ${campo.nombre}`}
+  description={`Campo ${campo.num} del FUA — ${campo.nombre}: ${campo.detalle.slice(0, 140)}`}
+  tipo="Campo FUA"
+>
+  <PageHeader
+    titulo={`Campo ${campo.num} — ${campo.nombre}`}
+    eyebrow="Formato Único de Atención"
+    migas={[
+      { label: 'FUA SIS', href: 'fua/' },
+      { label: 'Campos', href: 'fua/campos/' },
+      { label: `Campo ${campo.num}` },
+    ]}
+  >
+    <div class="mt-3">
+      <EstadoBadge estado={campo.estado} />
+    </div>
+  </PageHeader>
+
+  <section aria-labelledby="t-detalle">
+    <h2 id="t-detalle" class="text-2xl font-bold">
+      Qué se registra
+    </h2>
+    {elementos.length > 1 ? (
+      <ul class="prose-his">
+        {elementos.map((e) => (
+          <li>{e}</li>
+        ))}
+      </ul>
+    ) : (
+      <p class="prose-his">{campo.detalle}</p>
+    )}
+  </section>
+
+  <Fuentes fuentes={campo.fuentes} />
+
+  <nav aria-label="Navegación entre campos" class="no-print mt-10 flex justify-between gap-4">
+    {anterior ? (
+      <a class="btn-secondary" href={url(`fua/campos/${anterior.slug}/`)}>
+        <Icon name="chevron-left" class="size-4" /> Campo {anterior.num}
+      </a>
+    ) : (
+      <span />
+    )}
+    {siguiente && (
+      <a class="btn-secondary" href={url(`fua/campos/${siguiente.slug}/`)}>
+        Campo {siguiente.num} <Icon name="chevron-right" class="size-4" />
+      </a>
+    )}
+  </nav>
+</Base>

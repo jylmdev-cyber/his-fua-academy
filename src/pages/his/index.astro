@@ -1,0 +1,203 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { gruposItems, hisConocimiento, hisItems } from '../../lib/data';
+import { url } from '../../lib/url';
+
+const { his, patientFields, personalModule, dataFlow } = hisConocimiento;
+const fuentes = [
+  {
+    normaId: 'material-estudio-his-fua-2025',
+    seccion: 'Procedimiento para el registro de actividades de salud del HIS MINSA',
+  },
+];
+const toc = [
+  ['definicion', 'Definición y finalidad'],
+  ['ambito', 'Ámbito de aplicación'],
+  ['escenarios', 'Registro en línea y en físico'],
+  ['hoja', 'La Hoja HIS'],
+  ['uso', 'Reglas de uso de la hoja'],
+  ['flujo', 'Flujo del dato'],
+  ['responsabilidades', 'Responsabilidades y control de calidad'],
+  ['items', 'Ítems de la hoja'],
+] as const;
+---
+
+<Base
+  title="HIS MINSA"
+  description="Qué es el HIS MINSA, su finalidad, ámbito, escenarios de registro, organización en lotes, flujo del dato y control de calidad de la Hoja HIS."
+  tipo="HIS"
+>
+  <PageHeader
+    titulo="Centro de conocimiento HIS MINSA"
+    eyebrow="Módulo HIS"
+    subtitulo="Sistema de información para el registro de diagnósticos, procedimientos y actividades de consulta externa y extramurales."
+    migas={[{ label: 'HIS MINSA' }]}
+  />
+
+  <nav
+    aria-label="En esta página"
+    class="no-print mb-8 rounded-xl border border-slate-200 p-4 text-sm dark:border-slate-800"
+  >
+    <p class="mb-2 font-semibold">En esta página</p>
+    <ul class="grid gap-1 sm:grid-cols-2">
+      {toc.map(([id, t]) => (
+        <li>
+          <a class="link" href={`#${id}`}>
+            {t}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="prose-his">
+    <h2 id="definicion" class="mt-8 text-2xl font-bold">
+      Definición y finalidad
+    </h2>
+    <p>{his.definition}</p>
+    <ul class="!list-none !pl-0 grid gap-3 sm:grid-cols-2">
+      {his.purposes.map((p) => (
+        <li class="card !my-0">
+          <strong class="text-ink dark:text-white">{p.title}.</strong> {p.detail}
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="ambito" class="mt-10 text-2xl font-bold">
+      Ámbito de aplicación
+    </h2>
+    <ul>
+      {his.scope.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ul>
+
+    <h2 id="escenarios" class="mt-10 text-2xl font-bold">
+      Registro en línea y en físico
+    </h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {his.scenarios.map((s) => (
+        <section class="card">
+          <h3 class="text-lg font-bold">{s.title}</h3>
+          <p class="!mb-0 text-sm">{s.detail}</p>
+        </section>
+      ))}
+    </div>
+
+    <h2 id="hoja" class="mt-10 text-2xl font-bold">
+      La Hoja HIS
+    </h2>
+    <p>
+      <strong>{his.instrument.name}.</strong> {his.instrument.detail}
+    </p>
+    <h3 class="mt-6 text-lg font-bold">Organización en lotes</h3>
+    <dl class="grid gap-3 sm:grid-cols-2">
+      {his.structure.map((s) => (
+        <div class="card">
+          <dt class="font-semibold text-ink dark:text-white">{s.term}</dt>
+          <dd class="text-sm">{s.def}</dd>
+        </div>
+      ))}
+    </dl>
+    <h3 class="mt-6 text-lg font-bold">Datos específicos del paciente</h3>
+    <ul>
+      {patientFields.map((f) => (
+        <li>
+          <strong>{f.nombre}:</strong> {f.regla}
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="uso" class="mt-10 text-2xl font-bold">
+      Reglas de uso de la hoja
+    </h2>
+    <ul>
+      {his.usageRules.map((u) => (
+        <li>
+          <strong>{u.title}:</strong> {u.detail}
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="flujo" class="mt-10 text-2xl font-bold">
+      Flujo del dato: registro, digitación y archivo
+    </h2>
+    <ol class="!list-none !pl-0 relative space-y-4 border-l-2 border-teal-600/40 pl-6">
+      {dataFlow.map((f) => (
+        <li class="ml-4">
+          <span class="code-chip">{f.when}</span>
+          <strong class="ml-2 text-ink dark:text-white">{f.title}</strong>
+          <p class="!mt-1 text-sm">{f.detail}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="responsabilidades" class="mt-10 text-2xl font-bold">
+      Responsabilidades y control de calidad
+    </h2>
+    <p>{his.responsibility}</p>
+    <ul>
+      {his.acopio.map((a) => (
+        <li>{a}</li>
+      ))}
+    </ul>
+    <p>
+      <strong>Fecha de envío:</strong> {his.sendDate}
+    </p>
+    <p>
+      <strong>Control de calidad:</strong> {his.quality}
+    </p>
+    <p>
+      <strong>Monitoreo:</strong> {his.monitoring}
+    </p>
+    <h3 class="mt-6 text-lg font-bold">Módulo «Personal de Salud»</h3>
+    <p>{personalModule.note}</p>
+    <div class="grid gap-3 sm:grid-cols-3">
+      {personalModule.groups.map((g) => (
+        <div class="card">
+          <p class="font-semibold text-ink dark:text-white">{g.title}</p>
+          <ul class="!my-1 text-sm">
+            {g.fields.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <h2 id="items" class="mt-10 text-2xl font-bold">
+    Ítems de la Hoja HIS
+  </h2>
+  {(Object.keys(gruposItems) as (keyof typeof gruposItems)[]).map((g) => {
+    const lista = hisItems.filter((i) => i.grupo === g);
+    return (
+      lista.length > 0 && (
+        <section class="mt-4">
+          <h3 class="text-lg font-bold">{gruposItems[g]}</h3>
+          <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+            {lista.map((i) => (
+              <li>
+                <a
+                  href={url(`his/items/${i.slug}/`)}
+                  class="card flex items-center gap-3 !p-3 hover:border-brand-500"
+                >
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-sm font-bold text-white dark:bg-slate-700">
+                    {i.num}
+                  </span>
+                  <span class="text-sm font-medium">{i.nombre}</span>
+                  <Icon name="chevron-right" class="ml-auto size-4 text-slate-400" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    );
+  })}
+
+  <Fuentes fuentes={fuentes} />
+</Base>

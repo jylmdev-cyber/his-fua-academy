@@ -1,0 +1,35 @@
+---
+/** Lista de fuentes normativas de un contenido, con enlace a la ficha de la biblioteca normativa. */
+import type { FuenteRef } from '../../schemas';
+import { norma } from '../../lib/data';
+import { url } from '../../lib/url';
+import EstadoBadge from './EstadoBadge.astro';
+
+interface Props {
+  fuentes: FuenteRef[];
+  titulo?: string;
+}
+const { fuentes, titulo = 'Fuentes' } = Astro.props;
+---
+
+<aside
+  class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-800 dark:bg-slate-900/60"
+  aria-label={titulo}
+>
+  <h2 class="mb-2 text-sm font-bold tracking-wide text-slate-600 uppercase dark:text-slate-400">{titulo}</h2>
+  <ul class="space-y-2">
+    {fuentes.map((f) => {
+      const n = norma(f.normaId);
+      return (
+        <li class="flex flex-wrap items-center gap-2">
+          <a class="link" href={url(`normativa/#${f.normaId}`)}>
+            {n?.numero ?? n?.titulo ?? f.normaId}
+          </a>
+          {f.seccion && <span class="text-slate-600 dark:text-slate-400">— {f.seccion}</span>}
+          {f.pagina && <span class="text-slate-600 dark:text-slate-400">(p. {f.pagina})</span>}
+          {n && <EstadoBadge estado={n.estado} />}
+        </li>
+      );
+    })}
+  </ul>
+</aside>

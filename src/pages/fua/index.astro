@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { fuaCampos, fuaConocimiento } from '../../lib/data';
+import { url } from '../../lib/url';
+
+const { fua, comparativa, puntosContacto } = fuaConocimiento;
+const fuentes = [
+  {
+    normaId: 'directiva-002-2024-sis-grep-v02',
+    seccion: 'Finalidad, objetivo, definiciones y reglas generales',
+  },
+  { normaId: 'material-estudio-his-fua-2025', seccion: 'Bloque FUA SIS' },
+];
+---
+
+<Base
+  title="FUA SIS"
+  description="Formato Único de Atención del SIS: finalidad, marco normativo, definiciones, reglas generales de registro, campos y comparación con la Hoja HIS."
+  tipo="FUA"
+>
+  <PageHeader
+    titulo="Centro de conocimiento FUA SIS"
+    eyebrow="Módulo FUA"
+    subtitulo={fua.finalidad}
+    migas={[{ label: 'FUA SIS' }]}
+  />
+
+  <Alerta tipo="info" titulo="Marco normativo">
+    {fua.norma}: «{fua.titulo}». {fua.vigencia}
+  </Alerta>
+
+  <div class="prose-his">
+    <h2 class="mt-8 text-2xl font-bold">Objetivo</h2>
+    <p>{fua.objetivo}</p>
+
+    <h2 class="mt-8 text-2xl font-bold">Definiciones</h2>
+    <dl class="space-y-3">
+      {fua.definitions.map((d) => (
+        <div class="card">
+          <dt class="font-semibold text-ink dark:text-white">{d.term}</dt>
+          <dd class="text-sm">{d.def}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-8 text-2xl font-bold">Reglas generales y responsabilidades</h2>
+    <ul>
+      {fua.rules.map((r) => (
+        <li>{r}</li>
+      ))}
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-bold">Indicaciones de llenado destacadas en el material</h2>
+    <ul>
+      {fua.callouts.map((c) => (
+        <li>{c}</li>
+      ))}
+    </ul>
+  </div>
+
+  <h2 class="mt-10 text-2xl font-bold">Campos del FUA</h2>
+  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+    Estructura de {fuaCampos.length} campos tal como la presenta el material de estudio. La numeración aún no
+    se ha contrastado con el anexo oficial del formato.
+  </p>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+    {fuaCampos.map((c) => (
+      <li>
+        <a
+          href={url(`fua/campos/${c.slug}/`)}
+          class="card flex items-center gap-3 !p-3 hover:border-brand-500"
+        >
+          <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 font-mono text-sm font-bold text-white">
+            {c.num}
+          </span>
+          <span class="text-sm font-medium">{c.nombre}</span>
+          <Icon name="chevron-right" class="ml-auto size-4 text-slate-400" />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="mt-10 text-2xl font-bold">Comparación Hoja HIS y FUA</h2>
+  <div
+    tabindex="0"
+    role="region"
+    aria-label="Tabla comparativa Hoja HIS y FUA"
+    class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"
+  >
+    <table class="table-his min-w-[40rem]">
+      <caption class="sr-only">Comparación entre la Hoja HIS y el FUA</caption>
+      <thead>
+        <tr>
+          <th scope="col">Aspecto</th>
+          <th scope="col">Hoja HIS</th>
+          <th scope="col">FUA SIS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {comparativa.map((c) => (
+          <tr>
+            <th scope="row" class="!bg-transparent">
+              {c.aspecto}
+            </th>
+            <td>{c.his}</td>
+            <td>{c.fua}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt-6 text-lg font-bold">Puntos de contacto</h3>
+  <ul class="prose-his">
+    {puntosContacto.map((p) => (
+      <li>{p}</li>
+    ))}
+  </ul>
+
+  <Fuentes fuentes={fuentes} />
+</Base>

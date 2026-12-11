@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import EstadoBadge from '../../components/ui/EstadoBadge.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { cursoVida } from '../../lib/data';
+import { url } from '../../lib/url';
+import { jsonSeguro } from '../../lib/json';
+---
+
+<Base
+  title="Curso de vida y códigos prestacionales"
+  description="Modelo de cuidado integral por curso de vida y códigos prestacionales 301-306 del SIS: etapas, rangos de edad, reglas de aplicación y asistente educativo por edad."
+  tipo="Curso de vida"
+>
+  <PageHeader
+    titulo="Curso de vida y códigos prestacionales"
+    eyebrow="Módulo curso de vida"
+    subtitulo={cursoVida.finalidad}
+    migas={[{ label: 'Curso de vida' }]}
+  />
+
+  <h2 class="text-2xl font-bold">Etapas de vida y códigos</h2>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {cursoVida.codes.map((c) => (
+      <li class:list={['card', c.estado === 'pendiente' && 'border-dashed']}>
+        <div class="flex items-center justify-between gap-2">
+          <span class="code-chip text-lg">{c.codigo}</span>
+          <EstadoBadge estado={c.estado} />
+        </div>
+        <h3 class="mt-3 text-base font-bold">{c.nombre ?? 'Descripción pendiente de verificación'}</h3>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          {c.rango ?? 'Sin rango de edad verificado. No se usa en el asistente ni en los simuladores.'}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <Alerta tipo="aviso" titulo="Sobre el código 306">
+    {cursoVida.rangeNote}
+  </Alerta>
+
+  <h2 class="mt-10 text-2xl font-bold">Reglas de aplicación</h2>
+  <div class="mt-4 space-y-3">
+    {cursoVida.rules.map((r) => (
+      <section class="card">
+        <h3 class="font-bold">{r.title}</h3>
+        <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{r.detail}</p>
+      </section>
+    ))}
+  </div>
+  <p class="mt-4 text-sm">
+    <strong>Ámbito:</strong> {cursoVida.ambito}
+  </p>
+
+  <section aria-labelledby="t-asistente" class="mt-10">
+    <h2 id="t-asistente" class="text-2xl font-bold">
+      Asistente educativo por edad
+    </h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      Calcula la edad cumplida a la fecha de atención y muestra el código cuyo rango de edad la contiene. Es
+      orientativo: la elección del código depende de la prestación realizada y de la normativa vigente.
+    </p>
+    <form id="asistente" class="card mt-4 grid gap-4 sm:grid-cols-2" novalidate>
+      <div>
+        <label class="label" for="a-nac">
+          Fecha de nacimiento (ficticia)
+        </label>
+        <input class="input" type="date" id="a-nac" required aria-describedby="a-error" />
+      </div>
+      <div>
+        <label class="label" for="a-at">
+          Fecha de atención
+        </label>
+        <input class="input" type="date" id="a-at" required aria-describedby="a-error" />
+      </div>
+      <div class="sm:col-span-2">
+        <button class="btn-primary" type="submit">
+          <Icon name="calculator" class="size-4" /> Calcular
+        </button>
+      </div>
+      <p id="a-error" class="text-sm text-red-700 sm:col-span-2 dark:text-red-400" role="alert"></p>
+      <output id="a-resultado" class="sm:col-span-2" aria-live="polite"></output>
+    </form>
+    <script type="application/json" id="datos-curso-vida" set:html={jsonSeguro(cursoVida.codes)} />
+  </section>
+
+  <p class="mt-6">
+    <a class="link" href={url('catalogos/prestacionales/')}>
+      Tabla de códigos prestacionales
+    </a>
+  </p>
+  <Fuentes
+    fuentes={[
+      { normaId: 'dt-codigos-curso-de-vida' },
+      { normaId: 'material-estudio-his-fua-2025', seccion: 'Códigos por curso de vida' },
+      { normaId: 'nota-elperuano-2026-03-05-curso-de-vida' },
+    ]}
+  />
+
+  <script>
+    import { edadExacta, sugerirCodigo } from '../../modules/curso-vida/asistente';
+    import type { CodigoCursoVida } from '../../schemas';
+
+    const codigos = JSON.parse(
+      document.getElementById('datos-curso-vida')!.textContent!,
+    ) as CodigoCursoVida[];
+    const form = document.getElementById('asistente') as HTMLFormElement;
+    const nac = document.getElementById('a-nac') as HTMLInputElement;
+    const at = document.getElementById('a-at') as HTMLInputElement;
+    const err = document.getElementById('a-error')!;
+    const out = document.getElementById('a-resultado')!;
+    at.value = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      out.replaceChildren();
+      err.textContent = '';
+      const edad = edadExacta(nac.value, at.value);
+      if (!edad) {
+        err.textContent = 'Ingrese fechas válidas; la fecha de atención no puede ser anterior al nacimiento.';
+        nac.setAttribute('aria-invalid', 'true');
+        nac.focus();
+        return;
+      }
+      nac.removeAttribute('aria-invalid');
+      const s = sugerirCodigo(edad.anios, codigos);
+      const p1 = document.createElement('p');
+      p1.className = 'text-lg font-semibold text-ink dark:text-white';
+      p1.textContent = `Edad cumplida: ${edad.anios} años, ${edad.meses} meses y ${edad.dias} días.`;
+      const p2 = document.createElement('p');
+      p2.className = 'mt-2';
+      p2.textContent = s.codigo
+        ? `Código por curso de vida: ${s.codigo.codigo} — ${s.codigo.nombre}. ${s.motivo}`
+        : s.motivo;
+      const p3 = document.createElement('p');
+      p3.className = 'mt-2 text-sm text-slate-600 dark:text-slate-400';
+      p3.textContent = 'Resultado educativo. No garantiza la aceptación de la prestación por el SIS.';
+      out.append(p1, p2, p3);
+    });
+  </script>
+</Base>

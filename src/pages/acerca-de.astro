@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Alerta from '../components/ui/Alerta.astro';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Acerca de"
+  description="Qué es HIS & FUA Academy, a quién está dirigida, cómo se verifican sus contenidos y sus limitaciones."
+  tipo="Proyecto"
+>
+  <PageHeader titulo="Acerca de HIS & FUA Academy" eyebrow="Proyecto" migas={[{ label: 'Acerca de' }]} />
+  <div class="prose-his">
+    <p>
+      HIS &amp; FUA Academy es una plataforma educativa independiente para profesionales de salud, personal de
+      estadística, digitadores, auditores y estudiantes del Perú. Ayuda a comprender las normas, aprender el
+      llenado de la Hoja HIS y del FUA, consultar códigos y practicar con simulaciones.
+    </p>
+    <Alerta tipo="aviso" titulo="No es una herramienta oficial">
+      No pertenece al MINSA, al SIS ni a ninguna entidad pública. No reemplaza a los aplicativos oficiales ni
+      a la normativa vigente. Los simuladores son orientativos y no garantizan la aceptación ni el
+      financiamiento de una prestación. La plataforma no emite certificados.
+    </Alerta>
+    <h2 class="mt-8 text-2xl font-bold">Cómo se verifican los contenidos</h2>
+    <ul>
+      <li>
+        Cada contenido sensible indica su fuente y su estado: verificado, según material de estudio o
+        pendiente de verificación.
+      </li>
+      <li>
+        Ningún código, regla ni requisito se inventa. Si falta información, el dato queda marcado como
+        pendiente y no se usa para validar.
+      </li>
+      <li>Todos los ejemplos usan datos ficticios.</li>
+      <li>
+        El estado de cada documento se mantiene en la <a href={url('normativa/')}>biblioteca normativa</a>.
+      </li>
+    </ul>
+    <h2 class="mt-8 text-2xl font-bold">Antecedente</h2>
+    <p>
+      Esta plataforma es la evolución del sitio «Guía HIS MINSA &amp; FUA SIS» (ayuda-his-fuas). Se
+      conservaron sus catálogos y contenidos útiles, se corrigieron inconsistencias y se reorganizó en
+      módulos.
+    </p>
+    <h2 class="mt-8 text-2xl font-bold">Créditos</h2>
+    <p>
+      Desarrollado por <strong>JIMDEV</strong>. Iconos: Lucide (licencia ISC). Tipografías: Inter, Manrope y
+      JetBrains Mono (SIL Open Font License).
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Explorador from '../../components/catalogos/Explorador.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import { catalogosMeta, formatoFecha } from '../../lib/data';
+import { formatoNumero } from '../../lib/stats';
+const c = catalogosMeta.conteos;
+---
+
+<Base
+  title="CIE-10 MINSA"
+  description="Buscador del catálogo CIE-10 MINSA: búsqueda por código o descripción sin tildes, filtros por capítulo, estado de uso según la R.M. 447-2024-MINSA, favoritos y exportación CSV."
+  tipo="Catálogo"
+  wide
+>
+  <PageHeader
+    titulo="CIE-10 MINSA"
+    eyebrow="Biblioteca de códigos"
+    subtitulo={`${formatoNumero(c.cie10)} códigos (${formatoNumero(c.cie10Vigentes)} vigentes y ${formatoNumero(c.cie10Cesados)} con cese de uso). Datos generados el ${formatoFecha(catalogosMeta.generado)}.`}
+    migas={[{ label: 'Catálogos', href: 'catalogos/' }, { label: 'CIE-10' }]}
+  />
+  <Explorador tipo="cie10" />
+  <Fuentes fuentes={[{ normaId: 'rm-447-2024-minsa', seccion: 'Anexo 1 (uso) y Anexo 2 (cese de uso)' }]} />
+</Base>

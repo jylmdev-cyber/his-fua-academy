@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { glosario } from '../lib/data';
+import { url } from '../lib/url';
+
+const letra = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0).toUpperCase();
+const letras = [...new Set(glosario.map((g) => letra(g.termino)))];
+const anclaDe = (t: string) =>
+  `t-${t
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<Base
+  title="Glosario"
+  description="Glosario especializado de términos y siglas del registro HIS MINSA y FUA SIS."
+  tipo="Glosario"
+>
+  <PageHeader
+    titulo="Glosario especializado"
+    eyebrow="Consultar"
+    subtitulo={`${glosario.length} términos y siglas del registro en salud.`}
+    migas={[{ label: 'Glosario' }]}
+  />
+  <div class="no-print mb-4">
+    <label class="label" for="q-glosario">
+      Buscar término
+    </label>
+    <input
+      id="q-glosario"
+      type="search"
+      class="input"
+      placeholder="Ej.: RENIPRESS, lote, FUA"
+      autocomplete="off"
+    />
+  </div>
+  <nav aria-label="Índice alfabético" class="no-print mb-6 flex flex-wrap gap-1">
+    {letras.map((l) => (
+      <a href={`#letra-${l}`} class="btn-secondary !px-3 !py-1 font-mono">
+        {l}
+      </a>
+    ))}
+  </nav>
+  <p id="glosario-estado" class="sr-only" aria-live="polite"></p>
+  {letras.map((l) => (
+    <section id={`letra-${l}`} aria-labelledby={`h-${l}`} class="mb-8 scroll-mt-20" data-letra>
+      <h2 id={`h-${l}`} class="mb-3 font-mono text-2xl font-bold">
+        {l}
+      </h2>
+      <dl class="space-y-3">
+        {glosario
+          .filter((g) => letra(g.termino) === l)
+          .map((g) => (
+            <div
+              id={anclaDe(g.termino)}
+              class="card scroll-mt-20"
+              data-termino={`${g.termino} ${g.definicion}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}
+            >
+              <dt class="text-lg font-bold text-ink dark:text-white">{g.termino}</dt>
+              <dd class="mt-1 text-slate-700 dark:text-slate-300">
+                {g.definicion}
+                {g.ver && (
+                  <>
+                    {' '}
+                    <a class="link whitespace-nowrap" href={url(g.ver)}>
+                      Ver en contexto
+                    </a>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+      </dl>
+    </section>
+  ))}
+  <script>
+    const q = document.getElementById('q-glosario') as HTMLInputElement;
+    const estado = document.getElementById('glosario-estado')!;
+    q.addEventListener('input', () => {
+      const t = q.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('[data-termino]').forEach((el) => {
+        const ok = !t || (el.dataset['termino'] ?? '').includes(t);
+        el.hidden = !ok;
+        if (ok) n++;
+      });
+      document
+        .querySelectorAll<HTMLElement>('[data-letra]')
+        .forEach((s) => (s.hidden = !s.querySelector('[data-termino]:not([hidden])')));
+      estado.textContent = `${n} término(s)`;
+    });
+  </script>
+</Base>

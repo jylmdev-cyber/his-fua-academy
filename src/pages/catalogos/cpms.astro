@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Explorador from '../../components/catalogos/Explorador.astro';
+import Fuentes from '../../components/ui/Fuentes.astro';
+import { catalogosMeta, formatoFecha } from '../../lib/data';
+import { formatoNumero } from '../../lib/stats';
+---
+
+<Base
+  title="CPMS"
+  description="Buscador del Catálogo de Procedimientos Médicos y Sanitarios (CPMS): búsqueda por código o denominación, filtros por sección, favoritos y exportación CSV."
+  tipo="Catálogo"
+  wide
+>
+  <PageHeader
+    titulo="Catálogo de Procedimientos Médicos y Sanitarios (CPMS)"
+    eyebrow="Biblioteca de códigos"
+    subtitulo={`${formatoNumero(catalogosMeta.conteos.cpms)} procedimientos. Datos generados el ${formatoFecha(catalogosMeta.generado)}.`}
+    migas={[{ label: 'Catálogos', href: 'catalogos/' }, { label: 'CPMS' }]}
+  />
+  <Explorador tipo="cpms" />
+  <Fuentes fuentes={[{ normaId: 'rm-550-2023-minsa', seccion: 'Anexo 1' }]} />
+</Base>

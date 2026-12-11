@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { reglasHis } from '../../lib/data';
+import { url } from '../../lib/url';
+const activas = reglasHis.reglas.filter(
+  (r) => r.estadoRevision !== 'pendiente' && r.estadoRevision !== 'suspendida',
+).length;
+---
+
+<Base
+  title="Simuladores"
+  description="Simuladores educativos para practicar el llenado de la Hoja HIS con atenciones ficticias y validación en tiempo real."
+  tipo="Simulador"
+>
+  <PageHeader
+    titulo="Simuladores"
+    eyebrow="Practicar"
+    subtitulo="Practique con casos ficticios. Los resultados son educativos y no predicen la aceptación oficial."
+    migas={[{ label: 'Simuladores' }]}
+  />
+  <ul class="grid gap-4 sm:grid-cols-2">
+    <li>
+      <a href={url('simuladores/his/')} class="card block h-full hover:border-brand-500">
+        <Icon name="square-pen" class="size-6 text-teal-600 dark:text-cyan-500" />
+        <h2 class="mt-2 text-lg font-bold">Simulador HIS</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Varias atenciones y diagnósticos, modo guiado, vista previa, exportación e importación del
+          ejercicio. {activas} reglas activas.
+        </p>
+      </a>
+    </li>
+  </ul>
+  <p class="mt-6 text-sm text-slate-600 dark:text-slate-400">
+    En preparación según el{' '}
+    <a class="link" href={url('novedades/')}>
+      plan de versiones
+    </a>
+    : simulador FUA, simulador integrado HIS + FUA y laboratorio de auditoría.
+  </p>
+</Base>

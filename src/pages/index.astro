@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/ui/Icon.astro';
+import EstadoBadge from '../components/ui/EstadoBadge.astro';
+import { url } from '../lib/url';
+import { stats, formatoNumero } from '../lib/stats';
+import { formatoFecha, normas, novedades, ultimaActualizacion } from '../lib/data';
+
+const indicadores = [
+  { valor: stats.itemsHis, etiqueta: 'Ítems de la Hoja HIS', href: 'his/items/', icono: 'list-ordered' },
+  {
+    valor: stats.camposFua,
+    etiqueta: 'Campos del FUA (material de estudio)',
+    href: 'fua/campos/',
+    icono: 'file-text',
+  },
+  { valor: stats.codigosCie10, etiqueta: 'Códigos CIE-10 MINSA', href: 'catalogos/cie10/', icono: 'library' },
+  {
+    valor: stats.codigosCpms,
+    etiqueta: 'Procedimientos CPMS',
+    href: 'catalogos/cpms/',
+    icono: 'stethoscope',
+  },
+  {
+    valor: stats.reglasActivas,
+    etiqueta: 'Reglas de validación activas',
+    href: 'simuladores/his/',
+    icono: 'shield-check',
+  },
+  {
+    valor: stats.normasRegistradas,
+    etiqueta: 'Documentos normativos registrados',
+    href: 'normativa/',
+    icono: 'scale',
+  },
+];
+
+const accesos = [
+  {
+    titulo: 'Hoja HIS',
+    texto: 'Los 22 ítems explicados con reglas de llenado, ejemplos y fuente.',
+    href: 'his/items/',
+    icono: 'clipboard-list',
+  },
+  {
+    titulo: 'FUA SIS',
+    texto: 'Campos del Formato Único de Atención y reglas generales de la directiva.',
+    href: 'fua/',
+    icono: 'file-text',
+  },
+  {
+    titulo: 'Biblioteca de códigos',
+    texto: 'CIE-10 MINSA y CPMS con búsqueda sin tildes, filtros y exportación.',
+    href: 'catalogos/',
+    icono: 'library',
+  },
+  {
+    titulo: 'Simulador HIS',
+    texto: 'Practique con atenciones ficticias y reciba validación en tiempo real.',
+    href: 'simuladores/his/',
+    icono: 'square-pen',
+  },
+];
+
+const ruta = [
+  { paso: 'Comprender el HIS', detalle: 'Finalidad, escenarios de registro y flujo del dato.', href: 'his/' },
+  { paso: 'Dominar los 22 ítems', detalle: 'Revise cada ítem y sus reglas de llenado.', href: 'his/items/' },
+  { paso: 'Codificar', detalle: 'Practique la búsqueda de códigos CIE-10 y CPMS.', href: 'catalogos/' },
+  { paso: 'Conocer el FUA', detalle: 'Campos, responsabilidades y relación con la Hoja HIS.', href: 'fua/' },
+  {
+    paso: 'Practicar',
+    detalle: 'Complete hojas ficticias en el simulador y corrija errores.',
+    href: 'simuladores/his/',
+  },
+];
+
+const faq = [
+  {
+    p: '¿Es un aplicativo oficial del MINSA o del SIS?',
+    r: 'No. Es una herramienta educativa independiente. Para registrar atenciones reales use los aplicativos oficiales.',
+  },
+  {
+    p: '¿De dónde provienen los contenidos?',
+    r: 'Del material de estudio de llenado de HIS y FUA (OGTI-MINSA, 2025) y de normas publicadas. Cada contenido muestra su fuente y su estado de verificación.',
+  },
+  {
+    p: '¿Qué significa «pendiente de verificación»?',
+    r: 'Que el dato no se pudo contrastar con el texto oficial o que la fuente es inconsistente. Mientras tanto no se usa para validar ejercicios.',
+  },
+  {
+    p: '¿Se guardan mis datos?',
+    r: 'Solo en su navegador (por ejemplo, el tema elegido). No se envían ejercicios a ningún servidor. No ingrese datos de pacientes reales.',
+  },
+];
+const recientes = [...normas]
+  .filter((n) => n.fechaPublicacion && n.fechaPublicacion.length === 10)
+  .sort((a, b) => b.fechaPublicacion!.localeCompare(a.fechaPublicacion!))
+  .slice(0, 3);
+---
+
+<Base
+  title="HIS & FUA Academy"
+  description="Plataforma educativa interactiva para aprender el llenado de la Hoja HIS MINSA y del FUA SIS, consultar códigos CIE-10 y CPMS y practicar con simuladores."
+  tipo="Inicio"
+  wide
+>
+  <section class="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
+    <div
+      class="absolute -top-24 -right-24 size-96 rounded-full bg-teal-700/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-3xl">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-cyan-200">
+        <Icon name="graduation-cap" class="size-4" /> Plataforma educativa · no oficial
+      </p>
+      <h1 class="text-4xl font-extrabold text-white sm:text-5xl">HIS &amp; FUA Academy</h1>
+      <p class="mt-4 text-lg text-slate-300 sm:text-xl">
+        Plataforma interactiva de aprendizaje, codificación y calidad del registro en salud.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={url('his/items/')} class="btn-primary px-5 py-2.5">
+          Empezar por la Hoja HIS <Icon name="arrow-right" class="size-4" />
+        </a>
+        <button
+          type="button"
+          data-abrir-busqueda
+          class="btn border border-white/30 px-5 py-2.5 text-white hover:bg-white/10"
+        >
+          <Icon name="search" class="size-4" /> Buscar (Ctrl K)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-indicadores" class="mt-10">
+    <h2 id="t-indicadores" class="sr-only">
+      Indicadores del contenido
+    </h2>
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      {indicadores.map((i) => (
+        <li>
+          <a href={url(i.href)} class="card block h-full transition-shadow hover:shadow-md">
+            <Icon name={i.icono} class="size-5 text-teal-600 dark:text-cyan-500" />
+            <p class="mt-2 font-display text-2xl font-extrabold text-ink dark:text-white">
+              {formatoNumero(i.valor)}
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">{i.etiqueta}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      Cifras calculadas a partir de los datos del proyecto. {stats.reglasPendientes} regla(s) y{' '}
+      {stats.normasPendientes} documento(s) están pendientes de verificación normativa.
+    </p>
+  </section>
+
+  <section aria-labelledby="t-accesos" class="mt-12">
+    <h2 id="t-accesos" class="text-2xl font-bold">
+      Accesos rápidos
+    </h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {accesos.map((a) => (
+        <li>
+          <a href={url(a.href)} class="card group block h-full hover:border-brand-500">
+            <span class="inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-cyan-500">
+              <Icon name={a.icono} />
+            </span>
+            <h3 class="mt-3 text-lg font-bold group-hover:text-brand-700 dark:group-hover:text-cyan-500">
+              {a.titulo}
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{a.texto}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="mt-12 grid gap-8 lg:grid-cols-5">
+    <section aria-labelledby="t-ruta" class="lg:col-span-3">
+      <h2 id="t-ruta" class="text-2xl font-bold">
+        Ruta recomendada de aprendizaje
+      </h2>
+      <ol class="mt-4 space-y-3">
+        {ruta.map((r, i) => (
+          <li>
+            <a href={url(r.href)} class="card flex items-start gap-4 hover:border-brand-500">
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-700 font-bold text-white">
+                {i + 1}
+              </span>
+              <span>
+                <span class="block font-semibold text-ink dark:text-white">{r.paso}</span>
+                <span class="block text-sm text-slate-600 dark:text-slate-400">{r.detalle}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="t-normas" class="lg:col-span-2">
+      <h2 id="t-normas" class="text-2xl font-bold">
+        Normativa reciente
+      </h2>
+      <ul class="mt-4 space-y-3">
+        {recientes.map((n) => (
+          <li class="card">
+            <p class="text-xs text-slate-500 dark:text-slate-400">{formatoFecha(n.fechaPublicacion!)}</p>
+            <a class="link mt-1 block" href={url(`normativa/#${n.id}`)}>
+              {n.numero ?? n.titulo}
+            </a>
+            <div class="mt-2">
+              <EstadoBadge estado={n.estado} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <h2 class="mt-8 text-2xl font-bold">Novedades</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {novedades.slice(0, 3).map((n) => (
+          <li>
+            <span class="code-chip">{n.version}</span> {n.titulo}
+          </li>
+        ))}
+      </ul>
+      <a class="link mt-3 inline-block text-sm" href={url('novedades/')}>
+        Ver historial completo
+      </a>
+    </section>
+  </div>
+
+  <section aria-labelledby="t-faq" class="mt-12">
+    <h2 id="t-faq" class="text-2xl font-bold">
+      Preguntas frecuentes
+    </h2>
+    <div class="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+      {faq.map((f) => (
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-ink dark:text-white">
+            {f.p}
+            <Icon name="chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+          </summary>
+          <p class="mt-3 text-slate-600 dark:text-slate-400">{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <p class="mt-10 text-sm text-slate-500 dark:text-slate-400">
+    Última revisión de contenidos: {formatoFecha(ultimaActualizacion)}.
+  </p>
+</Base>

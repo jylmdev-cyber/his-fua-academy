@@ -1,0 +1,617 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { hisItems, normas, reglasHis } from '../../lib/data';
+import { jsonSeguro } from '../../lib/json';
+import { url } from '../../lib/url';
+
+const ayudas = Object.fromEntries(
+  hisItems.map((i) => [i.num, { nombre: i.nombre, resumen: i.resumen, slug: i.slug }]),
+);
+const nombresNormas = Object.fromEntries(normas.map((n) => [n.id, n.numero ?? n.titulo]));
+---
+
+<Base
+  title="Simulador HIS"
+  description="Simulador educativo de la Hoja HIS: registre atenciones ficticias con varios diagnósticos y reciba validación en tiempo real con ID de regla, severidad, recomendación y fuente."
+  tipo="Simulador"
+  wide
+>
+  <PageHeader
+    titulo="Simulador avanzado de la Hoja HIS"
+    eyebrow="Practicar"
+    subtitulo="Registre una o varias atenciones ficticias y revise los hallazgos del control de calidad educativo en tiempo real."
+    migas={[{ label: 'Simuladores', href: 'simuladores/' }, { label: 'Hoja HIS' }]}
+  />
+
+  <Alerta tipo="aviso" titulo="Use solo datos ficticios">
+    No ingrese nombres, documentos ni datos clínicos de pacientes reales. El simulador no guarda ni envía la
+    información: se borra al cerrar la página, salvo que usted exporte el ejercicio.
+  </Alerta>
+
+  <div
+    class="no-print mb-4 flex flex-wrap items-center gap-2"
+    role="toolbar"
+    aria-label="Acciones del simulador"
+  >
+    <button type="button" class="btn-secondary" data-accion="ejemplo">
+      <Icon name="file-check" class="size-4" /> Cargar ejemplo
+    </button>
+    <button type="button" class="btn-secondary" data-accion="reiniciar">
+      <Icon name="rotate-ccw" class="size-4" /> Reiniciar
+    </button>
+    <button type="button" class="btn-secondary" data-accion="exportar">
+      <Icon name="download" class="size-4" /> Exportar ejercicio
+    </button>
+    <label class="btn-secondary cursor-pointer">
+      <Icon name="upload" class="size-4" /> Importar
+      <input type="file" accept="application/json,.json" class="sr-only" data-importar />
+    </label>
+    <button type="button" class="btn-secondary" data-accion="imprimir">
+      <Icon name="printer" class="size-4" /> Vista de impresión
+    </button>
+    <label class="ml-auto flex items-center gap-2 text-sm font-medium">
+      <input type="checkbox" checked data-modo-guiado class="size-4" /> Modo guiado (mostrar ayudas)
+    </label>
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_26rem]">
+    <form id="sim-form" novalidate aria-label="Hoja HIS educativa" class="min-w-0 space-y-6"></form>
+
+    <aside
+      class="no-print xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
+      aria-labelledby="t-resultados"
+    >
+      <div class="card">
+        <h2 id="t-resultados" class="text-lg font-bold">
+          Control de calidad educativo
+        </h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          Reglas HIS v{reglasHis.version} ·{' '}
+          <span data-estado-catalogo>Cargando catálogos para verificar códigos…</span>
+        </p>
+        <dl class="mt-3 grid grid-cols-3 gap-2 text-center text-xs" data-resumen></dl>
+        <label class="mt-3 flex items-center gap-2 text-sm">
+          <input type="checkbox" data-ver-correctos class="size-4" /> Mostrar reglas cumplidas
+        </label>
+        <div aria-live="polite" class="sr-only" data-anuncio></div>
+        <ul class="mt-3 space-y-2" data-hallazgos></ul>
+      </div>
+    </aside>
+  </div>
+
+  <section aria-labelledby="t-preview" class="mt-10">
+    <h2 id="t-preview" class="text-2xl font-bold">
+      Vista previa de la Hoja HIS (educativa)
+    </h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      Representación simplificada; no es el formato oficial.
+    </p>
+    <div
+      tabindex="0"
+      role="region"
+      aria-labelledby="t-preview"
+      class="mt-3 overflow-x-auto rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"
+      data-preview
+    ></div>
+  </section>
+
+  <script
+    type="application/json"
+    id="sim-datos"
+    set:html={jsonSeguro({
+      ayudas,
+      nombresNormas,
+      urlItems: url('his/items/'),
+      urlNormativa: url('normativa/'),
+      urlCie: url('data/cie10.json'),
+      urlCpms: url('data/cpms.json'),
+    })}
+  />
+  <script>
+    import {
+      atencionVacia,
+      diagnosticoVacio,
+      evaluarHojaHis,
+      hojaEjemplo,
+      hojaVacia,
+      type AtencionHis,
+      type HojaHis,
+    } from '../../modules/his/modelo';
+    import {
+      camposAtencion,
+      camposCabecera,
+      camposDiagnostico,
+      type CampoForm,
+    } from '../../modules/his/campos-form';
+    import { resumir } from '../../modules/reglas/motor';
+    import type { Resultado, ServiciosMotor } from '../../modules/reglas/tipos';
+    import { crearIndiceCodigos, expandirCie, expandirCpms } from '../../modules/catalogos/catalogo';
+
+    interface Datos {
+      ayudas: Record<string, { nombre: string; resumen: string; slug: string }>;
+      nombresNormas: Record<string, string>;
+      urlItems: string;
+      urlNormativa: string;
+      urlCie: string;
+      urlCpms: string;
+    }
+    const D = JSON.parse(document.getElementById('sim-datos')!.textContent!) as Datos;
+    const form = document.getElementById('sim-form') as HTMLFormElement;
+    const lista = document.querySelector<HTMLUListElement>('[data-hallazgos]')!;
+    const resumenEl = document.querySelector<HTMLElement>('[data-resumen]')!;
+    const preview = document.querySelector<HTMLElement>('[data-preview]')!;
+    const verCorrectos = document.querySelector<HTMLInputElement>('[data-ver-correctos]')!;
+    const guiado = document.querySelector<HTMLInputElement>('[data-modo-guiado]')!;
+    const anuncio = document.querySelector<HTMLElement>('[data-anuncio]')!;
+
+    let hoja: HojaHis = hojaVacia();
+    const srv: ServiciosMotor = {};
+
+    const h = <K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {},
+      ...hijos: (Node | string)[]
+    ) => {
+      const el = document.createElement(tag);
+      const { class: c, ...resto } = props;
+      if (c) el.className = c;
+      Object.assign(el, resto);
+      el.append(...hijos);
+      return el;
+    };
+
+    function control<K extends string>(
+      campo: CampoForm<K>,
+      id: string,
+      valor: string,
+      onCambio: (v: string) => void,
+    ) {
+      const wrap = h('div', { class: 'min-w-0' });
+      const lab = h('label', { class: 'label', htmlFor: id }, campo.etiqueta);
+      if (campo.item)
+        lab.append(
+          h(
+            'span',
+            { class: 'ml-1 font-mono text-xs text-slate-500 dark:text-slate-400' },
+            `[${campo.item}]`,
+          ),
+        );
+      let input: HTMLInputElement | HTMLSelectElement;
+      if (campo.tipo === 'select') {
+        input = h('select', { class: 'input', id });
+        for (const o of campo.opciones ?? []) input.append(new Option(o.texto, o.valor));
+        input.value = valor;
+        input.addEventListener('change', () => onCambio(input.value));
+      } else {
+        input = h('input', { class: 'input', id, value: valor, autocomplete: 'off' });
+        if (campo.tipo === 'date') (input as HTMLInputElement).type = 'date';
+        else (input as HTMLInputElement).type = 'text';
+        if (campo.tipo === 'decimal') input.setAttribute('inputmode', 'decimal');
+        if (campo.tipo === 'entero') input.setAttribute('inputmode', 'numeric');
+        if (campo.placeholder) (input as HTMLInputElement).placeholder = campo.placeholder;
+        input.addEventListener('input', () => onCambio(input.value));
+      }
+      const err = h('p', { class: 'mt-1 text-xs text-red-700 dark:text-red-400', id: `${id}-error` });
+      err.hidden = true;
+      input.setAttribute('aria-describedby', `${id}-error`);
+      wrap.append(lab, input, err);
+      const ayuda = campo.item ? D.ayudas[String(campo.item)] : undefined;
+      if (ayuda) {
+        const p = h(
+          'p',
+          { class: 'ayuda mt-1 text-xs text-slate-600 dark:text-slate-400' },
+          ayuda.resumen + ' ',
+        );
+        p.append(h('a', { class: 'link', href: `${D.urlItems}${ayuda.slug}/` }, 'Ver ítem'));
+        p.hidden = !guiado.checked;
+        wrap.append(p);
+      }
+      return wrap;
+    }
+
+    function fieldset(titulo: string, ...hijos: Node[]) {
+      return h(
+        'fieldset',
+        { class: 'card' },
+        h('legend', { class: 'px-1 text-base font-bold text-ink dark:text-white' }, titulo),
+        ...hijos,
+      );
+    }
+
+    function render() {
+      const cab = h('div', { class: 'mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3' });
+      for (const c of camposCabecera)
+        cab.append(
+          control(
+            c,
+            `c-${c.clave}`,
+            hoja.cabecera[c.clave],
+            (v) => ((hoja.cabecera[c.clave] = v), validar()),
+          ),
+        );
+      const nodos: Node[] = [fieldset('Datos generales (ítems 1 a 6)', cab)];
+
+      hoja.atenciones.forEach((at, i) => {
+        const grid = h('div', { class: 'mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3' });
+        for (const c of camposAtencion) {
+          if (c.soloPara && !c.soloPara.includes(at.tipoActividad)) continue;
+          grid.append(
+            control(c, `a${i}-${c.clave}`, String(at[c.clave]), (v) => {
+              (at as unknown as Record<string, string>)[c.clave] = v;
+              if (c.clave === 'tipoActividad') render();
+              else validar();
+            }),
+          );
+        }
+        const dxCont = h('div', { class: 'mt-4 space-y-3', id: `a${i}-diagnosticos` });
+        dxCont.append(
+          h(
+            'p',
+            { class: 'text-sm font-semibold' },
+            'Diagnósticos, procedimientos y actividades (ítems 19 a 22)',
+          ),
+        );
+        const errDx = h('p', {
+          class: 'text-xs text-red-700 dark:text-red-400',
+          id: `a${i}-diagnosticos-error`,
+        });
+        errDx.hidden = true;
+        dxCont.append(errDx);
+        at.diagnosticos.forEach((dx, j) => {
+          const fila = h('div', {
+            class:
+              'grid gap-3 rounded-xl border border-slate-200 p-3 sm:grid-cols-[2fr_6rem_6rem_9rem_auto] dark:border-slate-700',
+          });
+          for (const c of camposDiagnostico)
+            fila.append(
+              control(c, `a${i}-d${j}-${c.clave}`, dx[c.clave], (v) => ((dx[c.clave] = v), validar())),
+            );
+          const quitar = h(
+            'button',
+            { type: 'button', class: 'btn-ghost self-end !px-2 text-red-700 dark:text-red-400' },
+            'Quitar',
+          );
+          quitar.setAttribute('aria-label', `Quitar diagnóstico ${j + 1} de la atención ${i + 1}`);
+          quitar.disabled = at.diagnosticos.length === 1;
+          quitar.addEventListener('click', () => (at.diagnosticos.splice(j, 1), render()));
+          fila.append(quitar);
+          dxCont.append(fila);
+        });
+        const agregarDx = h('button', { type: 'button', class: 'btn-secondary' }, '+ Agregar diagnóstico');
+        agregarDx.addEventListener(
+          'click',
+          () => (
+            at.diagnosticos.push(diagnosticoVacio()),
+            render(),
+            document.getElementById(`a${i}-d${at.diagnosticos.length - 1}-descripcion`)?.focus()
+          ),
+        );
+        dxCont.append(agregarDx);
+
+        const cab2 = h('div', { class: 'flex items-center justify-between' });
+        const quitarAt = h(
+          'button',
+          { type: 'button', class: 'btn-ghost text-red-700 dark:text-red-400' },
+          'Quitar atención',
+        );
+        quitarAt.disabled = hoja.atenciones.length === 1;
+        quitarAt.addEventListener('click', () => (hoja.atenciones.splice(i, 1), render()));
+        cab2.append(
+          h('span', { class: 'text-sm text-slate-600 dark:text-slate-400' }, 'Ítems 7 a 22'),
+          quitarAt,
+        );
+        nodos.push(fieldset(`Atención ${i + 1}`, cab2, grid, dxCont));
+      });
+      const agregarAt = h('button', { type: 'button', class: 'btn-primary' }, '+ Agregar atención');
+      agregarAt.addEventListener('click', () => {
+        const nueva: AtencionHis = atencionVacia();
+        hoja.atenciones.push(nueva);
+        render();
+        document.getElementById(`a${hoja.atenciones.length - 1}-dia`)?.focus();
+      });
+      nodos.push(agregarAt);
+      form.replaceChildren(...nodos);
+      validar();
+    }
+
+    const ETIQ: Record<Resultado['estado'], { t: string; c: string }> = {
+      error: { t: 'Error crítico', c: 'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/50' },
+      advertencia: {
+        t: 'Advertencia',
+        c: 'border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/50',
+      },
+      informacion: {
+        t: 'Información',
+        c: 'border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950/50',
+      },
+      pendiente: {
+        t: 'Pendiente de verificación normativa',
+        c: 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-800',
+      },
+      'no-evaluable': {
+        t: 'No evaluable',
+        c: 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
+      },
+      correcto: {
+        t: 'Correcto',
+        c: 'border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950/50',
+      },
+    };
+    const ORDEN: Resultado['estado'][] = [
+      'error',
+      'advertencia',
+      'pendiente',
+      'informacion',
+      'no-evaluable',
+      'correcto',
+    ];
+
+    function idCampo(r: Resultado): string {
+      const m = /^atencion\[(\d+)\](?:\.diagnosticos\[(\d+)\])?$/.exec(r.ruta);
+      const [raiz, clave] = r.campo.split('.');
+      if (raiz === 'cabecera') return `c-${clave}`;
+      if (!m) return '';
+      if (raiz === 'dx') return `a${m[1]}-d${m[2]}-${clave}`;
+      return `a${m[1]}-${clave}`;
+    }
+    const lugar = (r: Resultado) =>
+      r.ruta === 'cabecera'
+        ? 'Datos generales'
+        : r.ruta
+            .replace(/^atencion\[(\d+)\]/, (_, n) => `Atención ${Number(n) + 1}`)
+            .replace(/\.diagnosticos\[(\d+)\]/, (_, n) => ` · Dx ${Number(n) + 1}`);
+
+    function validar() {
+      const res = evaluarHojaHis(hoja, srv);
+      const s = resumir(res);
+      resumenEl.replaceChildren(
+        ...[
+          ['Errores', s.error, 'text-red-700 dark:text-red-400'],
+          ['Advertencias', s.advertencia, 'text-amber-700 dark:text-amber-400'],
+          ['Pendientes', s.pendiente, 'text-slate-700 dark:text-slate-300'],
+        ].map(([t, n, c]) =>
+          h(
+            'div',
+            { class: 'flex flex-col-reverse rounded-lg bg-slate-50 p-2 dark:bg-slate-800' },
+            h('dt', {}, String(t)),
+            h('dd', { class: `text-2xl font-bold ${c}` }, String(n)),
+          ),
+        ),
+      );
+      anuncio.textContent = `${s.error} errores, ${s.advertencia} advertencias`;
+
+      // Errores junto a cada campo (accesibles con aria-describedby)
+      form
+        .querySelectorAll<HTMLElement>('[id$="-error"]')
+        .forEach((e) => ((e.hidden = true), (e.textContent = '')));
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      for (const r of res) {
+        if (r.estado !== 'error' && r.estado !== 'advertencia') continue;
+        const id = r.campo.endsWith('.diagnosticos')
+          ? `${r.ruta.replace(/^atencion\[(\d+)\].*/, 'a$1')}-diagnosticos`
+          : idCampo(r);
+        const err = document.getElementById(`${id}-error`);
+        if (err && err.hidden) {
+          err.hidden = false;
+          err.textContent = `${r.reglaId}: ${r.mensaje}`;
+          document.getElementById(id)?.setAttribute('aria-invalid', r.estado === 'error' ? 'true' : 'false');
+        }
+      }
+
+      const visibles = res
+        .filter((r) => verCorrectos.checked || r.estado !== 'correcto')
+        .sort((a, b) => ORDEN.indexOf(a.estado) - ORDEN.indexOf(b.estado));
+      lista.replaceChildren(
+        ...(visibles.length === 0
+          ? [
+              h(
+                'li',
+                {
+                  class:
+                    'rounded-lg bg-green-50 p-3 text-sm text-green-900 dark:bg-green-950 dark:text-green-200',
+                },
+                'Sin observaciones en las reglas activas. Recuerde: el resultado es educativo y no garantiza la aceptación oficial.',
+              ),
+            ]
+          : visibles.map((r) => {
+              const li = h('li', { class: `rounded-lg border p-3 text-sm ${ETIQ[r.estado].c}` });
+              const cab = h(
+                'p',
+                { class: 'flex flex-wrap items-center gap-2 text-xs' },
+                h('span', { class: 'code-chip' }, r.reglaId),
+                h('strong', {}, ETIQ[r.estado].t),
+                `· ${r.itemRef} · ${lugar(r)}`,
+              );
+              const msg = h('p', { class: 'mt-1 font-medium text-ink dark:text-white' }, r.mensaje);
+              li.append(cab, msg);
+              if (r.estado !== 'correcto' && r.estado !== 'pendiente')
+                li.append(
+                  h(
+                    'p',
+                    { class: 'mt-1 text-slate-700 dark:text-slate-300' },
+                    `Corrección: ${r.recomendacion}`,
+                  ),
+                );
+              const fuente = h('p', { class: 'mt-1 text-xs text-slate-600 dark:text-slate-400' }, 'Fuente: ');
+              fuente.append(
+                h(
+                  'a',
+                  { class: 'link', href: `${D.urlNormativa}#${r.fuente.normaId}` },
+                  D.nombresNormas[r.fuente.normaId] ?? r.fuente.normaId,
+                ),
+              );
+              if (r.fuente.seccion) fuente.append(` — ${r.fuente.seccion}`);
+              li.append(fuente);
+              const id = idCampo(r);
+              if (id && document.getElementById(id) && r.estado !== 'correcto') {
+                const ir = h('button', { type: 'button', class: 'link mt-1 text-xs' }, 'Ir al campo');
+                ir.addEventListener('click', () => document.getElementById(id)?.focus());
+                li.append(ir);
+              }
+              return li;
+            })),
+      );
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const t = h('table', { class: 'table-his min-w-[48rem] font-mono text-xs' });
+      const c = hoja.cabecera;
+      t.append(
+        h(
+          'caption',
+          { class: 'p-2 text-left font-sans text-sm' },
+          `Turno ${c.turno || '—'} · ${c.mes || 'MM'}/${c.anio || 'AAAA'} · ${c.establecimiento || 'Establecimiento'} · ${c.upss || 'UPSS'} · ${c.responsable || 'Responsable'}`,
+        ),
+      );
+      const thead = h('thead');
+      const tr = h('tr');
+      for (const col of [
+        '7 Día',
+        '8 DNI/HC',
+        '9 Fin.',
+        '10 Etnia',
+        '11 Distrito',
+        '13 Edad',
+        '14 Sexo',
+        '16 Peso/Talla/Hb',
+        '17',
+        '18',
+        '19 Diagnóstico',
+        '20',
+        '21 LAB',
+        '22 Código',
+      ]) {
+        const th = h('th', {}, col);
+        th.scope = 'col';
+        tr.append(th);
+      }
+      thead.append(tr);
+      const tbody = h('tbody');
+      for (const a of hoja.atenciones) {
+        a.diagnosticos.forEach((d, j) => {
+          const fila = h('tr');
+          const celdas =
+            j === 0
+              ? [
+                  a.dia,
+                  `${a.documento} ${a.historiaClinica}`.trim(),
+                  a.financiador,
+                  a.etnia,
+                  a.distrito,
+                  `${a.edad} ${a.tipoEdad}`.trim(),
+                  a.sexo === 'BLANCO' ? '/' : a.sexo,
+                  [a.peso, a.talla, a.hemoglobina].filter(Boolean).join(' / '),
+                  a.condEstablecimiento,
+                  a.condServicio,
+                ]
+              : Array(10).fill('');
+          for (const v of [...celdas, d.descripcion, d.tipo, d.lab, d.codigo])
+            fila.append(h('td', {}, v || ''));
+          tbody.append(fila);
+        });
+      }
+      t.append(thead, tbody);
+      preview.replaceChildren(t);
+    }
+
+    // Acciones
+    document
+      .querySelector('[data-accion="ejemplo"]')
+      ?.addEventListener('click', () => ((hoja = hojaEjemplo()), render()));
+    document.querySelector('[data-accion="reiniciar"]')?.addEventListener('click', () => {
+      if (confirm('¿Borrar todos los datos del ejercicio?')) {
+        hoja = hojaVacia();
+        render();
+      }
+    });
+    document.querySelector('[data-accion="imprimir"]')?.addEventListener('click', () => window.print());
+    document.querySelector('[data-accion="exportar"]')?.addEventListener('click', () => {
+      const datos = {
+        formato: 'his-fua-academy/ejercicio-his',
+        version: 1,
+        aviso: 'Ejercicio educativo con datos ficticios',
+        exportado: new Date().toISOString(),
+        hoja,
+        resultados: evaluarHojaHis(hoja, srv),
+      };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }));
+      a.download = `ejercicio-his-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.querySelector<HTMLInputElement>('[data-importar]')?.addEventListener('change', async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      try {
+        if (f.size > 1_000_000) throw new Error('Archivo demasiado grande');
+        const d = JSON.parse(await f.text());
+        if (
+          d?.formato !== 'his-fua-academy/ejercicio-his' ||
+          !d.hoja?.cabecera ||
+          !Array.isArray(d.hoja.atenciones)
+        )
+          throw new Error('Formato no reconocido');
+        // Normaliza: solo claves conocidas y valores de texto
+        const base = hojaVacia();
+        const txt = (v: unknown) => (typeof v === 'string' ? v.slice(0, 200) : '');
+        for (const k of Object.keys(base.cabecera) as (keyof typeof base.cabecera)[])
+          base.cabecera[k] = txt(d.hoja.cabecera[k]);
+        base.atenciones = d.hoja.atenciones.slice(0, 50).map((a: Record<string, unknown>) => {
+          const v = atencionVacia();
+          for (const k of Object.keys(v) as (keyof AtencionHis)[])
+            if (k !== 'diagnosticos')
+              (v as unknown as Record<string, string>)[k] =
+                txt(a[k]) || (k === 'tipoActividad' ? 'atencion' : '');
+          if (!['atencion', 'app', 'aaa'].includes(v.tipoActividad)) v.tipoActividad = 'atencion';
+          const dxs = Array.isArray(a['diagnosticos'])
+            ? (a['diagnosticos'] as Record<string, unknown>[]).slice(0, 20)
+            : [];
+          v.diagnosticos = dxs.length
+            ? dxs.map((x) => ({
+                descripcion: txt(x['descripcion']),
+                tipo: txt(x['tipo']),
+                lab: txt(x['lab']),
+                codigo: txt(x['codigo']),
+              }))
+            : [diagnosticoVacio()];
+          return v;
+        });
+        if (!base.atenciones.length) base.atenciones = [atencionVacia()];
+        hoja = base;
+        render();
+        anuncio.textContent = 'Ejercicio importado';
+      } catch (err) {
+        alert(`No se pudo importar: ${(err as Error).message}`);
+      } finally {
+        (e.target as HTMLInputElement).value = '';
+      }
+    });
+    verCorrectos.addEventListener('change', validar);
+    guiado.addEventListener('change', () =>
+      form.querySelectorAll<HTMLElement>('.ayuda').forEach((p) => (p.hidden = !guiado.checked)),
+    );
+
+    // Código precargado desde la biblioteca (?codigo=)
+    const pre = new URLSearchParams(location.search).get('codigo');
+    if (pre && /^[A-Z0-9.]{3,10}$/i.test(pre))
+      hoja.atenciones[0]!.diagnosticos[0]!.codigo = pre.toUpperCase();
+    render();
+
+    // Catálogos en segundo plano para las reglas de existencia y cese de uso
+    const estadoCat = document.querySelector<HTMLElement>('[data-estado-catalogo]')!;
+    Promise.all([fetch(D.urlCie).then((r) => r.json()), fetch(D.urlCpms).then((r) => r.json())])
+      .then(([cie, cpms]) => {
+        srv.catalogo = crearIndiceCodigos(expandirCie(cie), expandirCpms(cpms));
+        estadoCat.textContent = 'Catálogos CIE-10 y CPMS cargados: se verifica la existencia de los códigos.';
+        validar();
+      })
+      .catch(
+        () => (estadoCat.textContent = 'Catálogos no disponibles: la existencia de códigos no se evalúa.'),
+      );
+  </script>
+</Base>

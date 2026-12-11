@@ -1,0 +1,29 @@
+---
+/**
+ * Icono Lucide renderizado en build (sin JavaScript en cliente).
+ * `name` en kebab-case, p. ej. "clipboard-list". Decorativo por defecto (aria-hidden).
+ */
+import * as lucide from 'lucide-static';
+
+interface Props {
+  name: string;
+  class?: string;
+  label?: string;
+}
+const { name, class: clase = 'size-5', label } = Astro.props;
+const pascal = name
+  .split('-')
+  .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+  .join('');
+const raw = (lucide as unknown as Record<string, string>)[pascal];
+if (!raw) throw new Error(`Icono Lucide inexistente: ${name}`);
+const svg = raw
+  .replace(/\s(width|height)="24"/g, '')
+  .replace(
+    '<svg',
+    `<svg class="${clase}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'}`,
+  )
+  .replace(/class="lucide[^"]*"\s*/, '');
+---
+
+<Fragment set:html={svg} />

@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import EstadoBadge from '../../components/ui/EstadoBadge.astro';
+import Alerta from '../../components/ui/Alerta.astro';
+import { formatoFecha, normas } from '../../lib/data';
+
+const TIPOS: Record<string, string> = {
+  'material-educativo': 'Material educativo',
+  'documento-tecnico': 'Documento técnico',
+  directiva: 'Directiva',
+  'resolucion-ministerial': 'Resolución ministerial',
+  'resolucion-jefatural': 'Resolución jefatural',
+  'nota-de-prensa': 'Nota de prensa',
+  manual: 'Manual',
+  guia: 'Guía',
+  catalogo: 'Catálogo',
+};
+const nombre = (id: string) => normas.find((n) => n.id === id)?.numero ?? id;
+---
+
+<Base
+  title="Biblioteca normativa"
+  description="Biblioteca normativa versionada: directivas, resoluciones y documentos técnicos del HIS y FUA con estado verificado, fuente oficial y fecha de revisión."
+  tipo="Norma"
+>
+  <PageHeader
+    titulo="Biblioteca normativa"
+    eyebrow="Consultar"
+    subtitulo="Documentos que sustentan los contenidos y las reglas de la plataforma, con su estado de verificación."
+    migas={[{ label: 'Normativa' }]}
+  />
+  <Alerta tipo="info" titulo="Cómo leer el estado">
+    «Verificación parcial» indica que la publicación oficial fue comprobada, pero falta contrastar el
+    contenido por numeral. «Pendiente» indica que no se ha localizado la fuente oficial o que hay
+    inconsistencias. Ningún documento se presenta como vigente sin evidencia.
+  </Alerta>
+  <ul class="mt-6 space-y-4">
+    {normas.map((n) => (
+      <li id={n.id} class="card scroll-mt-20">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold tracking-wide text-teal-700 uppercase dark:text-cyan-500">
+            {TIPOS[n.tipo]}
+          </span>
+          <EstadoBadge estado={n.estado} />
+        </div>
+        <h2 class="mt-2 text-lg font-bold">{n.numero ?? n.titulo}</h2>
+        {n.numero && <p class="text-sm text-slate-700 dark:text-slate-300">{n.titulo}</p>}
+        <dl class="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="inline font-semibold">Emisor: </dt>
+            <dd class="inline">{n.emisor}</dd>
+          </div>
+          <div>
+            <dt class="inline font-semibold">Publicación: </dt>
+            <dd class="inline">
+              {n.fechaPublicacion ? formatoFecha(n.fechaPublicacion) : 'Pendiente de verificación'}
+            </dd>
+          </div>
+          <div>
+            <dt class="inline font-semibold">Vigencia: </dt>
+            <dd class="inline">
+              {n.fechaVigencia ? formatoFecha(n.fechaVigencia) : 'Pendiente de verificación'}
+            </dd>
+          </div>
+          <div>
+            <dt class="inline font-semibold">Aprobada por: </dt>
+            <dd class="inline">{n.aprobadaPor ?? '—'}</dd>
+          </div>
+          {n.deroga.length > 0 && (
+            <div class="sm:col-span-2">
+              <dt class="inline font-semibold">Deja sin efecto: </dt>
+              <dd class="inline">{n.deroga.map(nombre).join(', ')}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="inline font-semibold">Última revisión: </dt>
+            <dd class="inline">{formatoFecha(n.fechaRevision)}</dd>
+          </div>
+          <div>
+            <dt class="inline font-semibold">SHA-256: </dt>
+            <dd class="inline font-mono text-xs">{n.sha256 ?? 'No registrado'}</dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">{n.estadoDetalle}</p>
+        {n.seccionesRelevantes.length > 0 && (
+          <p class="mt-2 text-sm">
+            <strong>Secciones relevantes:</strong> {n.seccionesRelevantes.join(' · ')}
+          </p>
+        )}
+        <div class="mt-3 flex flex-wrap gap-3 text-sm">
+          {n.urlOficial && (
+            <a class="link" href={n.urlOficial} rel="noopener noreferrer external" target="_blank">
+              Fuente oficial<span class="sr-only"> (abre en una pestaña nueva)</span>
+            </a>
+          )}
+          {n.evidencia
+            .filter((e) => e !== n.urlOficial)
+            .map((e, i) => (
+              <a class="link" href={e} rel="noopener noreferrer external" target="_blank">
+                Evidencia {i + 1}
+                <span class="sr-only"> (abre en una pestaña nueva)</span>
+              </a>
+            ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

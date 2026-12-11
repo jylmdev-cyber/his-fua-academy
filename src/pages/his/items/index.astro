@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
+import { gruposItems, hisItems } from '../../../lib/data';
+import { url } from '../../../lib/url';
+---
+
+<Base
+  title="Ítems de la Hoja HIS"
+  description="Explorador de los 22 ítems de la Hoja HIS MINSA: reglas de llenado, ejemplos y fuentes, con página permanente para cada ítem."
+  tipo="HIS"
+>
+  <PageHeader
+    titulo="Explorador de los 22 ítems de la Hoja HIS"
+    eyebrow="Módulo HIS"
+    subtitulo="Filtre por grupo o escriba una palabra clave. Cada ítem tiene su propia página con reglas, ejemplos, errores frecuentes y referencias."
+    migas={[{ label: 'HIS MINSA', href: 'his/' }, { label: 'Ítems' }]}
+  />
+
+  <form
+    class="no-print mb-6 grid gap-3 sm:grid-cols-[1fr_auto]"
+    role="search"
+    aria-label="Filtrar ítems"
+    id="filtro-items"
+  >
+    <div>
+      <label class="label" for="q-items">
+        Buscar ítem
+      </label>
+      <input
+        id="q-items"
+        class="input"
+        type="search"
+        placeholder="Ej.: financiador, hemoglobina, N/C/R"
+        autocomplete="off"
+      />
+    </div>
+    <div>
+      <label class="label" for="g-items">
+        Grupo
+      </label>
+      <select id="g-items" class="input">
+        <option value="">Todos</option>
+        {Object.entries(gruposItems).map(([k, v]) => (
+          <option value={k}>{v}</option>
+        ))}
+      </select>
+    </div>
+  </form>
+  <p id="items-estado" class="mb-3 text-sm text-slate-600 dark:text-slate-400" aria-live="polite">
+    {hisItems.length} ítems
+  </p>
+
+  <ul class="grid gap-3 md:grid-cols-2" id="lista-items">
+    {hisItems.map((i) => (
+      <li
+        data-grupo={i.grupo}
+        data-texto={`${i.num} ${i.nombre} ${i.resumen} ${i.tags.join(' ')}`
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[̀-ͯ]/g, '')}
+      >
+        <a href={url(`his/items/${i.slug}/`)} class="card block h-full hover:border-brand-500">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink font-mono font-bold text-white dark:bg-slate-700">
+              {i.num}
+            </span>
+            <div>
+              <h2 class="text-base font-bold">{i.nombre}</h2>
+              <p class="text-xs text-teal-700 dark:text-cyan-500">{gruposItems[i.grupo]}</p>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">{i.resumen}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p id="items-vacio" hidden class="card text-center text-slate-600 dark:text-slate-400">
+    Ningún ítem coincide con el filtro. Pruebe con otra palabra.
+  </p>
+
+  <script>
+    const q = document.getElementById('q-items') as HTMLInputElement;
+    const g = document.getElementById('g-items') as HTMLSelectElement;
+    const estado = document.getElementById('items-estado')!;
+    const vacio = document.getElementById('items-vacio')!;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const filtrar = () => {
+      const t = norm(q.value.trim());
+      let n = 0;
+      document.querySelectorAll<HTMLLIElement>('#lista-items > li').forEach((li) => {
+        const ok =
+          (!g.value || li.dataset['grupo'] === g.value) && (!t || (li.dataset['texto'] ?? '').includes(t));
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      estado.textContent = `${n} ítem(s)`;
+      vacio.hidden = n > 0;
+    };
+    q.addEventListener('input', filtrar);
+    g.addEventListener('change', filtrar);
+    document.getElementById('filtro-items')?.addEventListener('submit', (e) => e.preventDefault());
+  </script>
+</Base>

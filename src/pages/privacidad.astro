@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<Base
+  title="Privacidad"
+  description="Política de privacidad de HIS & FUA Academy: sin seguimiento, sin envío de datos y con control total de los datos locales."
+  tipo="Proyecto"
+>
+  <PageHeader titulo="Privacidad y datos locales" eyebrow="Proyecto" migas={[{ label: 'Privacidad' }]} />
+  <div class="prose-his">
+    <ul>
+      <li>No hay cuentas de usuario, cookies de seguimiento, analítica ni publicidad.</li>
+      <li>
+        Los ejercicios de los simuladores no se envían a ningún servidor y no se guardan automáticamente.
+      </li>
+      <li>
+        En su navegador (<code>localStorage</code>) solo se guardan preferencias y datos no sensibles: tema
+        visual, códigos favoritos y búsquedas recientes de la biblioteca.
+      </li>
+      <li>
+        Las tipografías se sirven desde este mismo sitio; no se hacen peticiones a servicios de terceros.
+      </li>
+      <li>
+        No ingrese datos personales ni datos de salud de pacientes reales. La Ley N° 29733, Ley de Protección
+        de Datos Personales, considera sensibles los datos relativos a la salud.
+      </li>
+    </ul>
+    <h2 class="mt-8 text-2xl font-bold">Eliminar mis datos locales</h2>
+    <p>
+      Borra el tema, los favoritos y el historial de búsquedas guardados por esta plataforma en este
+      navegador.
+    </p>
+  </div>
+  <button type="button" class="btn-primary mt-2" id="borrar-datos">
+    <Icon name="trash-2" class="size-4" /> Eliminar datos locales
+  </button>
+  <p id="borrar-estado" class="mt-3 text-sm" role="status"></p>
+  <script>
+    document.getElementById('borrar-datos')?.addEventListener('click', () => {
+      if (!confirm('¿Eliminar todos los datos de HIS & FUA Academy guardados en este navegador?')) return;
+      let n = 0;
+      try {
+        for (const k of Object.keys(localStorage)) {
+          if (k.startsWith('hfa-')) {
+            localStorage.removeItem(k);
+            n++;
+          }
+        }
+      } catch {
+        /* sin almacenamiento */
+      }
+      document.getElementById('borrar-estado')!.textContent = `Se eliminaron ${n} registro(s) locales.`;
+    });
+  </script>
+</Base>
