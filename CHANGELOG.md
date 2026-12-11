@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Los 17 campos del FUA pasan de «referencial» a «verificado»: contenido reescrito con los Anexos N° 01 (formato) y N° 03 (criterios de registro) de la DA 002-2024-SIS/GREP V.02, con numeral y página. Se corrigen omisiones del material (p. ej., los tres campos de la numeración, el código de acreditación, «Referido» en Destino, «Obstetriz» y «Auxiliar de enfermería» en la leyenda del responsable).
+- Lo que solo procede del material (hora en 24 horas, topes RC 06, descripción sin abreviaturas), los bloques sin criterio en la directiva y una inconsistencia interna (1.2 d/e) se muestran como notas separadas del contenido verificado.
+
 ### Añadido
 
 - Validador de combinaciones CIE-10 · edad · sexo · código prestacional SIS (`/simuladores/combinaciones/`) con veredicto previo al registro, errores junto a cada campo, ejemplos ficticios y tabla pública de reglas con estado y fuente.
