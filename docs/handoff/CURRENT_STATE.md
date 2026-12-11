@@ -21,7 +21,7 @@
 - **CI de GitHub Actions**: nunca ejecutado (no hay remoto).
 - **Lighthouse**: configurado (`lighthouserc.json`) pero sin medición. No se afirma ninguna puntuación.
 - Revisión manual con lector de pantalla.
-- Reglas HIS contra el documento técnico oficial: 0 de 43 en estado `verificada`. Combinaciones: 1 de 13 verificada (lista OMS de sexo).
+- Reglas HIS contra el documento técnico oficial: 0 de 43 en estado `verificada`. Combinaciones: 4 de 14 verificadas (lista OMS de sexo; sexo, código de prestación y CRED 001/118/119 según la DA 002-2024 V.02).
 
 ## Módulos
 
@@ -40,7 +40,7 @@ No implementados: visores HIS/FUA, simuladores FUA e integrado, laboratorio de a
 - Fórmula de producción extramural no publicada — INC-02.
 - RJ de aprobación de la DA 001-2025-SIS/GREP (000115-2025-SIS/J) por confirmar.
 
-- Tabla de códigos prestacionales SIS con edad mínima, máxima y sexo (anexos de la DA 002-2024-SIS/GREP V.02): no incorporada; el PDF de gob.pe rechazó la descarga automatizada (403).
+- Tabla de códigos prestacionales SIS con edad mínima, máxima y sexo: la DA 002-2024-SIS/GREP V.02, contrastada con el PDF oficial, no contiene esa tabla (sus anexos 1-5 son formatos FUA, criterios de registro y flujograma). Fuente oficial por identificar.
 - Restricciones edad ↔ CIE-10 y diagnósticos admitidos por prestación: sin fuente oficial incorporada.
 
 ## Particularidades técnicas

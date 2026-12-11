@@ -19,7 +19,8 @@ Formato: `[ID] (prioridad, rol) descripción — criterio de aceptación`.
 - [T-013] (P1) Verificar el código 306 en el documento técnico de curso de vida — datos completos con fuente o se mantiene pendiente.
 - [T-014] (P1) Confirmar la RJ de aprobación de la DA 001-2025-SIS/GREP.
 - [T-015] (P1) Contrastar los 17 campos del FUA con el anexo de la DA 002-2024 V.02 (INC-12).
-- [T-017] (P0) Obtener los anexos de la DA 002-2024-SIS/GREP V.02 (códigos prestacionales con edad mínima/máxima y sexo; diagnósticos por prestación) e incorporarlos como `src/data/sis/prestaciones.json` — CMB-PRE-002/003 y CMB-CMB-001 dejan de estar pendientes.
+- [T-017] (P0) Identificar la fuente oficial SIS con edad mínima/máxima y sexo por código prestacional y diagnósticos admitidos por prestación (la DA 002-2024-SIS/GREP V.02, contrastada con el PDF oficial, no contiene esa tabla). Incorporarla en `src/data/sis/` — CMB-PRE-002/003 y CMB-CMB-001 dejan de estar pendientes.
+- [T-029] (P1, FUA) Contrastar `src/data/fua/campos.json` con el Anexo N° 03 de la DA 002-2024 V.02 (PDF local en `fuentes/`, SHA-256 registrado) y subir a `verificada` los campos que coincidan.
 - [T-018] (P1) Buscar una tabla oficial MINSA/SIS de consistencia edad ↔ CIE-10 — CMB-EDA-002 resuelta o documentada como inexistente.
 - [T-016] (P2) Completar la tabla de pertenencia étnica con fuente oficial (INC-11).
 

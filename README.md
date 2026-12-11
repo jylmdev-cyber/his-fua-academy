@@ -6,18 +6,18 @@ Plataforma educativa interactiva para aprender el registro de la **Hoja HIS (MIN
 
 ## Qué incluye (v0.1.0)
 
-| Módulo                                                                                | Ruta                           | Estado                                                    |
-| ------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------- |
-| Inicio con indicadores calculados                                                     | `/`                            | Disponible                                                |
-| Centro HIS y los 22 ítems (una página por ítem)                                       | `/his/`, `/his/items/[slug]/`  | Disponible                                                |
-| Centro FUA y 17 campos (material de estudio)                                          | `/fua/`, `/fua/campos/[slug]/` | Disponible                                                |
-| Biblioteca de códigos CIE-10 (15 057) y CPMS (10 815)                                 | `/catalogos/…`                 | Disponible                                                |
-| Curso de vida 301-306 con asistente por edad                                          | `/curso-de-vida/`              | Disponible (306 pendiente)                                |
-| Simulador HIS con motor de reglas (43 reglas)                                         | `/simuladores/his/`            | Disponible                                                |
-| Validador de combinaciones CIE-10 · edad · sexo · código prestacional                 | `/simuladores/combinaciones/`  | Disponible (5 comprobaciones pendientes de fuente SIS)    |
-| Biblioteca normativa con estado de verificación                                       | `/normativa/`                  | Disponible                                                |
-| Búsqueda global (Ctrl+K), glosario, novedades                                         | —                              | Disponible                                                |
-| Visores HIS/FUA, simuladores FUA e integrado, laboratorio de auditoría, academia, PWA | —                              | Planificado ([plan](docs/handoff/IMPLEMENTATION_PLAN.md)) |
+| Módulo                                                                                | Ruta                           | Estado                                                                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Inicio con indicadores calculados                                                     | `/`                            | Disponible                                                                               |
+| Centro HIS y los 22 ítems (una página por ítem)                                       | `/his/`, `/his/items/[slug]/`  | Disponible                                                                               |
+| Centro FUA y 17 campos (material de estudio)                                          | `/fua/`, `/fua/campos/[slug]/` | Disponible                                                                               |
+| Biblioteca de códigos CIE-10 (15 057) y CPMS (10 815)                                 | `/catalogos/…`                 | Disponible                                                                               |
+| Curso de vida 301-306 con asistente por edad                                          | `/curso-de-vida/`              | Disponible (306 pendiente)                                                               |
+| Simulador HIS con motor de reglas (43 reglas)                                         | `/simuladores/his/`            | Disponible                                                                               |
+| Validador de combinaciones CIE-10 · edad · sexo · código prestacional                 | `/simuladores/combinaciones/`  | Disponible (5 comprobaciones pendientes: sin fuente oficial de edad/sexo por código SIS) |
+| Biblioteca normativa con estado de verificación                                       | `/normativa/`                  | Disponible                                                                               |
+| Búsqueda global (Ctrl+K), glosario, novedades                                         | —                              | Disponible                                                                               |
+| Visores HIS/FUA, simuladores FUA e integrado, laboratorio de auditoría, academia, PWA | —                              | Planificado ([plan](docs/handoff/IMPLEMENTATION_PLAN.md))                                |
 
 Estado detallado: [docs/handoff/CURRENT_STATE.md](docs/handoff/CURRENT_STATE.md).
 
