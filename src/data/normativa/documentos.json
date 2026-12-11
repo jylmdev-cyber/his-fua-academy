@@ -217,5 +217,28 @@
     "fechaRevision": "2026-12-11",
     "sha256": null,
     "seccionesRelevantes": []
+  },
+  {
+    "id": "oms-cie10-vol2-2019",
+    "tipo": "manual",
+    "titulo": "Clasificación Estadística Internacional de Enfermedades y Problemas Relacionados con la Salud, 10.ª revisión — Volumen 2, Manual de instrucciones (6.ª edición, 2019)",
+    "numero": null,
+    "emisor": "Organización Mundial de la Salud (OMS)",
+    "fechaPublicacion": "2019",
+    "fechaVigencia": null,
+    "estado": "verificado",
+    "estadoDetalle": "Texto oficial revisado (PDF en icd.who.int; SHA-256 registrado): 3.1.5 y 4.3.8 (consistencia entre sexo y diagnóstico) y Anexo 7.8, pp. 259-264 (791 categorías femeninas y 128 masculinas). Es una recomendación internacional de control de consistencia: no es norma peruana ni reemplaza las validaciones propias del HIS MINSA o del SIS. El Volumen 2 no publica una lista equivalente de restricciones por edad.",
+    "aprobadaPor": null,
+    "deroga": [],
+    "modificaciones": [],
+    "urlOficial": "https://icd.who.int/browse10/Content/statichtml/ICD10Volume2_en_2019.pdf",
+    "evidencia": ["https://icd.who.int/browse10/Content/statichtml/ICD10Volume2_en_2019.pdf"],
+    "fechaRevision": "2026-12-11",
+    "sha256": "e9157b38cbc2609a4ca02835a3cd43f4e78094ded0e5cec9fd0b28fcf3c2378e",
+    "seccionesRelevantes": [
+      "3.1.5 Categorías limitadas a un sexo",
+      "4.3.8 Consistencia entre sexo del paciente y diagnóstico",
+      "Anexo 7.8"
+    ]
   }
 ]

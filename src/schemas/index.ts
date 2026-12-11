@@ -189,3 +189,31 @@ export const Novedad = z.object({
   cambios: z.array(z.string()).min(1),
 });
 export type Novedad = z.infer<typeof Novedad>;
+
+/* ------------------------------------------------------------------ */
+/* Lista OMS de categorías CIE-10 limitadas a un sexo (Vol. 2, Anexo 7.8) */
+/* ------------------------------------------------------------------ */
+
+const CodigoOms = z.string().regex(/^[A-Z]\d{2}(\.\d)?$/, 'Código OMS de 3 caracteres o subcategoría X00.0');
+
+export const TablaSexoOms = z
+  .object({
+    fuente: FuenteRef,
+    criterio: z.string().min(20),
+    coincidencia: z.string().min(20),
+    femenino: z.array(CodigoOms).min(1),
+    masculino: z.array(CodigoOms).min(1),
+    conteos: z.object({ femenino: z.number().int(), masculino: z.number().int() }),
+    sinCorrespondenciaEnCatalogoMinsa: z.array(CodigoOms),
+  })
+  .superRefine((t, ctx) => {
+    if (t.conteos.femenino !== t.femenino.length || t.conteos.masculino !== t.masculino.length)
+      ctx.addIssue({ code: 'custom', message: 'Los conteos no coinciden con las listas' });
+    const f = new Set(t.femenino);
+    if (f.size !== t.femenino.length || new Set(t.masculino).size !== t.masculino.length)
+      ctx.addIssue({ code: 'custom', message: 'Códigos duplicados' });
+    const cruce = t.masculino.filter((c) => f.has(c));
+    if (cruce.length)
+      ctx.addIssue({ code: 'custom', message: `Códigos en ambas listas: ${cruce.join(', ')}` });
+  });
+export type TablaSexoOms = z.infer<typeof TablaSexoOms>;
